@@ -50,8 +50,8 @@ header{position:sticky;top:0;z-index:60;background:rgba(15,12,10,.92);backdrop-f
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden}
 .hero-media{position:relative;min-height:88vh;display:flex;align-items:flex-end}
-.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;animation:kenburns 18s ease-in-out infinite alternate}
-@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,12,10,.15) 0%,rgba(15,12,10,.25) 45%,rgba(15,12,10,.96) 100%)}
 .hero-in{position:relative;z-index:2;padding:34px 16px 40px;max-width:1080px;margin:0 auto;width:100%}
 .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,176,32,.16);border:1px solid rgba(255,176,32,.55);color:var(--amber);border-radius:99px;padding:6px 14px;font-weight:800;font-size:.9rem}
@@ -167,12 +167,67 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 .sticky-in .sum{flex:1;font-weight:800}
 .sticky-in .sum small{display:block;color:var(--muted);font-weight:600;font-size:.82rem}
 @media(max-width:520px){.sticky-in .btn{padding:11px 14px;font-size:.92rem}}
+/* ---------- pro layer ---------- */
+#progress{position:fixed;top:0;right:0;left:0;height:3px;z-index:96;background:linear-gradient(90deg,var(--amber),var(--orange));transform:scaleX(0);transform-origin:right center}
+.grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+#preloader{position:fixed;inset:0;z-index:100;background:#0f0c0a;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;transition:opacity .5s}
+#preloader.done{opacity:0;pointer-events:none}
+#preloader .pl-mark{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--amber),var(--orange));color:#14100c;display:grid;place-items:center;font-size:2.2rem;font-weight:900}
+#preloader .pl-name{font-weight:900;font-size:1.3rem;letter-spacing:4px}
+#preloader .pl-bar{width:160px;height:3px;background:#2b2015;border-radius:99px;overflow:hidden}
+#preloader .pl-bar i{display:block;height:100%;width:40%;background:var(--amber);border-radius:99px;animation:plslide 1s ease-in-out infinite alternate}
+@keyframes plslide{from{transform:translateX(160%)}to{transform:translateX(-160%)}}
+/* film */
+.film-sec{background:#0b0806;padding:0}
+.film-scroll{height:320vh}
+.film-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0b0806}
+.film-pin canvas{height:100%;aspect-ratio:9/16;max-width:100vw;background:#000}
+.film-cap{position:absolute;bottom:96px;right:50%;transform:translateX(50%) translateY(8px);background:rgba(15,12,10,.82);border:1px solid var(--line);border-radius:16px;padding:12px 20px;text-align:center;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;width:max-content;max-width:88vw;backdrop-filter:blur(6px)}
+.film-cap.on{opacity:1;transform:translateX(50%) translateY(0)}
+.film-cap b{display:block;color:var(--amber);font-size:1.1rem}
+.film-cap span{color:var(--muted);font-size:.92rem}
+.film-prog{position:absolute;bottom:64px;right:50%;transform:translateX(50%);width:min(300px,70vw);height:3px;background:#2b2015;border-radius:99px;overflow:hidden}
+.film-prog i{display:block;height:100%;width:0;background:var(--amber)}
+.film-hint{position:absolute;top:18px;right:50%;transform:translateX(50%);color:var(--muted);font-size:.85rem;font-weight:700;background:rgba(15,12,10,.7);border:1px solid var(--line);border-radius:99px;padding:5px 14px}
+/* 3D stage */
+.stage-sec{text-align:center}
+.stage3d{perspective:1200px;max-width:520px;margin:0 auto}
+.stage-tilt{position:relative;overflow:hidden;border-radius:24px;transform-style:preserve-3d;will-change:transform}
+.stage-float{position:relative;animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.stage-tilt img{border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.55);border:1px solid var(--line);width:100%}
+.stage-glare{position:absolute;inset:0;border-radius:24px;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(-70%);pointer-events:none}
+.stage-refl{transform:scaleY(-1);opacity:.16;margin-top:-16px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 45%);mask-image:linear-gradient(180deg,transparent,#000 45%)}
+.stage-refl img{border:0;box-shadow:none}
+.stage-price{font-size:1.6rem;font-weight:900;color:var(--amber)}
+/* videos */
+.vid-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.vid-grid{grid-template-columns:1fr}}
+.vid-card{margin:0}
+.vid-wrap{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
+.vid-wrap video{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+.vid-card figcaption{padding:12px 4px 0}
+.vid-card figcaption b{display:block;font-size:1.08rem}
+.vid-card figcaption span{color:var(--muted);font-size:.93rem}
+.vplay{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,176,32,.95);cursor:pointer;display:none;place-items:center;z-index:3;box-shadow:0 8px 26px rgba(0,0,0,.5)}
+.vplay.show{display:grid}
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:#171210;padding:12px 0;direction:ltr}
+.mq-track{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq-track span{font-weight:900;font-size:1.05rem;color:var(--amber);padding:0 18px;white-space:nowrap}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* card tilt */
+.card{transform-style:preserve-3d;will-change:transform}
 /* reveal — only when JS runs; content is fully visible without JS */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .js .reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
+<div id="preloader" aria-hidden="true"><div class="pl-mark">T</div><div class="pl-name">TCHOCO</div><div class="pl-bar"><i></i></div></div>
+<div id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<noscript><style>#preloader{display:none}</style></noscript>
 
 <header>
   <div class="nav">
@@ -194,7 +249,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 <!-- HERO -->
 <section class="hero">
   <div class="hero-media">
-    <img src="tchoco/promo.jpg" alt="تشوكو طنجة — طاكوس، برغر وبيتزا على الطاولة" fetchpriority="high">
+    <video id="heroVid" data-vid src="tchoco/hero.mp4" poster="tchoco/promo.jpg" autoplay muted loop playsinline preload="auto" aria-label="تشوكو طنجة — عبد الرحمن كيقدّم الطاكوس والفريت"></video>
     <div class="hero-shade"></div>
     <div class="hero-in">
       <span class="pill"><span class="dot"></span> عرض خاص خدام دابا — حتى 6 دجنبر</span>
@@ -231,6 +286,66 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
   </div>
 </section>
 
+<!-- FILM : scroll film from Tchoco's own promo reel (720p source) -->
+<section class="film-sec" id="film" aria-label="فيلم تشوكو — كيتحرك مع السكرول">
+  <div class="film-scroll">
+    <div class="film-pin">
+      <canvas id="filmCanvas" aria-label="فيلم تشوكو: من المحل، للكوزينة، حتى الطبق واجد"></canvas>
+      <div class="film-hint">سكرول لتحت باش تشوف الفيلم ↓</div>
+      <div class="film-cap on"><b>1 · فالمحل</b><span>عبد الرحمن كيقدّم الأطباق فالبلاصة</span></div>
+      <div class="film-cap"><b>2 · فالكوزينة</b><span>الدجاج كيتحمّر والراب كيتعمّر</span></div>
+      <div class="film-cap"><b>3 · واجد للزبون</b><span>بيتزا وبرغر واجدين — طلبك كيوصل سخون</span></div>
+      <div class="film-prog"><i id="filmProg"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE : 3D star dish -->
+<section class="block stage-sec" id="stage">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">طبق النجم · تجربة 3D</span>
+      <h2>قنبلة ديال دجاج <span>— 50 درهم</span></h2>
+      <p>حرّك صبعك ولا الفأرة فوق الصورة — الطبق كيدور معاك.</p>
+    </div>
+    <div class="stage3d reveal">
+      <div class="stage-tilt" id="stageTilt">
+        <div class="stage-float">
+          <img src="tchoco/bomba-djaj.jpg" alt="قنبلة ديال دجاج عند تشوكو — 50 درهم" decoding="async">
+          <div class="stage-glare" id="stageGlare"></div>
+        </div>
+        <div class="stage-refl" aria-hidden="true"><img src="tchoco/bomba-djaj.jpg" alt="" decoding="async"></div>
+      </div>
+    </div>
+    <p class="muted reveal" style="margin-top:16px">قنبلة الدجاج الشهيرة ديال تشوكو — الثمن مؤكد من ريلات تشوكو.</p>
+    <div class="reveal" style="margin-top:10px"><span class="stage-price">50 درهم</span></div>
+    <div class="reveal" style="margin-top:14px"><button class="btn btn-amber stage-add" type="button">+ زيدها للطلب — 50 درهم</button></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track"><span>طاكوس تندوري ✦</span><span>طاكوس بسطيلة ✦</span><span>Cheesy Volcano ✦</span><span>قنبلة دجاج 50 درهم ✦</span><span>قنبلة كفتة 55 درهم ✦</span><span>برغر ✦</span><span>بيتزا ✦</span><span>شاورما ✦</span><span>طاكوس تندوري ✦</span><span>طاكوس بسطيلة ✦</span><span>Cheesy Volcano ✦</span><span>قنبلة دجاج 50 درهم ✦</span><span>قنبلة كفتة 55 درهم ✦</span><span>برغر ✦</span><span>بيتزا ✦</span><span>شاورما ✦</span></div></div>
+
+<!-- KITCHEN : real reel videos -->
+<section class="block" id="kitchen">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">من الكوزينة</span>
+      <h2>كيفاش <span>كيتصايب؟</span></h2>
+      <p>فيديوهات حقيقية من ريلات تشوكو — التحضير والتقديم.</p>
+    </div>
+    <div class="vid-grid">
+      <figure class="vid-card reveal">
+        <div class="vid-wrap"><video data-vid src="tchoco/craft.mp4" poster="tchoco/craft-poster.jpg" muted loop playsinline preload="metadata" aria-label="تحضير طاكوس تندوري فكوزينة تشوكو"></video></div>
+        <figcaption><b>التحضير — طاكوس تندوري</b><span>الدجاج، الصوص، الفريت، والتحميص على الغريل.</span></figcaption>
+      </figure>
+      <figure class="vid-card reveal">
+        <div class="vid-wrap"><video data-vid src="tchoco/signature.mp4" poster="tchoco/sig-poster.jpg" muted loop playsinline preload="metadata" aria-label="تقديم Cheesy Volcano — برج الجبن الذايب"></video></div>
+        <figcaption><b>التقديم — Cheesy Volcano</b><span>برج الراب والبرغر بالجبن الذايب.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- MENU -->
 <section class="block" id="menu">
   <div class="wrap">
@@ -247,7 +362,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
       <button class="chip" data-cat="wrap">شاورما وراب</button>
     </div>
     <div class="grid" id="menuGrid"></div>
-    <div class="note-strip reveal">⚠️ <b>الأثمنة:</b> ما كاين حتى ثمن مكتوب فـ إنستغرام ديال تشوكو — الأثمنة كتتقال فـ الفيديوهات. دابا كل طبق مكتوب عليه <b>«الثمن فـ واتساب»</b> حتى يأكدها مول المحل، وما غاديش يتصيفط حتى طلب بلا تأكيد الثمن.</div>
+    <div class="note-strip reveal">✅ <b>ثمنان مؤكدان:</b> قنبلة دجاج <b>50 درهم</b> وقنبلة كفتة <b>55 درهم</b> — من ريلات تشوكو. باقي الأطباق مكتوبة <b>«الثمن فـ واتساب»</b> حتى يأكدها مول المحل، وما غاديش يتصيفط حتى طلب بلا تأكيد الثمن.</div>
   </div>
 </section>
 
@@ -363,7 +478,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
     </div>
     <div class="faq reveal">
       <details><summary>كيفاش نطلب من تشوكو؟</summary><p>زيد الأطباق اللي بغيتي فالسلة من المنيو، وصيفط الطلب فـ واتساب — ولا اتصل مباشرة بـ 0633847625.</p></details>
-      <details><summary>علاش الثمن مكتوب «الثمن فـ واتساب»؟</summary><p>حيت الأثمنة ما منشورةش فـ إنستغرام — كتتقال فـ الفيديوهات. الثمن كيتأكد معاك فـ واتساب قبل ما يتصيفط الطلب، وما كاين حتى ثمن مخترع هنا.</p></details>
+      <details><summary>علاش بعض الأثمنة مكتوبة «الثمن فـ واتساب»؟</summary><p>قنبلة دجاج 50 درهم وقنبلة كفتة 55 درهم مؤكدين من ريلات تشوكو. باقي الأثمنة ما منشورةش فـ إنستغرام — كتتقال فـ الفيديوهات. الثمن كيتأكد معاك فـ واتساب قبل ما يتصيفط الطلب، وما كاين حتى ثمن مخترع هنا.</p></details>
       <details><summary>واش كاين التوصيل؟</summary><p>إيه، توصيل الطلبات متوفر. كتأكد معاك تشوكو وقت التوصيل فـ واتساب ولا بالتيليفون.</p></details>
       <details><summary>فين كاين المحل؟</summary><p>المحل الرئيسي فـ طنجة — الرابط ديال Google Maps كاين فوق. وكاين فرع ثاني @tchoco_2.</p></details>
       <details><summary>شنو هو العرض دابا؟</summary><p>عرض خاص من 30 نونبر حتى 6 دجنبر 2026 — شوف العداد فوق باش تعرف شحال باقي.</p></details>
@@ -405,6 +520,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
   </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
 /* ===== Tchoco — menu data (verified from @tchoco_abd_rahman reels; prices NOT published anywhere, so every price is a placeholder) ===== */
 var WA_NUMBER = "212633847625";
@@ -412,8 +530,8 @@ var MENU = [
   {id:"tacos-tandoori", name:"طاكوس تندوري", cat:"tacos", img:"tchoco/tacos-tandoori.jpg", alt:"طاكوس تندوري — تحضير فـ الكوزينة ديال تشوكو", desc:"دجاج تندوري، صوص الجبن، فريت وصوص بيضاء — محمّص على الغريل. من ريل 20 نونبر.", reel:"https://www.instagram.com/reel/Df-qXkpNz13/"},
   {id:"tacos-bastilla", name:"طاكوس بسطيلة", cat:"tacos", img:"tchoco/tacos-bastilla.jpg", alt:"طاكوس بسطيلة — نودلز ثمار البحر والجبن", desc:"نودلز ثمار البحر، جبن ذايب وصوص الجبن — اختراع تشوكو اللي طلبوه المتابعين. من ريل 5 نونبر.", reel:"https://www.instagram.com/reel/DfYA7JQtzqX/"},
   {id:"cheesy-volcano", name:"Cheesy Volcano", cat:"bomba", img:"tchoco/cheesy-volcano.jpg", alt:"Cheesy Volcano — راب مغطي بالجبن الذايب", desc:"راب محشي مغطي بالجبن الذايب والبصل المقرمش — الطبق اللي كيتصور بزاف. من ريل 30 غشت.", reel:"https://www.instagram.com/reel/DcrW5ygNu-s/"},
-  {id:"bomba-djaj", name:"قنبلة ديال دجاج", cat:"bomba", img:"tchoco/bomba-djaj.jpg", alt:"قنبلة ديال دجاج", desc:"قنبلة الدجاج الشهيرة ديال تشوكو. من ريل 22 شتنبر.", reel:"https://www.instagram.com/reel/DdmfsY6t62B/"},
-  {id:"bomba-kefta", name:"قنبلة كفتة", cat:"bomba", img:"tchoco/bomba-kefta.jpg", alt:"قنبلة كفتة", desc:"قنبلة الكفتة — نفس الوصفة، بالكفتة. من ريل 16 شتنبر.", reel:"https://www.instagram.com/reel/DdXFmm6tU2W/"},
+  {id:"bomba-djaj", name:"قنبلة ديال دجاج", cat:"bomba", img:"tchoco/bomba-djaj.jpg", alt:"قنبلة ديال دجاج", price:50, desc:"قنبلة الدجاج الشهيرة ديال تشوكو — الثمن مؤكد من ريل تشوكو. من ريل 22 شتنبر.", reel:"https://www.instagram.com/reel/DdmfsY6t62B/"},
+  {id:"bomba-kefta", name:"قنبلة كفتة", cat:"bomba", img:"tchoco/bomba-kefta.jpg", alt:"قنبلة كفتة", price:55, desc:"قنبلة الكفتة — نفس الوصفة، بالكفتة. الثمن مؤكد من ريل تشوكو. من ريل 16 شتنبر.", reel:"https://www.instagram.com/reel/DdXFmm6tU2W/"},
   {id:"burger", name:"برغر الدجاج المقرمش", cat:"burger", img:null, initial:"ب", desc:"برغر دجاج مقرمش، خس، طماطم، جبن وبصل مقرمش — كما بان فـ ريل البرومو ديال 29 نونبر.", reel:"https://www.instagram.com/reel/DgVcJhxtyGO/"},
   {id:"pizza", name:"بيتزا", cat:"burger", img:null, initial:"پ", desc:"بيتزا بالصلصة، الجبن، الكفتة والزيتون — كتتحضر فالبلاصة، كما بانت فـ ريل البرومو.", reel:"https://www.instagram.com/reel/DgVcJhxtyGO/"},
   {id:"shawarma", name:"شاورما", cat:"wrap", img:null, initial:"ش", desc:"شاورما — من تخصصات تشوكو اللي كتبان فـ المنيو ديال المحل.", reel:"https://www.instagram.com/tchoco_abd_rahman/"},
@@ -434,7 +552,7 @@ function renderMenu(cat){
     card.innerHTML = media +
       '<div class="card-body"><h3>'+m.name+'</h3><p>'+m.desc+'</p>' +
       '<div class="tagrow"><span class="tag">'+CAT_LABEL[m.cat]+'</span><a class="tag" href="'+m.reel+'" target="_blank" rel="noopener">شوف الريل ↗</a></div>' +
-      '<div class="price-row"><span class="price">الثمن فـ واتساب</span>' +
+      '<div class="price-row"><span class="price">' + (m.price ? m.price + ' درهم' : 'الثمن فـ واتساب') + '</span>' +
       '<button class="add-btn" type="button" data-add="'+m.id+'">زيد فـ الطلب +</button></div></div>';
     grid.appendChild(card);
   });
@@ -474,14 +592,19 @@ function renderCart(){
     var m = dishById(id); if(!m) return;
     var row = document.createElement("div");
     row.className = "cart-line";
+    var linePrice = m.price ? (m.price * cart[id]) + ' درهم' : 'الثمن فـ واتساب';
     row.innerHTML = '<span class="nm">'+m.name+'</span>' +
       '<span class="qty"><button type="button" data-dec="'+id+'" aria-label="نقص">−</button><b>'+cart[id]+'</b><button type="button" data-inc="'+id+'" aria-label="زيد">+</button></span>' +
-      '<span class="price">الثمن فـ واتساب</span>';
+      '<span class="price">' + linePrice + '</span>';
     box.appendChild(row);
   });
+  var subtotal = 0, hasUnpriced = false;
+  ids.forEach(function(id){ var m = dishById(id); if (m && m.price) subtotal += m.price * cart[id]; else hasUnpriced = true; });
   var info = document.createElement("p");
   info.className = "wa-note";
-  info.textContent = "المجموع غادي يتأكد معاك فـ واتساب — ما كاين حتى ثمن مخترع.";
+  info.textContent = subtotal > 0
+    ? "المجموع المؤكد: " + subtotal + " درهم" + (hasUnpriced ? " — وباقي الأطباق الثمن كيتأكد فـ واتساب." : ".")
+    : "المجموع غادي يتأكد معاك فـ واتساب — ما كاين حتى ثمن مخترع.";
   box.appendChild(info);
 }
 document.getElementById("cartBox").addEventListener("click", function(e){
@@ -501,7 +624,7 @@ function buildOrderUrl(){
   } else {
     ids.forEach(function(id){
       var m = dishById(id);
-      lines.push("• " + m.name + " × " + cart[id]);
+      lines.push("• " + m.name + " × " + cart[id] + (m.price ? " — " + (m.price * cart[id]) + " درهم" : " (الثمن فـ واتساب)"));
     });
   }
   var name = document.getElementById("custName").value.trim();
@@ -554,6 +677,169 @@ var io = new IntersectionObserver(function(entries){
   entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
 }, {threshold: 0.12});
 document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+/* ===== pro layer: preloader, Lenis, progress, scroll film, 3D stage, videos, card tilt ===== */
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* preloader */
+  var pre = document.getElementById("preloader");
+  function hidePre(){ if (pre) pre.classList.add("done"); }
+  window.addEventListener("load", hidePre);
+  setTimeout(hidePre, 2200);
+  /* Lenis smooth scroll */
+  var lenis = null;
+  try {
+    if (window.Lenis && !reduced) {
+      lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+      if (window.gsap) {
+        gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        var rafLoop = function(t){ lenis.raf(t); requestAnimationFrame(rafLoop); };
+        requestAnimationFrame(rafLoop);
+      }
+    }
+  } catch(e){ lenis = null; }
+  /* anchor scrolling via Lenis when available */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var id = a.getAttribute("href");
+      if (id && id.length > 1) {
+        var el = document.querySelector(id);
+        if (el) { e.preventDefault(); if (lenis) lenis.scrollTo(el, {duration: 1.4}); else el.scrollIntoView({behavior:"smooth"}); }
+      }
+    });
+  });
+  /* progress bar */
+  var prog = document.getElementById("progress");
+  function setProg(p){ if (prog) prog.style.transform = "scaleX(" + p + ")"; }
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to("#progress", { scaleX: 1, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: .3 } });
+  } else {
+    var onScrollProg = function(){ var h = document.documentElement; var max = h.scrollHeight - h.clientHeight; setProg(max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0); };
+    window.addEventListener("scroll", onScrollProg, {passive:true}); onScrollProg();
+  }
+  /* scroll film: sticky pin + canvas frames from Tchoco's own promo reel (720p source, 84 frames) */
+  var filmSec = document.getElementById("film");
+  var cv = document.getElementById("filmCanvas");
+  if (filmSec && cv) {
+    var ctx = cv.getContext("2d"), N = 84, frames = [], ready = [], cur = -1;
+    function fit(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var r = cv.getBoundingClientRect();
+      cv.width = Math.max(1, Math.round(r.width * dpr));
+      cv.height = Math.max(1, Math.round(r.height * dpr));
+      cur = -1;
+    }
+    function draw(i){
+      if (i === cur || !ready[i]) return;
+      var img = frames[i]; if (!img) return;
+      var cw = cv.width, ch = cv.height, sc = Math.min(cw / img.width, ch / img.height);
+      var w = img.width * sc, h = img.height * sc;
+      ctx.fillStyle = "#0b0806"; ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+      cur = i;
+    }
+    for (var i = 0; i < N; i++) {
+      (function(i){
+        var im = new Image();
+        im.onload = function(){ ready[i] = true; if (i === 0) draw(0); };
+        im.src = "tchoco/film/f" + String(i).padStart(3, "0") + ".webp";
+        frames[i] = im;
+      })(i);
+    }
+    var caps = filmSec.querySelectorAll(".film-cap"), fprog = document.getElementById("filmProg");
+    function updateFilm(){
+      var r = filmSec.getBoundingClientRect();
+      var total = r.height - window.innerHeight;
+      var pr = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      var idx = Math.min(N - 1, Math.round(pr * (N - 1)));
+      if (!ready[idx]) { var j = idx; while (j > 0 && !ready[j]) j--; idx = j; }
+      draw(idx);
+      var cap = pr < .36 ? 0 : (pr < .74 ? 1 : 2);
+      caps.forEach(function(c, k){ c.classList.toggle("on", k === cap); });
+      if (fprog) fprog.style.width = (pr * 100) + "%";
+    }
+    fit();
+    var ticking = false;
+    function reqFilm(){ if (!ticking) { ticking = true; requestAnimationFrame(function(){ ticking = false; updateFilm(); }); } }
+    window.addEventListener("scroll", reqFilm, {passive:true});
+    window.addEventListener("resize", function(){ fit(); reqFilm(); });
+    updateFilm();
+  }
+  /* 3D stage tilt + glare */
+  var stage = document.getElementById("stageTilt"), glare = document.getElementById("stageGlare");
+  if (stage) {
+    var wrap = stage.closest(".stage3d");
+    var setRot;
+    if (window.gsap) {
+      gsap.set(stage, {transformPerspective: 1200});
+      var qx = gsap.quickTo(stage, "rotationY", {duration:.7, ease:"expo.out"});
+      var qy = gsap.quickTo(stage, "rotationX", {duration:.7, ease:"expo.out"});
+      setRot = function(px, py){ qx(px * 16); qy(-py * 12); };
+    } else {
+      setRot = function(px, py){ stage.style.transform = "perspective(1200px) rotateY(" + (px * 16) + "deg) rotateX(" + (-py * 12) + "deg)"; };
+    }
+    wrap.addEventListener("pointermove", function(e){
+      var r = wrap.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      setRot(px, py);
+      if (glare) glare.style.transform = "translateX(" + (px * 90 - 20) + "%)";
+    });
+    wrap.addEventListener("pointerleave", function(){ setRot(0, 0); if (glare) glare.style.transform = "translateX(-70%)"; });
+  }
+  var stageAdd = document.querySelector(".stage-add");
+  if (stageAdd) stageAdd.addEventListener("click", function(){
+    addToCart("bomba-djaj");
+    var ord = document.getElementById("order");
+    if (ord) { if (lenis) lenis.scrollTo(ord, {duration: 1.2}); else ord.scrollIntoView({behavior:"smooth"}); }
+  });
+  /* card tilt (fine pointers only) */
+  if (window.matchMedia("(pointer: fine)").matches && !reduced) {
+    var gridEl = document.getElementById("menuGrid");
+    gridEl.addEventListener("pointermove", function(e){
+      var card = e.target.closest(".card"); if (!card) return;
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = "perspective(900px) rotateY(" + (px * 7) + "deg) rotateX(" + (-py * 7) + "deg) translateY(-3px)";
+    });
+    gridEl.addEventListener("pointerout", function(e){
+      var card = e.target.closest(".card"); if (card) card.style.transform = "";
+    });
+  }
+  /* section videos: autoplay-hardened (scroll into view starts, tap to play when blocked) */
+  var vids = Array.prototype.slice.call(document.querySelectorAll("video[data-vid]"));
+  var tryPlay = function(v){ var p = v.play(); if (p) p.catch(function(){}); };
+  vids.forEach(function(v){
+    var b = document.createElement("button");
+    b.className = "vplay"; b.type = "button"; b.setAttribute("aria-label", "شغّل الفيديو");
+    b.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#1A1206"/></svg>';
+    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); tryPlay(v); });
+    v.parentElement.appendChild(b); v._vplay = b;
+    v.addEventListener("playing", function(){ b.classList.remove("show"); });
+    v.addEventListener("pause", function(){ if (v.dataset.near === "1") b.classList.add("show"); });
+  });
+  var unlock = function(){ vids.forEach(function(v){ if (v.dataset.near === "1" && v.paused) tryPlay(v); }); };
+  ["pointerdown", "touchstart", "keydown"].forEach(function(ev){ window.addEventListener(ev, unlock, {passive:true}); });
+  if ("IntersectionObserver" in window) {
+    var vio = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        var v = en.target;
+        if (en.isIntersecting) {
+          v.dataset.near = "1";
+          if (!reduced) tryPlay(v);
+          setTimeout(function(){ if (v.paused && v.dataset.near === "1") v._vplay.classList.add("show"); }, 1300);
+        } else {
+          v.dataset.near = "0"; v.pause(); v._vplay.classList.remove("show");
+        }
+      });
+    }, {threshold: .12});
+    vids.forEach(function(v){ vio.observe(v); });
+  } else if (!reduced) {
+    vids.forEach(function(v){ v.dataset.near = "1"; tryPlay(v); });
+  }
+})();
 </script>
 </body>
 </html>
