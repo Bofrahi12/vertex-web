@@ -8,13 +8,13 @@
 <meta property="og:title" content="Tchoco — طنجة | طاكوس، برغر، بيتزا">
 <meta property="og:description" content="طلب عبر واتساب والتوصيل متوفر. عرض خاص من 30 نونبر حتى 6 دجنبر 2026.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="tchoco/cheesy-volcano.jpg">
+<meta property="og:image" content="tchoco/stills/hero.jpg">
 <meta property="og:locale" content="ar_MA">
 <meta name="theme-color" content="#0f0c0a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffb020'/%3E%3Ctext x='50' y='72' font-size='58' font-family='Arial' font-weight='900' text-anchor='middle' fill='%230f0c0a'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0f0c0a; --bg2:#171210; --card:#1e1712; --line:#33261a;
@@ -228,6 +228,109 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 /* reveal — only when JS runs; content is fully visible without JS */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .js .reveal.in{opacity:1;transform:none}
+
+/* ---------- Cinematic scenes (stills only, Ken Burns motion) ---------- */
+.scene{scroll-margin-top:64px}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.13) translateY(-1.5%)}}
+@keyframes kbhero{from{transform:scale(1.02)}to{transform:scale(1.16) translateY(-2%)}}
+@media (prefers-reduced-motion: reduce){.kb img,.hero-img img,.dive-still img,.sig-img img,.story-still img,.grill-still img{animation:none!important}}
+.navlinks a{padding:7px 8px;font-size:.88rem}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 64px);overflow:hidden;background:#0b0806;display:flex;align-items:flex-end}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kbhero 26s ease-in-out infinite alternate}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,8,6,.66) 0%,rgba(11,8,6,.16) 32%,rgba(11,8,6,.14) 52%,rgba(11,8,6,.94) 100%)}
+.hero-top{position:absolute;top:0;right:0;left:0;z-index:3;display:flex;justify-content:space-between;gap:10px;padding:16px 20px;font-weight:700;font-size:.92rem;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.hero-temp{position:absolute;top:88px;left:20px;z-index:3;text-align:left;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.hero-temp b{display:block;font-size:2.1rem;font-weight:900;color:var(--amber);line-height:1}
+.hero-temp span{font-size:.9rem;font-weight:700;color:#fff}
+.hero-core{position:relative;z-index:3;width:100%;max-width:1080px;margin:0 auto;padding:0 20px 118px}
+.hero-core .spec{color:#ffcf7d;font-weight:800;letter-spacing:.5px;font-size:.95rem;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+.hero-owner{font-family:'Amiri',serif;font-style:italic;color:var(--amber);font-size:clamp(1.25rem,4vw,1.8rem);font-weight:700;margin-top:10px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.mega{font-size:clamp(4.4rem,22vw,10rem);font-weight:900;line-height:1.02;color:#fff;text-shadow:0 8px 44px rgba(0,0,0,.55)}
+.mega .o{color:var(--amber)}
+.hero-claim{font-size:clamp(1.25rem,4.5vw,1.9rem);font-weight:800;color:#ffe1a1;margin-top:4px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hero-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.hero-tag{font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap}
+.hero-chips .chip{background:rgba(15,12,10,.55);border:1px solid rgba(255,255,255,.3);color:#fff;backdrop-filter:blur(4px)}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;font-family:inherit;font-weight:800;padding:13px 26px;font-size:1.02rem;cursor:pointer;transition:transform .15s}
+.hbtn:active{transform:scale(.97)}
+.hbtn.gold{background:linear-gradient(135deg,var(--amber),var(--orange));color:#17100a;box-shadow:0 8px 26px rgba(255,150,20,.4)}
+.hbtn.ghost{background:rgba(15,12,10,.5);color:#fff;border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(4px)}
+.hlink{color:#ffd98a;font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.owner-badge{position:absolute;bottom:128px;left:20px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px}
+.owner-badge .ph3d{width:92px;height:92px;border-radius:50%;overflow:hidden;border:3px solid var(--amber);box-shadow:0 10px 30px rgba(0,0,0,.55)}
+.owner-badge .ph3d img{width:100%;height:100%;object-fit:cover}
+.owner-badge .cap{background:rgba(15,12,10,.72);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.82rem;font-weight:700;color:#fff;white-space:nowrap}
+.owner-badge .cap b{color:var(--amber)}
+.scroll-hint{position:absolute;bottom:78px;right:50%;transform:translateX(50%);z-index:3;color:#fff;font-size:.85rem;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.7);display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-hint .wire{display:block;width:2px;height:34px;background:linear-gradient(180deg,var(--amber),transparent);border-radius:99px}
+@media(max-width:700px){
+  .hero-temp{display:none}
+  .hero-core{padding:0 16px 112px}
+  .owner-badge{bottom:auto;top:74px;left:14px}
+  .owner-badge .ph3d{width:58px;height:58px;border-width:2px}
+  .owner-badge .cap{display:none}
+  .scroll-hint{display:none}
+}
+/* dive */
+.dive-sec{padding:64px 0}
+.dive-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+@media(max-width:820px){.dive-grid{grid-template-columns:1fr}}
+.dive-still{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);position:relative}
+.dive-still img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;animation:kb 24s ease-in-out infinite alternate}
+.dive-still figcaption{position:absolute;bottom:0;right:0;left:0;padding:26px 16px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));font-weight:700}
+.dive-still figcaption span{display:block;color:var(--muted);font-size:.9rem;font-weight:600}
+.dive-calls{display:flex;flex-direction:column;gap:10px}
+.dive-call{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700}
+.dive-call b{color:var(--amber);margin-inline-end:6px}
+.dive-note{color:var(--muted);margin-top:6px}
+.dive-mini{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-top:6px}
+.dive-mini img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+/* signature */
+.sig-sec{position:relative;min-height:92svh;overflow:hidden;display:flex;align-items:flex-end;background:#0b0806}
+.sig-img{position:absolute;inset:0}
+.sig-img img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;animation:kb 24s ease-in-out infinite alternate}
+.sig-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,8,6,.25) 0%,rgba(11,8,6,.1) 40%,rgba(11,8,6,.94) 88%)}
+.sig-core{position:relative;z-index:3;width:100%;max-width:1080px;margin:0 auto;padding:0 20px 84px;text-align:center}
+.sig-core .spec{color:#ffcf7d;font-weight:800}
+.sig-core h2{font-size:clamp(2.6rem,11vw,5.2rem);font-weight:900;line-height:1.05;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.55)}
+.sig-core h2 .grad-gold{color:var(--amber)}
+.sig-core .lede{max-width:560px;margin:12px auto 0;color:#efe3d2;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.sig-price{margin-top:16px}
+.sig-price b{display:block;font-size:1.7rem;font-weight:900;color:var(--amber)}
+.sig-price span{color:var(--muted);font-size:.95rem}
+.sig-cta{display:inline-flex;margin-top:18px;background:linear-gradient(135deg,var(--amber),var(--orange));color:#17100a;border-radius:99px;padding:13px 28px;font-weight:800;box-shadow:0 8px 26px rgba(255,150,20,.4)}
+/* numbers */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+.stat b{display:block;font-size:2.2rem;font-weight:900;color:var(--amber);line-height:1.1}
+.stat span{font-weight:800}
+.stat p{color:var(--muted);font-size:.92rem;margin-top:6px}
+.grill-still{margin:22px 0 0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.grill-still img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;animation:kb 26s ease-in-out infinite alternate}
+.grill-still figcaption{padding:12px 6px 0;color:var(--muted);font-size:.93rem}
+/* story */
+.story-ch{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin-bottom:34px}
+.story-ch:nth-child(even) .story-still{order:2}
+@media(max-width:820px){.story-ch{grid-template-columns:1fr}.story-ch:nth-child(even) .story-still{order:0}}
+.story-still{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.story-still img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;animation:kb 24s ease-in-out infinite alternate}
+.story-txt h3{font-size:clamp(1.4rem,5vw,1.9rem);font-weight:900;margin:8px 0}
+.story-txt p{color:var(--muted)}
+.story-txt p b{color:var(--text)}
+/* findus */
+.findus-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:820px){.findus-grid{grid-template-columns:1fr}}
+.findus-still{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.findus-still img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+/* chapter pill */
+#chPill{position:fixed;bottom:78px;right:12px;z-index:65;background:rgba(15,12,10,.85);border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:.82rem;font-weight:800;color:var(--muted);backdrop-filter:blur(6px)}
+#chPill b{color:var(--amber)}
+@media(max-width:700px){#chPill{display:none}}
+
 </style>
 </head>
 <body>
@@ -240,12 +343,15 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
   <div class="nav">
     <a class="logo" href="#top"><span class="mark">T</span><span>TCHOCO<small>طنجة — فاست فود</small></span></a>
     <nav class="navlinks">
-      <a href="#promo">العرض</a>
-      <a href="#menu">المنيو</a>
-      <a href="#order">اطلب</a>
-      <a href="#delivery">التوصيل</a>
-      <a href="#locations">فين تلقانا</a>
-      <a href="#instagram">إنستغرام</a>
+      <a href="#hero">01 الواجهة</a>
+      <a href="#dive">02 الحرفة</a>
+      <a href="#signature">03 التوقيع</a>
+      <a href="#film">04 الفيلم</a>
+      <a href="#menu">05 المنيو</a>
+      <a href="#numbers">06 أرقامنا</a>
+      <a href="#story">07 القصة</a>
+      <a href="#findus">08 فين تلقانا</a>
+      <a href="#order">09 اطلب</a>
     </nav>
     <a class="btn btn-wa btn-sm" href="https://wa.me/212633847625?text=%D8%B3%D9%84%D8%A7%D9%85%20Tchoco%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener">اطلب واتساب</a>
   </div>
@@ -253,32 +359,41 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 
 <main id="top">
 
-<!-- OPENING : food first — headline + prices on top, food films below; the owner appears later, not here -->
-<section class="opening">
-  <div class="open-in">
-    <span class="pill"><span class="dot"></span> عرض خاص خدام دابا — حتى 6 دجنبر</span>
-    <h1><span class="vol">Cheesy Volcano</span><br>قنبلة دجاج · <span class="pr">50 درهم</span><br>قنبلة كفتة · <span class="pr">55 درهم</span></h1>
-    <p class="lead">طاكوس تندوري، طاكوس بسطيلة، برغر، بيتزا وشاورما — كلشي طايب فالبلاصة، وطلبك كيوصل حتى لعندك.</p>
-    <div class="open-films">
-      <figure class="open-vid reveal">
-        <div class="open-vidwrap"><video data-vid src="tchoco/signature.mp4" poster="tchoco/sig-poster.jpg" muted loop playsinline preload="metadata" aria-label="Cheesy Volcano — الجبن الذايب فوق كلشي"></video></div>
-        <figcaption><b>التقديم — Cheesy Volcano</b><span>الجبن الذايب فوق كلشي</span></figcaption>
-      </figure>
-      <figure class="open-vid reveal">
-        <div class="open-vidwrap"><video data-vid src="tchoco/craft.mp4" poster="tchoco/craft-poster.jpg" muted loop playsinline preload="metadata" aria-label="تحضير طاكوس تندوري فكوزينة تشوكو"></video></div>
-        <figcaption><b>التحضير — طاكوس تندوري</b><span>الدجاج، الصوص، الفريت، والتحميص</span></figcaption>
-      </figure>
+<!-- ============ 01 · الواجهة (cinematic opening, Tchoco still — NO video) ============ -->
+<section class="scene hero" id="hero" data-chapter="01" data-name="الواجهة" aria-label="الواجهة">
+  <div class="hero-img"><img id="heroImg" src="tchoco/stills/hero.jpg" alt="عبد الرحمن مناري كيقدّم أطباق تشوكو — طاكوس وفريت سخونين فالمحل" fetchpriority="high"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-top">
+    <span>طنجة — فاست فود</span>
+    <span>التوصيل متوفر — حتى لباب الدار</span>
+  </div>
+  <div class="hero-temp"><b>296K</b><span>متابع على إنستغرام</span></div>
+  <div class="hero-core">
+    <p class="spec">تشوكو — طنجة · كل طبق كيتحضر فالبلاصة</p>
+    <p class="hero-owner">عبد الرحمن مناري</p>
+    <h1 class="mega">تشو<span class="o">ك</span>و</h1>
+    <p class="hero-claim">أحسن سناك فطنجة</p>
+    <div class="hero-row">
+      <p class="hero-tag">طاكوس تندوري · Cheesy Volcano · قنابل</p>
+      <div class="hero-chips">
+        <span class="chip"><b>+296 ألف</b> متابع على إنستغرام</span>
+        <span class="chip"><b>توصيل</b> متوفر</span>
+        <span class="chip"><b>فرعين</b> فـ طنجة</span>
+      </div>
     </div>
-    <div class="open-prices">
-      <button class="open-price" type="button" data-open-add="bomba-djaj"><b>قنبلة دجاج</b><span>50 درهم</span><i>+ زيدها للطلب</i></button>
-      <button class="open-price" type="button" data-open-add="bomba-kefta"><b>قنبلة كفتة</b><span>55 درهم</span><i>+ زيدها للطلب</i></button>
-    </div>
-    <div class="open-cta">
-      <a class="btn btn-amber" href="#menu">شوف المنيو</a>
-      <a class="btn btn-wa" href="https://wa.me/212633847625?text=%D8%B3%D9%84%D8%A7%D9%85%20Tchoco%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener">اطلب عبر واتساب</a>
+    <div class="hero-ctas">
+      <a class="hbtn ghost" href="#menu">شوف المنيو</a>
+      <a class="hbtn gold" href="#order">اطلب دابا</a>
+      <a class="hlink" href="#findus">فين تلقانا ←</a>
     </div>
   </div>
+  <div class="owner-badge" aria-label="عبد الرحمن مناري — مول تشوكو">
+    <div class="ph3d"><img src="tchoco/owner.jpg" alt="عبد الرحمن مناري — مول تشوكو"></div>
+    <span class="cap"><b>عبد الرحمن مناري</b> — مول المحل</span>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">نزل لتحت<span class="wire"></span></div>
 </section>
+
 
 <!-- PROMO -->
 <section class="promo" id="promo">
@@ -298,8 +413,46 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
   </div>
 </section>
 
+<!-- ============ 02 · الحرفة (stills only — Ken Burns) ============ -->
+<section class="scene dive-sec" id="dive" data-chapter="02" data-name="الحرفة" aria-label="الحرفة">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">الحرفة // 02 · من الكوزينة للطاولة</span>
+      <h2>كيفاش <span>كيتصايب؟</span></h2>
+      <p>صور حقيقية من ريلات تشوكو — الدجاج، الصوص، والتحميص.</p>
+    </div>
+    <div class="dive-grid">
+      <figure class="dive-still reveal">
+        <img src="tchoco/stills/dive.jpg" alt="صوص الجبن كيتسكّب فوق الدجاج والفريت — طاكوس تندوري فالكوزينة ديال تشوكو" loading="lazy">
+        <figcaption>سكبة الصوص — طاكوس تندوري<span>الدجاج، الفريت، وصوص الجبن</span></figcaption>
+      </figure>
+      <div class="dive-calls reveal">
+        <div class="dive-call"><b>01</b> · الدجاج التندوري كيتحمّر على البلانشا</div>
+        <div class="dive-call"><b>02</b> · الصوص والجبن كيتزادو فالحين</div>
+        <div class="dive-call"><b>03</b> · الراب كيتعمّر وكيتطوى على الغريل</div>
+        <div class="dive-call"><b>04</b> · كيتقطع وكيوصل سخون — كيتصور قبل ما يتكال</div>
+        <p class="dive-note">فـ كوزينة تشوكو، الطاكوس ماشي طبق كيتسنّى — كيتوجد فالحين قدّام عينيك: الدجاج كيتحمّر، الصوص كتتخلّط، والجبن كيتسكّب فآخر ثانية.</p>
+        <div class="dive-mini"><img src="tchoco/stills/dive2.jpg" alt="عبد الرحمن كيقدّم طاكوس تندوري مقطّع — القلب ديال الطاكوس كيبان" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 · التوقيع (still + Ken Burns) ============ -->
+<section class="scene sig-sec" id="signature" data-chapter="03" data-name="التوقيع" aria-label="التوقيع">
+  <div class="sig-img"><img src="tchoco/stills/sig.jpg" alt="Cheesy Volcano — الجبن الذايب كيتسكّب فوق برج البرغر والراب" loading="lazy"></div>
+  <div class="sig-shade"></div>
+  <div class="sig-core reveal">
+    <p class="spec">03 · توقيع الدار</p>
+    <h2>Cheesy<br><span class="grad-gold">Volcano</span></h2>
+    <p class="lede">راب محشي مغطي بالجبن الذايب والبصل المقرمش — الطبق اللي كيتصور بزاف عند تشوكو. الجبن كيتسكّب فآخر ثانية.</p>
+    <div class="sig-price"><b>الثمن فـ واتساب</b><span>برج الراب والبرغر بالجبن الذايب</span></div>
+    <a class="sig-cta" href="#menu">شوف المنيو ←</a>
+  </div>
+</section>
+
 <!-- FILM : scroll film from Tchoco's own promo reel (720p source) -->
-<section class="film-sec" id="film" aria-label="فيلم تشوكو — كيتحرك مع السكرول">
+<section class="film-sec scene" id="film" data-chapter="04" data-name="الفيلم" aria-label="فيلم تشوكو — كيتحرك مع السكرول">
   <div class="film-scroll">
     <div class="film-pin">
       <canvas id="filmCanvas" aria-label="فيلم تشوكو: من المحل، للكوزينة، حتى الطبق واجد"></canvas>
@@ -337,29 +490,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 
 <div class="marquee" aria-hidden="true"><div class="mq-track"><span>طاكوس تندوري ✦</span><span>طاكوس بسطيلة ✦</span><span>Cheesy Volcano ✦</span><span>قنبلة دجاج 50 درهم ✦</span><span>قنبلة كفتة 55 درهم ✦</span><span>برغر ✦</span><span>بيتزا ✦</span><span>شاورما ✦</span><span>طاكوس تندوري ✦</span><span>طاكوس بسطيلة ✦</span><span>Cheesy Volcano ✦</span><span>قنبلة دجاج 50 درهم ✦</span><span>قنبلة كفتة 55 درهم ✦</span><span>برغر ✦</span><span>بيتزا ✦</span><span>شاورما ✦</span></div></div>
 
-<!-- KITCHEN : real reel videos -->
-<section class="block" id="kitchen">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="kicker">من الكوزينة</span>
-      <h2>كيفاش <span>كيتصايب؟</span></h2>
-      <p>فيديوهات حقيقية من ريلات تشوكو — التحضير والتقديم.</p>
-    </div>
-    <div class="vid-grid">
-      <figure class="vid-card reveal">
-        <div class="vid-wrap"><video data-vid src="tchoco/craft.mp4" poster="tchoco/craft-poster.jpg" muted loop playsinline preload="metadata" aria-label="تحضير طاكوس تندوري فكوزينة تشوكو"></video></div>
-        <figcaption><b>التحضير — طاكوس تندوري</b><span>الدجاج، الصوص، الفريت، والتحميص على الغريل.</span></figcaption>
-      </figure>
-      <figure class="vid-card reveal">
-        <div class="vid-wrap"><video data-vid src="tchoco/signature.mp4" poster="tchoco/sig-poster.jpg" muted loop playsinline preload="metadata" aria-label="تقديم Cheesy Volcano — برج الجبن الذايب"></video></div>
-        <figcaption><b>التقديم — Cheesy Volcano</b><span>برج الراب والبرغر بالجبن الذايب.</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
+
 
 <!-- MENU -->
-<section class="block" id="menu">
+<section class="block scene" id="menu" data-chapter="05" data-name="المنيو">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">المنيو</span>
@@ -378,25 +512,92 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
   </div>
 </section>
 
-<!-- OWNER : the owner appears here, later in the page — not at the opening -->
-<section class="block" id="owner" style="padding-top:0">
+
+
+<!-- ============ 06 · أرقامنا ============ -->
+<section class="block scene" id="numbers" data-chapter="06" data-name="أرقامنا" aria-label="أرقامنا">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">مول المحل</span>
-      <h2>عبد الرحمن <span>كيقدّم</span></h2>
-      <p>مول تشوكو كيقدّم الأطباق بنفسو فالبلاصة — من ريل البرومو ديال 29 نونبر.</p>
+      <span class="kicker">06 · أرقامنا</span>
+      <h2>بلا تزويق — <span>الأرقام كتهضر</span></h2>
     </div>
-    <div class="vid-grid" style="grid-template-columns:1fr;max-width:520px;margin:0 auto">
-      <figure class="vid-card reveal">
-        <div class="vid-wrap"><video data-vid src="tchoco/hero.mp4" poster="tchoco/promo.jpg" muted loop playsinline preload="metadata" aria-label="عبد الرحمن كيقدّم أطباق تشوكو"></video></div>
-        <figcaption><b>من المحل — عبد الرحمن</b><span>الطاكوس والفريت كيتقدمو سخونين فالبلاصة.</span></figcaption>
+    <div class="stats-grid reveal">
+      <div class="stat"><b>296 ألف+</b><span>متابع على إنستغرام</span><p>مجتمع كيكبر كل نهار حول أطباق تشوكو.</p></div>
+      <div class="stat"><b>9</b><span>أطباق فالمنيو</span><p>طاكوس، قنابل، برغر، بيتزا وشاورما.</p></div>
+      <div class="stat"><b>50 درهم</b><span>قنبلة الدجاج</span><p>الثمن المؤكد من ريلات تشوكو — وقنبلة الكفتة 55 درهم.</p></div>
+      <div class="stat"><b>2</b><span>فرع فطنجة</span><p>المحل الرئيسي + الفرع الثاني @tchoco_2.</p></div>
+    </div>
+    <figure class="grill-still reveal">
+      <img src="tchoco/stills/grill.jpg" alt="الدجاج التندوري كيتحمّر على البلانشا فكوزينة تشوكو" loading="lazy">
+      <figcaption>الدجاج التندوري كيتحمّر على البلانشا — من ريل طاكوس تندوري.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 07 · قصة تشوكو ============ -->
+<section class="block scene" id="story" data-chapter="07" data-name="القصة" aria-label="القصة">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">07 · القصة</span>
+      <h2>قصة تشوكو — <span>كيفاش وصّل أحسن سناك فطنجة؟</span></h2>
+    </div>
+    <div class="story-ch reveal">
+      <figure class="story-still"><img src="tchoco/stills/story3.jpg" alt="عبد الرحمن كيقدّم طاكوس تندوري فالمحل" loading="lazy"></figure>
+      <div class="story-txt">
+        <span class="kicker">القصة — 01 / 03 · البداية</span>
+        <h3>بلا موقع، غير التيليفون</h3>
+        <p>تشوكو بدا من طنجة بلا موقع إلكتروني — غير التيليفون والتوصيل. الطلب كيتصيفط <b>بواتساب ولا بمكالمة</b>، والماكلة كتوصل سخونة حتى لباب الدار. سبعة ديال الأرقام فالبيو، ورقم واحد رئيسي: <b>0633847625</b>.</p>
+      </div>
+    </div>
+    <div class="story-ch reveal">
+      <figure class="story-still"><img src="tchoco/stills/story1.jpg" alt="الشيف كيقدّم طاكوس بسطيلة مع الفريت" loading="lazy"></figure>
+      <div class="story-txt">
+        <span class="kicker">القصة — 02 / 03 · الماكلة</span>
+        <h3>كتتحضر فالبلاصة</h3>
+        <p>طاكوس تندوري، طاكوس بسطيلة، <b>Cheesy Volcano</b> والقنابل — الدجاج كيتحمّر على البلانشا، الراب كيتعمّر، والجبن كيتسكّب فآخر ثانية. <b>كل طبق كيتصور قبل ما يتكال</b> — وهادشي اللي خلّى الريلات ديالو توصل لمئات الآلاف.</p>
+      </div>
+    </div>
+    <div class="story-ch reveal">
+      <figure class="story-still"><img src="tchoco/stills/story2.jpg" alt="Cheesy Volcano — برج البرغر والراب واجد للتقديم" loading="lazy"></figure>
+      <div class="story-txt">
+        <span class="kicker">القصة — 03 / 03 · اليوم</span>
+        <h3>أحسن سناك فطنجة</h3>
+        <p>اليوم <b>296 ألف متابع</b> كيتابعو تشوكو، وكاين <b>فرع ثاني @tchoco_2</b> فطنجة. والزبناء ولو كيدافعو على المحل فالتعليقات — هادشي اللي وصّل تشوكو يكون <b>أحسن سناك فطنجة</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 · فين تلقانا ============ -->
+<section class="block scene" id="findus" data-chapter="08" data-name="فين تلقانا" aria-label="فين تلقانا" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">08 · فين تلقانا</span>
+      <h2>المحل <span>حداك</span></h2>
+      <p>جولة فالمحل — الواجهة والداخلية، طنجة.</p>
+    </div>
+    <div class="findus-grid">
+      <figure class="findus-still reveal">
+        <img src="tchoco/promo.jpg" alt="عبد الرحمن كيقدّم أطباق تشوكو فالمحل — طنجة" loading="lazy">
       </figure>
+      <div class="reveal">
+        <div class="info-card" style="margin-bottom:14px">
+          <h3>📍 العنوان</h3>
+          <p><b>المحل الرئيسي — طنجة</b><br><span class="small">الموقع على الخريطة من الرابط الرسمي ديال تشوكو.</span></p>
+          <a class="btn btn-ghost btn-sm" style="margin-top:10px" href="https://share.google/Ytwexzh5U3cTPiWxP" target="_blank" rel="noopener">حلّ الاتجاهات في Google Maps ←</a>
+        </div>
+        <div class="info-card" style="margin-bottom:14px">
+          <h3>🏪 الفرع الثاني</h3>
+          <p><b>@tchoco_2</b><br><span class="small">فرع ثاني ديال تشوكو فـ طنجة — العنوان غادي يتأكد مع المحل.</span></p>
+        </div>
+        <a class="btn btn-wa" href="https://wa.me/212633847625?text=%D8%B3%D9%84%D8%A7%D9%85%20Tchoco%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B3%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86" target="_blank" rel="noopener">سولنا على المكان في واتساب</a>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ORDER -->
-<section class="block" id="order" style="padding-top:0">
+<section class="block scene" id="order" style="padding-top:0" data-chapter="09" data-name="اطلب">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">اطلب</span>
@@ -541,6 +742,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
   </div>
 </footer>
 
+<div id="chPill" aria-hidden="true"><b id="chNow">01 / 09</b><span id="chName"> — الواجهة</span></div>
 <div class="sticky-bar">
   <div class="sticky-in">
     <div class="sum"><span id="barCount">السلة خاوية</span><small>الثمن كيتأكد فـ واتساب</small></div>
@@ -561,10 +763,10 @@ var MENU = [
   {id:"cheesy-volcano", name:"Cheesy Volcano", cat:"bomba", img:"tchoco/cheesy-volcano.jpg", alt:"Cheesy Volcano — راب مغطي بالجبن الذايب", desc:"راب محشي مغطي بالجبن الذايب والبصل المقرمش — الطبق اللي كيتصور بزاف. من ريل 30 غشت.", reel:"https://www.instagram.com/reel/DcrW5ygNu-s/"},
   {id:"bomba-djaj", name:"قنبلة ديال دجاج", cat:"bomba", img:"tchoco/bomba-djaj.jpg", alt:"قنبلة ديال دجاج", price:50, desc:"قنبلة الدجاج الشهيرة ديال تشوكو — الثمن مؤكد من ريل تشوكو. من ريل 22 شتنبر.", reel:"https://www.instagram.com/reel/DdmfsY6t62B/"},
   {id:"bomba-kefta", name:"قنبلة كفتة", cat:"bomba", img:"tchoco/bomba-kefta.jpg", alt:"قنبلة كفتة", price:55, desc:"قنبلة الكفتة — نفس الوصفة، بالكفتة. الثمن مؤكد من ريل تشوكو. من ريل 16 شتنبر.", reel:"https://www.instagram.com/reel/DdXFmm6tU2W/"},
-  {id:"burger", name:"برغر الدجاج المقرمش", cat:"burger", img:null, initial:"ب", desc:"برغر دجاج مقرمش، خس، طماطم، جبن وبصل مقرمش — كما بان فـ ريل البرومو ديال 29 نونبر.", reel:"https://www.instagram.com/reel/DgVcJhxtyGO/"},
-  {id:"pizza", name:"بيتزا", cat:"burger", img:null, initial:"پ", desc:"بيتزا بالصلصة، الجبن، الكفتة والزيتون — كتتحضر فالبلاصة، كما بانت فـ ريل البرومو.", reel:"https://www.instagram.com/reel/DgVcJhxtyGO/"},
+  {id:"burger", name:"برغر الدجاج المقرمش", cat:"burger", img:"tchoco/stills/menu-burger.jpg", alt:"برغر الدجاج المقرمش — كما بان فـ ريل البرومو ديال 29 نونبر", initial:"ب", desc:"برغر دجاج مقرمش، خس، طماطم، جبن وبصل مقرمش — كما بان فـ ريل البرومو ديال 29 نونبر.", reel:"https://www.instagram.com/reel/DgVcJhxtyGO/"},
+  {id:"pizza", name:"بيتزا", cat:"burger", img:"tchoco/stills/menu-pizza.jpg", alt:"بيتزا كتتحضر فالبلاصة — الجبن كيتزاد فوق الصلصة", initial:"پ", desc:"بيتزا بالصلصة، الجبن، الكفتة والزيتون — كتتحضر فالبلاصة، كما بانت فـ ريل البرومو.", reel:"https://www.instagram.com/reel/DgVcJhxtyGO/"},
   {id:"shawarma", name:"شاورما", cat:"wrap", img:null, initial:"ش", desc:"شاورما — من تخصصات تشوكو اللي كتبان فـ المنيو ديال المحل.", reel:"https://www.instagram.com/tchoco_abd_rahman/"},
-  {id:"wrap-frites", name:"راب محمّل بالفريت", cat:"wrap", img:null, initial:"ر", desc:"راب كبير محشي بالدجاج، الفريت والصوصات — كما بان فـ ريل البرومو ديال 29 نونبر.", reel:"https://www.instagram.com/reel/DgVcJhxtyGO/"}
+  {id:"wrap-frites", name:"راب محمّل بالفريت", cat:"wrap", img:"tchoco/stills/menu-wrap.jpg", alt:"راب كيتطوى فالكوزينة ديال تشوكو", initial:"ر", desc:"راب كبير محشي بالدجاج، الفريت والصوصات — كما بان فـ ريل البرومو ديال 29 نونبر.", reel:"https://www.instagram.com/reel/DgVcJhxtyGO/"}
 ];
 var CAT_LABEL = {tacos:"طاكوس", bomba:"القنابل", burger:"برغر وبيتزا", wrap:"شاورما وراب"};
 
@@ -845,37 +1047,23 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
       var card = e.target.closest(".card"); if (card) card.style.transform = "";
     });
   }
-  /* section videos: autoplay-hardened (scroll into view starts, tap to play when blocked) */
-  var vids = Array.prototype.slice.call(document.querySelectorAll("video[data-vid]"));
-  var tryPlay = function(v){ var p = v.play(); if (p) p.catch(function(){}); };
-  vids.forEach(function(v){
-    var b = document.createElement("button");
-    b.className = "vplay"; b.type = "button"; b.setAttribute("aria-label", "شغّل الفيديو");
-    b.innerHTML = '<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#1A1206"/></svg>';
-    b.addEventListener("click", function(e){ e.preventDefault(); e.stopPropagation(); tryPlay(v); });
-    v.parentElement.appendChild(b); v._vplay = b;
-    v.addEventListener("playing", function(){ b.classList.remove("show"); });
-    v.addEventListener("pause", function(){ if (v.dataset.near === "1") b.classList.add("show"); });
-  });
-  var unlock = function(){ vids.forEach(function(v){ if (v.dataset.near === "1" && v.paused) tryPlay(v); }); };
-  ["pointerdown", "touchstart", "keydown"].forEach(function(ev){ window.addEventListener(ev, unlock, {passive:true}); });
-  if ("IntersectionObserver" in window) {
-    var vio = new IntersectionObserver(function(es){
-      es.forEach(function(en){
-        var v = en.target;
-        if (en.isIntersecting) {
-          v.dataset.near = "1";
-          if (!reduced) tryPlay(v);
-          setTimeout(function(){ if (v.paused && v.dataset.near === "1") v._vplay.classList.add("show"); }, 1300);
-        } else {
-          v.dataset.near = "0"; v.pause(); v._vplay.classList.remove("show");
-        }
+  /* chapter indicator: 01 / 09 — الواجهة */
+  var chNow = document.getElementById("chNow"), chName = document.getElementById("chName");
+  var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene[data-chapter]"));
+  if (chNow && scenes.length) {
+    var setChapter = function(){
+      var cur = scenes[0];
+      scenes.forEach(function(s){
+        var r = s.getBoundingClientRect();
+        if (r.top <= window.innerHeight * .55 && r.bottom > 0) cur = s;
       });
-    }, {threshold: .12});
-    vids.forEach(function(v){ vio.observe(v); });
-  } else if (!reduced) {
-    vids.forEach(function(v){ v.dataset.near = "1"; tryPlay(v); });
+      chNow.textContent = cur.dataset.chapter + " / 09";
+      chName.textContent = " — " + cur.dataset.name;
+    };
+    window.addEventListener("scroll", setChapter, {passive:true});
+    setChapter();
   }
+
 })();
 </script>
 </body>
