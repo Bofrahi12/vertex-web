@@ -239,6 +239,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 .hero{position:relative;min-height:calc(100svh - 64px);overflow:hidden;background:#0b0806;display:flex;align-items:flex-end}
 .hero-img{position:absolute;inset:0}
 .hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:kbhero 26s ease-in-out infinite alternate}
+.hero-img video{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,8,6,.66) 0%,rgba(11,8,6,.16) 32%,rgba(11,8,6,.14) 52%,rgba(11,8,6,.94) 100%)}
 .hero-top{position:absolute;top:0;right:0;left:0;z-index:3;display:flex;justify-content:space-between;gap:10px;padding:16px 20px;font-weight:700;font-size:.92rem;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
 .hero-temp{position:absolute;top:88px;left:20px;z-index:3;text-align:left;text-shadow:0 1px 10px rgba(0,0,0,.7)}
@@ -351,9 +352,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 
 <main id="top">
 
-<!-- ============ 01 · الواجهة (cinematic opening, Tchoco still — NO video) ============ -->
+<!-- ============ 01 · الواجهة (cinematic opening, Pinterest tacos video hero) ============ -->
 <section class="scene hero" id="hero" data-chapter="01" data-name="الواجهة" aria-label="الواجهة">
-  <div class="hero-img"><img id="heroImg" src="tchoco/stills/sig.jpg" alt="Cheesy Volcano — الجبن الذايب كيتسكّب فوق برج البرغر والراب" fetchpriority="high"></div>
+  <div class="hero-img"><video autoplay muted loop playsinline preload="metadata" poster="tchoco/stills/sig.jpg" aria-label="Cheesy Volcano — الجبن الذايب كيتسكّب فوق برج البرغر والراب"><source src="tchoco/hero-pinterest.mp4" type="video/mp4"></video></div>
   <div class="hero-shade"></div>
   <div class="hero-top">
     <span>طنجة — فاست فود</span>
