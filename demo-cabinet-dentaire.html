@@ -37,7 +37,8 @@ nav.chaps a:hover{color:var(--txt)}
 .btn-ghost:hover{background:var(--panel)}
 .btn-sm{padding:10px 18px;font-size:14px}
 .eyebrow{color:var(--acc);font-weight:800;letter-spacing:3px;font-size:12.5px;text-transform:uppercase;font-family:'Marcellus',serif}
-h2.title{font-size:clamp(27px,4.4vw,42px);font-weight:900;line-height:1.35;margin:10px 0 8px}
+h1,h2.title{font-family:'Marcellus',serif;letter-spacing:.3px}
+h2.title{font-size:clamp(27px,4.4vw,42px);font-weight:400;line-height:1.35;margin:10px 0 8px}
 .lede{color:var(--mut);font-size:16.5px;line-height:1.9;max-width:640px}
 section{padding:64px 0}
 /* HERO 3D */
@@ -49,7 +50,7 @@ section{padding:64px 0}
 .hero-inner{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:90px 22px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 @media(max-width:860px){.hero-inner{grid-template-columns:1fr;padding:70px 22px}}
 .hero .eyebrow{color:#8fe3d8}
-.hero h1{font-size:clamp(36px,6vw,60px);font-weight:900;line-height:1.15;margin:14px 0 16px;color:#fff}
+.hero h1{font-size:clamp(36px,6vw,60px);font-weight:400;line-height:1.15;margin:14px 0 16px;color:#fff}
 .hero h1 em{color:#8fe3d8;font-style:normal}
 .hero .lede{color:#d7e8e5}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
@@ -69,9 +70,14 @@ section{padding:64px 0}
 .fc-rdv .dot{width:12px;height:12px;border-radius:50%;background:#22c064;box-shadow:0 0 0 5px rgba(34,192,100,.22)}
 .fc-rdv b{font-size:15.5px}
 .fc-rdv small{display:block;color:var(--mut);font-weight:600;font-size:12.5px}
+/* STATS */
+.stats{background:#fff;border-bottom:1px solid var(--line);padding:0}
+.stats .row{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;padding:30px 0;text-align:center}
+.stats b{display:block;font-size:32px;font-weight:900;color:var(--acc);font-family:'Marcellus',serif}
+.stats span{font-size:14px;color:var(--mut);font-weight:700}
 /* PHOTO CARDS 3D */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transform-style:preserve-3d;will-change:transform;box-shadow:0 6px 20px rgba(16,26,25,.06)}
 .card .ph{height:190px;overflow:hidden}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .card:hover .ph img{transform:scale(1.08)}
@@ -85,6 +91,18 @@ section{padding:64px 0}
 .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .g-item:hover img{transform:scale(1.07)}
 .g-item span{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px}
+/* PROCESS */
+.proc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.proc .pstep{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 26px;text-align:center}
+.proc .pstep .num{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 16px;font-weight:900}
+.proc .pstep h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.proc .pstep p{color:var(--mut);font-size:15px;line-height:1.8}
+/* BANNER */
+.banner{position:relative;padding:110px 0;background:url('https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1600&q=80') center/cover}
+.banner::before{content:'';position:absolute;inset:0;background:rgba(6,42,40,.74)}
+.banner .wrap{position:relative;text-align:center;color:#fff}
+.banner h2{font-size:clamp(26px,4vw,40px);font-weight:400;font-family:'Marcellus',serif;line-height:1.4}
+.banner p{color:#d7e8e5;margin:12px auto 26px;font-size:16.5px;max-width:560px;line-height:1.9}
 .why{background:var(--bg2)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
@@ -97,14 +115,23 @@ section{padding:64px 0}
 .review .who{font-weight:800;font-size:14.5px}
 .review .who small{display:block;color:var(--mut);font-weight:600}
 .note{font-size:13.5px;color:var(--mut);margin-top:18px}
+/* FAQ */
+.faq-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
+.faq-item button{width:100%;text-align:left;background:none;border:0;padding:18px 22px;font-family:inherit;font-size:16.5px;font-weight:800;color:var(--txt);cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq-item .a{display:none;padding:0 22px 18px;color:var(--mut);font-size:15.5px;line-height:1.9}
+.faq-item.open .a{display:block}
+.faq-item button .pm{color:var(--acc);font-size:22px;font-weight:400}
 .hours{background:var(--acc);color:#fff;border-radius:22px;padding:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
 .hours h3{font-size:22px;font-weight:800;margin-bottom:12px}
 .hours ul{list-style:none;line-height:2.1;font-size:15.5px}
 .hours ul b{float:right}
 .hours .big{font-size:26px;font-weight:900}
-footer{background:#101a19;color:#b9c6c2;padding:34px 0;font-size:14px;line-height:1.9}
+footer{background:#101a19;color:#b9c6c2;padding:34px 0 90px;font-size:14px;line-height:1.9}
 footer b{color:#fff}
 .float-wa{position:fixed;right:18px;bottom:18px;z-index:300;background:var(--wa);color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:290;display:none;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
+.sticky-cta .btn{flex:1;justify-content:center;padding:13px 10px;font-size:14.5px}
+@media(max-width:760px){.sticky-cta{display:flex}.float-wa{display:none}body{padding-bottom:64px}}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 </style>
@@ -153,6 +180,15 @@ footer b{color:#fff}
   </div>
 </section>
 
+<div class="stats">
+  <div class="wrap row">
+    <div><b>5,0 ★</b><span>Note moyenne Google</span></div>
+    <div><b>2 min</b><span>Pour réserver sur DabaDoc</span></div>
+    <div><b>6 soins</b><span>Pour toute la famille</span></div>
+    <div><b>24h/24</b><span>Réservation en ligne</span></div>
+  </div>
+</div>
+
 <section id="soins">
   <div class="wrap">
     <div class="eyebrow reveal">Nos soins</div>
@@ -182,6 +218,26 @@ footer b{color:#fff}
   </div>
 </section>
 
+<section id="comment" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow reveal">Simple et rapide</div>
+    <h2 class="title reveal">Prendre rendez-vous en 3 étapes</h2>
+    <div class="proc">
+      <div class="pstep reveal"><div class="num">1</div><h3>Vous nous trouvez sur Google</h3><p>Le cabinet apparaît en premier quand un patient cherche un dentiste dans votre ville.</p></div>
+      <div class="pstep reveal"><div class="num">2</div><h3>Vous réservez sur DabaDoc</h3><p>Un clic sur « Prendre RDV » et le patient choisit son créneau — sans appeler.</p></div>
+      <div class="pstep reveal"><div class="num">3</div><h3>Vous repartez en souriant</h3><p>Accueil, soin et suivi — le patient est rassuré avant même d'arriver.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="banner">
+  <div class="wrap">
+    <h2>« Un sourire sain commence<br>par une première visite. »</h2>
+    <p>Prenez rendez-vous en ligne dès maintenant — le cabinet vous attend.</p>
+    <a class="btn" href="https://www.dabadoc.com" target="_blank" rel="noopener">📅 Prendre rendez-vous sur DabaDoc</a>
+  </div>
+</section>
+
 <section id="pourquoi" class="why">
   <div class="wrap">
     <div class="eyebrow reveal">Pourquoi ce site ?</div>
@@ -205,6 +261,17 @@ footer b{color:#fff}
       <div class="review reveal"><div class="stars">★★★★★</div><p>« Mes enfants n'ont plus peur du dentiste. Une équipe douce et à l'écoute. »</p><div class="who">Khadija M.<small>Patiente</small></div></div>
     </div>
     <p class="note">Avis d'exemple — le site final affichera vos vrais avis Google.</p>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap" style="max-width:820px">
+    <div class="eyebrow reveal">Questions fréquentes</div>
+    <h2 class="title reveal">Tout ce qu'il faut savoir</h2>
+    <div class="faq-item reveal"><button>Comment prendre rendez-vous ? <span class="pm">+</span></button><div class="a">En 2 minutes sur DabaDoc via le bouton « Prendre RDV », ou directement sur WhatsApp au 0617 943 111.</div></div>
+    <div class="faq-item reveal"><button>Acceptez-vous les urgences dentaires ? <span class="pm">+</span></button><div class="a">Oui — en cas de douleur ou de dent cassée, contactez-nous sur WhatsApp et nous vous trouvons un créneau rapidement.</div></div>
+    <div class="faq-item reveal"><button>Quels sont vos tarifs ? <span class="pm">+</span></button><div class="a">Les tarifs dépendent du soin. Ils vous sont expliqués clairement au cabinet avant tout traitement — contactez-nous pour un devis.</div></div>
+    <div class="faq-item reveal"><button>Où se trouve le cabinet ? <span class="pm">+</span></button><div class="a">L'adresse exacte et l'itinéraire Google Maps seront affichés ici sur le site final.</div></div>
   </div>
 </section>
 
@@ -239,11 +306,24 @@ footer b{color:#fff}
 </footer>
 
 <a class="float-wa" href="https://wa.me/212617943111" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<div class="sticky-cta">
+  <a class="btn" href="https://www.dabadoc.com" target="_blank" rel="noopener">📅 Prendre RDV</a>
+  <a class="btn btn-wa" href="https://wa.me/212617943111" target="_blank" rel="noopener">💬 WhatsApp</a>
+</div>
 
 <script>
 // Reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// FAQ accordion
+document.querySelectorAll('.faq-item button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement;
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open');i.querySelector('.pm').textContent='+';});
+    if(!wasOpen){item.classList.add('open');btn.querySelector('.pm').textContent='−';}
+  });
+});
 // 3D tilt on cards (mouse)
 document.querySelectorAll('[data-tilt]').forEach(el=>{
   el.addEventListener('mousemove',ev=>{
