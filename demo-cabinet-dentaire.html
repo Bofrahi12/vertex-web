@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Cabinet Dentaire — Votre sourire mérite le meilleur | Démo VERTEX WEB</title>
+<meta name="description" content="Démo gratuite : un site moderne pour votre cabinet dentaire — visible n°1 sur Google, rendez-vous DabaDoc intégré, avis patients et contact WhatsApp.">
+<meta name="theme-color" content="#0b7a75">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦷</text></svg>">
+<style>
+:root{--bg:#f6f7f5;--bg2:#eef1ee;--panel:#ffffff;--line:#d9e0d9;--acc:#0b7a75;--acc2:#0a5f5a;--txt:#101a19;--mut:#556662;--wa:#22c064;--gold:#c9a227}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--acc);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.demobar{background:#000;color:#ffd977;text-align:center;font-size:13.5px;padding:9px 14px;border-bottom:1px solid #3a2f10;line-height:1.7}
+.demobar b{color:#fff}
+header{position:sticky;top:0;z-index:140;background:rgba(246,247,245,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 22px;max-width:1180px;margin:0 auto}
+.logo{font-weight:900;font-size:21px;letter-spacing:.4px;white-space:nowrap}
+.logo b{color:var(--acc)}
+nav.chaps{display:flex;gap:20px;font-size:13.5px;color:var(--mut);font-weight:700}
+nav.chaps a:hover{color:var(--txt)}
+@media(max-width:760px){nav.chaps{display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#fff;padding:13px 26px;border-radius:999px;font-weight:800;font-size:15.5px;border:0;cursor:pointer;transition:transform .25s,filter .25s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-wa{background:var(--wa)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--txt)}
+.btn-ghost:hover{background:var(--panel)}
+.btn-sm{padding:10px 18px;font-size:14px}
+.eyebrow{color:var(--acc);font-weight:800;letter-spacing:3px;font-size:12.5px;text-transform:uppercase;font-family:'Marcellus',serif}
+h2.title{font-size:clamp(27px,4.4vw,42px);font-weight:900;line-height:1.35;margin:10px 0 8px}
+.lede{color:var(--mut);font-size:16.5px;line-height:1.9;max-width:640px}
+section{padding:64px 0}
+.hero{padding:72px 0 64px;background:linear-gradient(180deg,#e7f2f0 0%,var(--bg) 100%)}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:900;line-height:1.2;margin:14px 0 16px}
+.hero h1 em{color:var(--acc);font-style:normal}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;font-size:14.5px;color:var(--mut);font-weight:700}
+.trust span b{color:var(--txt)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.card .ico{font-size:34px;margin-bottom:12px}
+.card h3{font-size:19px;font-weight:800;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px;line-height:1.8}
+.why{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.step .num{font-family:'Marcellus',serif;font-size:40px;color:var(--acc);font-weight:400}
+.step h3{font-size:18px;font-weight:800;margin:8px 0 6px}
+.step p{color:var(--mut);font-size:15px;line-height:1.8}
+.review{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
+.review .stars{color:var(--gold);font-size:18px;letter-spacing:2px}
+.review p{font-size:16px;line-height:1.85;margin:12px 0}
+.review .who{font-weight:800;font-size:14.5px}
+.review .who small{display:block;color:var(--mut);font-weight:600}
+.note{font-size:13.5px;color:var(--mut);margin-top:18px}
+.hours{background:var(--acc);color:#fff;border-radius:22px;padding:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+.hours h3{font-size:22px;font-weight:800;margin-bottom:12px}
+.hours ul{list-style:none;line-height:2.1;font-size:15.5px}
+.hours ul b{float:right}
+.hours .big{font-size:26px;font-weight:900}
+footer{background:#101a19;color:#b9c6c2;padding:34px 0;font-size:14px;line-height:1.9}
+footer b{color:#fff}
+.float-wa{position:fixed;right:18px;bottom:18px;z-index:300;background:var(--wa);color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+
+<div class="demobar">🦷 <b>DÉMO GRATUITE</b> — Aperçu de ce que pourrait être le site de votre cabinet · Réalisée par <b>VERTEX WEB</b></div>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#">🦷 <b>Cabinet</b> Dentaire</a>
+    <nav class="chaps">
+      <a href="#soins">Soins</a>
+      <a href="#pourquoi">Pourquoi ce site ?</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-sm" href="https://www.dabadoc.com" target="_blank" rel="noopener">Prendre RDV</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Cabinet dentaire · Démo</div>
+    <h1>Votre sourire<br>mérite <em>le meilleur</em></h1>
+    <p class="lede">Un site moderne qui place votre cabinet en première position sur Google et transforme les visiteurs en patients — avec la réservation en ligne que vos patients connaissent déjà.</p>
+    <div class="cta">
+      <a class="btn" href="https://www.dabadoc.com" target="_blank" rel="noopener">📅 Prendre rendez-vous sur DabaDoc</a>
+      <a class="btn btn-wa" href="https://wa.me/212617943111" target="_blank" rel="noopener">WhatsApp · 0617 943 111</a>
+    </div>
+    <div class="trust">
+      <span>★ <b>5/5</b> — avis Google</span>
+      <span>📅 <b>RDV en ligne</b> 24h/24 via DabaDoc</span>
+      <span>📍 <b>Facile à trouver</b> sur Google</span>
+    </div>
+  </div>
+</section>
+
+<section id="soins">
+  <div class="wrap">
+    <div class="eyebrow">Nos soins</div>
+    <h2 class="title">Des soins complets, pour toute la famille</h2>
+    <p class="lede">Chaque soin est expliqué simplement sur le site — le patient arrive déjà rassuré, et il réserve en un clic.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">🦷</div><h3>Soins &amp; Détartrage</h3><p>Contrôle, caries, détartrage et prévention — la base d'un sourire en bonne santé.</p></div>
+      <div class="card"><div class="ico">✨</div><h3>Esthétique du sourire</h3><p>Facettes, blanchiment et harmonie du sourire, avec des résultats naturels.</p></div>
+      <div class="card"><div class="ico">🔩</div><h3>Implantologie</h3><p>Des implants durables pour remplacer une dent manquante en toute confiance.</p></div>
+      <div class="card"><div class="ico">😁</div><h3>Orthodontie &amp; Aligneurs</h3><p>Alignez vos dents discrètement, sans bagues visibles.</p></div>
+      <div class="card"><div class="ico">👶</div><h3>Pédodontie</h3><p>Un accueil doux pour les enfants, pour qu'ils aiment venir chez le dentiste.</p></div>
+      <div class="card"><div class="ico">🚨</div><h3>Urgences dentaires</h3><p>Douleur, dent cassée, abcès — une prise en charge rapide quand il faut.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pourquoi" class="why">
+  <div class="wrap">
+    <div class="eyebrow">Pourquoi ce site ?</div>
+    <h2 class="title">DabaDoc gère vos rendez-vous.<br>Le site amène les patients.</h2>
+    <p class="lede">Vos patients réservent déjà sur DabaDoc. Le site ne le remplace pas — il le complète, et le bouton de rendez-vous renvoie directement vers votre DabaDoc.</p>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Visible n°1 sur Google</h3><p>Quand un patient cherche un dentiste dans votre ville, c'est votre cabinet qu'il trouve en premier.</p></div>
+      <div class="step"><div class="num">02</div><h3>Confiance immédiate</h3><p>Services clairs, avis patients et photos du cabinet : le visiteur est rassuré avant même d'appeler.</p></div>
+      <div class="step"><div class="num">03</div><h3>Réservation en un clic</h3><p>Le bouton « Prendre RDV » renvoie vers votre DabaDoc — aucune double gestion, un seul agenda.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <div class="eyebrow">Ils nous font confiance</div>
+    <h2 class="title">Ce que disent nos patients</h2>
+    <div class="grid">
+      <div class="review"><div class="stars">★★★★★</div><p>« Accueil chaleureux, explications claires et aucun stress. Je recommande vivement. »</p><div class="who">Salma B.<small>Patiente</small></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>« J'ai réservé en ligne en deux minutes et j'ai été prise à l'heure. Très professionnel. »</p><div class="who">Youssef E.<small>Patient</small></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>« Mes enfants n'ont plus peur du dentiste. Une équipe douce et à l'écoute. »</p><div class="who">Khadija M.<small>Patiente</small></div></div>
+    </div>
+    <p class="note">Avis d'exemple — le site final affichera vos vrais avis Google.</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="hours">
+      <div>
+        <h3>🕐 Horaires d'ouverture</h3>
+        <ul>
+          <li>Lundi — Vendredi <b>09:00 – 13:00 · 15:00 – 19:00</b></li>
+          <li>Samedi <b>09:00 – 13:00</b></li>
+          <li>Dimanche <b>Fermé</b></li>
+        </ul>
+      </div>
+      <div>
+        <h3>📞 Contact &amp; rendez-vous</h3>
+        <p style="line-height:2">Téléphone / WhatsApp<br><span class="big">0617 943 111</span></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <a class="btn" href="https://www.dabadoc.com" target="_blank" rel="noopener">📅 DabaDoc</a>
+          <a class="btn btn-wa" href="https://wa.me/212617943111" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Cabinet Dentaire</b> — Démo gratuite réalisée par <b>VERTEX WEB</b>, Tanger.<br>
+    Les textes, horaires et avis sont des exemples — le site final reprendra vos informations réelles, vos photos et votre lien DabaDoc.
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/212617943111" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+</body>
+</html>
