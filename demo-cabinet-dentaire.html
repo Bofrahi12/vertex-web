@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#0b7a75">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦷</text></svg>">
 <style>
@@ -39,17 +40,51 @@ nav.chaps a:hover{color:var(--txt)}
 h2.title{font-size:clamp(27px,4.4vw,42px);font-weight:900;line-height:1.35;margin:10px 0 8px}
 .lede{color:var(--mut);font-size:16.5px;line-height:1.9;max-width:640px}
 section{padding:64px 0}
-.hero{padding:72px 0 64px;background:linear-gradient(180deg,#e7f2f0 0%,var(--bg) 100%)}
-.hero h1{font-size:clamp(34px,6vw,58px);font-weight:900;line-height:1.2;margin:14px 0 16px}
-.hero h1 em{color:var(--acc);font-style:normal}
+/* HERO 3D */
+.hero{position:relative;padding:0;min-height:92vh;display:flex;align-items:center;overflow:hidden;background:#0a5f5a}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;animation:kb 22s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translateY(0)}to{transform:scale(1.14) translateY(-12px)}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(6,42,40,.88) 0%,rgba(6,42,40,.62) 45%,rgba(6,42,40,.18) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:90px 22px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+@media(max-width:860px){.hero-inner{grid-template-columns:1fr;padding:70px 22px}}
+.hero .eyebrow{color:#8fe3d8}
+.hero h1{font-size:clamp(36px,6vw,60px);font-weight:900;line-height:1.15;margin:14px 0 16px;color:#fff}
+.hero h1 em{color:#8fe3d8;font-style:normal}
+.hero .lede{color:#d7e8e5}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;font-size:14.5px;color:var(--mut);font-weight:700}
-.trust span b{color:var(--txt)}
+.hero .trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;font-size:14.5px;color:#cfe4e1;font-weight:700}
+.hero .trust span b{color:#fff}
+.hero-cards{position:relative;height:380px;perspective:1200px}
+@media(max-width:860px){.hero-cards{height:300px}}
+.float-card{position:absolute;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.96);box-shadow:0 24px 60px rgba(0,0,0,.35);will-change:transform;transition:transform .18s ease-out}
+.float-card img{width:100%;height:100%;object-fit:cover}
+.fc-main{inset:0 0 60px 30px}
+.fc-main img{height:100%}
+.fc-badge{left:0;bottom:16px;padding:16px 20px;display:flex;gap:14px;align-items:center}
+.fc-badge .stars{color:var(--gold);font-size:17px;letter-spacing:2px}
+.fc-badge b{font-size:17px}
+.fc-badge small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+.fc-rdv{right:0;top:0;padding:14px 18px;display:flex;gap:12px;align-items:center}
+.fc-rdv .dot{width:12px;height:12px;border-radius:50%;background:#22c064;box-shadow:0 0 0 5px rgba(34,192,100,.22)}
+.fc-rdv b{font-size:15.5px}
+.fc-rdv small{display:block;color:var(--mut);font-weight:600;font-size:12.5px}
+/* PHOTO CARDS 3D */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
-.card .ico{font-size:34px;margin-bottom:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transform-style:preserve-3d;will-change:transform}
+.card .ph{height:190px;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.08)}
+.card .tx{padding:22px 24px 26px}
 .card h3{font-size:19px;font-weight:800;margin-bottom:6px}
 .card p{color:var(--mut);font-size:15px;line-height:1.8}
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+@media(max-width:760px){.gallery{grid-template-columns:1fr}}
+.g-item{border-radius:18px;overflow:hidden;height:280px;position:relative;transform-style:preserve-3d;will-change:transform}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.g-item:hover img{transform:scale(1.07)}
+.g-item span{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px}
 .why{background:var(--bg2)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
@@ -70,6 +105,8 @@ section{padding:64px 0}
 footer{background:#101a19;color:#b9c6c2;padding:34px 0;font-size:14px;line-height:1.9}
 footer b{color:#fff}
 .float-wa{position:fixed;right:18px;bottom:18px;z-index:300;background:var(--wa);color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -81,6 +118,7 @@ footer b{color:#fff}
     <a class="logo" href="#">🦷 <b>Cabinet</b> Dentaire</a>
     <nav class="chaps">
       <a href="#soins">Soins</a>
+      <a href="#cabinet">Le cabinet</a>
       <a href="#pourquoi">Pourquoi ce site ?</a>
       <a href="#avis">Avis</a>
       <a href="#contact">Contact</a>
@@ -89,60 +127,82 @@ footer b{color:#fff}
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Cabinet dentaire · Démo</div>
-    <h1>Votre sourire<br>mérite <em>le meilleur</em></h1>
-    <p class="lede">Un site moderne qui place votre cabinet en première position sur Google et transforme les visiteurs en patients — avec la réservation en ligne que vos patients connaissent déjà.</p>
-    <div class="cta">
-      <a class="btn" href="https://www.dabadoc.com" target="_blank" rel="noopener">📅 Prendre rendez-vous sur DabaDoc</a>
-      <a class="btn btn-wa" href="https://wa.me/212617943111" target="_blank" rel="noopener">WhatsApp · 0617 943 111</a>
+<section class="hero" id="hero">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=80" alt="Cabinet dentaire moderne"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Cabinet dentaire · Démo</div>
+      <h1>Votre sourire<br>mérite <em>le meilleur</em></h1>
+      <p class="lede">Un site moderne qui place votre cabinet en première position sur Google et transforme les visiteurs en patients — avec la réservation en ligne que vos patients connaissent déjà.</p>
+      <div class="cta">
+        <a class="btn" href="https://www.dabadoc.com" target="_blank" rel="noopener">📅 Prendre rendez-vous sur DabaDoc</a>
+        <a class="btn btn-wa" href="https://wa.me/212617943111" target="_blank" rel="noopener">WhatsApp · 0617 943 111</a>
+      </div>
+      <div class="trust">
+        <span>★ <b>5/5</b> — avis Google</span>
+        <span>📅 <b>RDV en ligne</b> 24h/24 via DabaDoc</span>
+        <span>📍 <b>Facile à trouver</b> sur Google</span>
+      </div>
     </div>
-    <div class="trust">
-      <span>★ <b>5/5</b> — avis Google</span>
-      <span>📅 <b>RDV en ligne</b> 24h/24 via DabaDoc</span>
-      <span>📍 <b>Facile à trouver</b> sur Google</span>
+    <div class="hero-cards" id="heroCards">
+      <div class="float-card fc-main" data-depth="18"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&q=80" alt="Le dentiste explique la radio à sa patiente"></div>
+      <div class="float-card fc-rdv" data-depth="34"><span class="dot"></span><span><b>Rendez-vous en ligne</b><small>via DabaDoc — 24h/24</small></span></div>
+      <div class="float-card fc-badge" data-depth="26"><span style="font-size:30px">🦷</span><span><span class="stars">★★★★★</span><b> 5,0 sur Google</b><small>Patients satisfaits</small></span></div>
     </div>
   </div>
 </section>
 
 <section id="soins">
   <div class="wrap">
-    <div class="eyebrow">Nos soins</div>
-    <h2 class="title">Des soins complets, pour toute la famille</h2>
-    <p class="lede">Chaque soin est expliqué simplement sur le site — le patient arrive déjà rassuré, et il réserve en un clic.</p>
+    <div class="eyebrow reveal">Nos soins</div>
+    <h2 class="title reveal">Des soins complets, pour toute la famille</h2>
+    <p class="lede reveal">Chaque soin est expliqué simplement sur le site — le patient arrive déjà rassuré, et il réserve en un clic.</p>
     <div class="grid">
-      <div class="card"><div class="ico">🦷</div><h3>Soins &amp; Détartrage</h3><p>Contrôle, caries, détartrage et prévention — la base d'un sourire en bonne santé.</p></div>
-      <div class="card"><div class="ico">✨</div><h3>Esthétique du sourire</h3><p>Facettes, blanchiment et harmonie du sourire, avec des résultats naturels.</p></div>
-      <div class="card"><div class="ico">🔩</div><h3>Implantologie</h3><p>Des implants durables pour remplacer une dent manquante en toute confiance.</p></div>
-      <div class="card"><div class="ico">😁</div><h3>Orthodontie &amp; Aligneurs</h3><p>Alignez vos dents discrètement, sans bagues visibles.</p></div>
-      <div class="card"><div class="ico">👶</div><h3>Pédodontie</h3><p>Un accueil doux pour les enfants, pour qu'ils aiment venir chez le dentiste.</p></div>
-      <div class="card"><div class="ico">🚨</div><h3>Urgences dentaires</h3><p>Douleur, dent cassée, abcès — une prise en charge rapide quand il faut.</p></div>
+      <div class="card reveal" data-tilt><div class="ph"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=800&q=80" alt="Examen dentaire"></div><div class="tx"><h3>Soins &amp; Détartrage</h3><p>Contrôle, caries, détartrage et prévention — la base d'un sourire en bonne santé.</p></div></div>
+      <div class="card reveal" data-tilt><div class="ph"><img src="https://images.unsplash.com/photo-1588776813677-77aaf5595b83?auto=format&fit=crop&w=800&q=80" alt="Soin dentaire"></div><div class="tx"><h3>Esthétique du sourire</h3><p>Facettes, blanchiment et harmonie du sourire, avec des résultats naturels.</p></div></div>
+      <div class="card reveal" data-tilt><div class="ph"><img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80" alt="Radio dentaire"></div><div class="tx"><h3>Implantologie</h3><p>Des implants durables pour remplacer une dent manquante en toute confiance.</p></div></div>
+      <div class="card reveal" data-tilt><div class="ph"><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&h=500&crop=entropy&q=80" alt="Consultation"></div><div class="tx"><h3>Orthodontie &amp; Aligneurs</h3><p>Alignez vos dents discrètement, sans bagues visibles.</p></div></div>
+      <div class="card reveal" data-tilt><div class="ph"><img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&h=500&crop=entropy&q=80" alt="Salle de soins"></div><div class="tx"><h3>Pédodontie</h3><p>Un accueil doux pour les enfants, pour qu'ils aiment venir chez le dentiste.</p></div></div>
+      <div class="card reveal" data-tilt><div class="ph"><img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=800&q=80" alt="Urgence dentaire"></div><div class="tx"><h3>Urgences dentaires</h3><p>Douleur, dent cassée, abcès — une prise en charge rapide quand il faut.</p></div></div>
     </div>
+  </div>
+</section>
+
+<section id="cabinet" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow reveal">Le cabinet en images</div>
+    <h2 class="title reveal">Un cabinet moderne, un accueil chaleureux</h2>
+    <div class="gallery">
+      <div class="g-item reveal" data-tilt><img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=900&q=80" alt="Salle de soins moderne"><span>✦ Salle de soins</span></div>
+      <div class="g-item reveal" data-tilt><img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=900&h=700&crop=entropy&q=80" alt="Consultation"><span>✦ Consultation &amp; écoute</span></div>
+      <div class="g-item reveal" data-tilt><img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=900&h=700&crop=entropy&q=80" alt="Équipement moderne"><span>✦ Équipement moderne</span></div>
+    </div>
+    <p class="note">Photos d'illustration — le site final reprendra vos vraies photos du cabinet.</p>
   </div>
 </section>
 
 <section id="pourquoi" class="why">
   <div class="wrap">
-    <div class="eyebrow">Pourquoi ce site ?</div>
-    <h2 class="title">DabaDoc gère vos rendez-vous.<br>Le site amène les patients.</h2>
-    <p class="lede">Vos patients réservent déjà sur DabaDoc. Le site ne le remplace pas — il le complète, et le bouton de rendez-vous renvoie directement vers votre DabaDoc.</p>
+    <div class="eyebrow reveal">Pourquoi ce site ?</div>
+    <h2 class="title reveal">DabaDoc gère vos rendez-vous.<br>Le site amène les patients.</h2>
+    <p class="lede reveal">Vos patients réservent déjà sur DabaDoc. Le site ne le remplace pas — il le complète, et le bouton de rendez-vous renvoie directement vers votre DabaDoc.</p>
     <div class="steps">
-      <div class="step"><div class="num">01</div><h3>Visible n°1 sur Google</h3><p>Quand un patient cherche un dentiste dans votre ville, c'est votre cabinet qu'il trouve en premier.</p></div>
-      <div class="step"><div class="num">02</div><h3>Confiance immédiate</h3><p>Services clairs, avis patients et photos du cabinet : le visiteur est rassuré avant même d'appeler.</p></div>
-      <div class="step"><div class="num">03</div><h3>Réservation en un clic</h3><p>Le bouton « Prendre RDV » renvoie vers votre DabaDoc — aucune double gestion, un seul agenda.</p></div>
+      <div class="step reveal"><div class="num">01</div><h3>Visible n°1 sur Google</h3><p>Quand un patient cherche un dentiste dans votre ville, c'est votre cabinet qu'il trouve en premier.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3>Confiance immédiate</h3><p>Services clairs, avis patients et photos du cabinet : le visiteur est rassuré avant même d'appeler.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>Réservation en un clic</h3><p>Le bouton « Prendre RDV » renvoie vers votre DabaDoc — aucune double gestion, un seul agenda.</p></div>
     </div>
   </div>
 </section>
 
 <section id="avis">
   <div class="wrap">
-    <div class="eyebrow">Ils nous font confiance</div>
-    <h2 class="title">Ce que disent nos patients</h2>
+    <div class="eyebrow reveal">Ils nous font confiance</div>
+    <h2 class="title reveal">Ce que disent nos patients</h2>
     <div class="grid">
-      <div class="review"><div class="stars">★★★★★</div><p>« Accueil chaleureux, explications claires et aucun stress. Je recommande vivement. »</p><div class="who">Salma B.<small>Patiente</small></div></div>
-      <div class="review"><div class="stars">★★★★★</div><p>« J'ai réservé en ligne en deux minutes et j'ai été prise à l'heure. Très professionnel. »</p><div class="who">Youssef E.<small>Patient</small></div></div>
-      <div class="review"><div class="stars">★★★★★</div><p>« Mes enfants n'ont plus peur du dentiste. Une équipe douce et à l'écoute. »</p><div class="who">Khadija M.<small>Patiente</small></div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>« Accueil chaleureux, explications claires et aucun stress. Je recommande vivement. »</p><div class="who">Salma B.<small>Patiente</small></div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>« J'ai réservé en ligne en deux minutes et j'ai été prise à l'heure. Très professionnel. »</p><div class="who">Youssef E.<small>Patient</small></div></div>
+      <div class="review reveal"><div class="stars">★★★★★</div><p>« Mes enfants n'ont plus peur du dentiste. Une équipe douce et à l'écoute. »</p><div class="who">Khadija M.<small>Patiente</small></div></div>
     </div>
     <p class="note">Avis d'exemple — le site final affichera vos vrais avis Google.</p>
   </div>
@@ -150,7 +210,7 @@ footer b{color:#fff}
 
 <section id="contact">
   <div class="wrap">
-    <div class="hours">
+    <div class="hours reveal">
       <div>
         <h3>🕐 Horaires d'ouverture</h3>
         <ul>
@@ -174,11 +234,46 @@ footer b{color:#fff}
 <footer>
   <div class="wrap">
     <b>Cabinet Dentaire</b> — Démo gratuite réalisée par <b>VERTEX WEB</b>, Tanger.<br>
-    Les textes, horaires et avis sont des exemples — le site final reprendra vos informations réelles, vos photos et votre lien DabaDoc.
+    Les textes, horaires et avis sont des exemples, et les photos des images d'illustration — le site final reprendra vos informations réelles, vos photos et votre lien DabaDoc.
   </div>
 </footer>
 
 <a class="float-wa" href="https://wa.me/212617943111" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script>
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// 3D tilt on cards (mouse)
+document.querySelectorAll('[data-tilt]').forEach(el=>{
+  el.addEventListener('mousemove',ev=>{
+    const r=el.getBoundingClientRect();
+    const x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+    el.style.transform=`perspective(900px) rotateY(${x*9}deg) rotateX(${-y*9}deg) translateY(-4px)`;
+  });
+  el.addEventListener('mouseleave',()=>{el.style.transform=''});
+});
+// Hero floating cards: mouse parallax + gyroscope (mobile)
+const heroCards=document.querySelectorAll('.float-card');
+function moveCards(nx,ny){
+  heroCards.forEach(c=>{
+    const d=parseFloat(c.dataset.depth||20);
+    c.style.transform=`translate3d(${nx*d}px,${ny*d}px,0)`;
+  });
+}
+const hero=document.getElementById('hero');
+hero.addEventListener('mousemove',ev=>{
+  const r=hero.getBoundingClientRect();
+  moveCards((ev.clientX-r.left)/r.width-.5,(ev.clientY-r.top)/r.height-.5);
+});
+hero.addEventListener('mouseleave',()=>moveCards(0,0));
+window.addEventListener('deviceorientation',ev=>{
+  if(ev.gamma==null&&ev.beta==null)return;
+  const nx=Math.max(-1,Math.min(1,(ev.gamma||0)/25));
+  const ny=Math.max(-1,Math.min(1,((ev.beta||45)-45)/25));
+  moveCards(nx,ny);
+},{passive:true});
+</script>
 
 </body>
 </html>
