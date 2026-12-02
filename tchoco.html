@@ -329,6 +329,69 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 @media(max-width:820px){.findus-grid{grid-template-columns:1fr}}
 .findus-still{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
 .findus-still img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+/* ---------- menu book presentation — pin 1 dark app framing + pin 2 luxury 3D book look ---------- */
+.book-sec{background:radial-gradient(720px 420px at 50% 16%,rgba(37,211,102,.15),transparent 65%),radial-gradient(620px 380px at 50% 32%,rgba(255,176,32,.10),transparent 60%),#0b0806;border-block:1px solid var(--line)}
+.book-stage{perspective:1600px;max-width:560px;margin:0 auto;touch-action:pan-y}
+.book3d{transform-style:preserve-3d;will-change:transform}
+.book{position:relative;width:min(500px,92vw);margin:0 auto;aspect-ratio:3/4;transform-style:preserve-3d}
+.book-under{position:absolute;inset:0;border-radius:6px 14px 14px 6px;background:#e9dcba;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.book-under.u2{transform:translate(5px,5px);background:#dccda6}
+.book-under.u3{transform:translate(10px,10px);background:#cfbd93}
+.book-rings{position:absolute;top:20%;bottom:20%;left:-11px;width:22px;z-index:40;pointer-events:none}
+.book-rings i{position:absolute;left:0;width:22px;height:22px;border:3px solid #c9a24b;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4d98a,#b08d3e 70%);box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.book-rings i:nth-child(1){top:0}
+.book-rings i:nth-child(2){top:50%;margin-top:-11px}
+.book-rings i:nth-child(3){bottom:0}
+.book-page{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(160deg,#fbf6ea,#f3ead3 60%,#eee2c4);color:#2b1d0e;border-radius:6px 14px 14px 6px;box-shadow:0 18px 44px rgba(0,0,0,.5);overflow:hidden;transform-origin:left center;will-change:transform,opacity;z-index:10}
+.book-page.turning{transition:transform .68s cubic-bezier(.45,.05,.25,1),opacity .68s ease;transform:rotateY(-160deg) translateX(-8%);opacity:0}
+.book-page.turning-back{transition:transform .68s cubic-bezier(.45,.05,.25,1),opacity .68s ease;transform-origin:right center;transform:rotateY(160deg) translateX(8%);opacity:0}
+.book-page.hidden-page{display:none}
+.page-frame{position:absolute;inset:10px;border:1px solid rgba(176,141,62,.75);border-radius:4px 10px 10px 4px;pointer-events:none}
+.page-frame::before{content:"";position:absolute;inset:4px;border:1px solid rgba(176,141,62,.45);border-radius:3px 8px 8px 3px}
+.page-corner{position:absolute;color:#b08d3e;font-size:.95rem;line-height:1;z-index:2}
+.page-corner.tl{top:16px;left:16px}
+.page-corner.tr{top:16px;right:16px}
+.page-corner.bl{bottom:16px;left:16px}
+.page-corner.br{bottom:16px;right:16px}
+.page{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 28px 22px;height:100%;gap:10px}
+.page .p-kicker{color:#9a7f45;font-weight:800;letter-spacing:1px;font-size:.82rem}
+.page h3{font-family:'Amiri',Georgia,serif;font-weight:700;font-size:clamp(1.55rem,6.5vw,2.1rem);line-height:1.35;color:#2b1d0e}
+.page .p-title-latin{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(1.9rem,8vw,2.6rem);letter-spacing:2px;color:#2b1d0e;line-height:1.15}
+.page .p-desc{color:#6b5636;font-size:.96rem;line-height:1.65;max-width:340px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.page .p-photo{width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;box-shadow:0 10px 26px rgba(60,40,10,.35);border:1px solid rgba(176,141,62,.4);background:#e8d9b0}
+.page .p-photo img{width:100%;height:100%;object-fit:cover}
+.page .p-photo.typo{display:grid;place-items:center;background:linear-gradient(135deg,#e8d9b0,#d9c48d)}
+.page .p-photo.typo b{font-family:'Amiri',serif;font-size:4.2rem;color:#8a6a25;line-height:1}
+.page .p-rule{color:#b08d3e;letter-spacing:4px;font-size:.9rem}
+.page .p-foot{margin-top:auto;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.page .p-price-row{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px}
+.page .p-price{font-weight:900;color:#8a6a25;font-size:1.15rem}
+.page .p-price small{display:block;font-size:.8rem;color:#9a7f45;font-weight:700}
+.page .p-add{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,#ffb020,#ff7a1a);color:#17100a;font-size:1.6rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(255,150,20,.45);font-family:inherit;line-height:1}
+.page .p-add.added{background:linear-gradient(135deg,#25d366,#1da851);color:#fff}
+.page .p-pageno{font-family:Georgia,serif;font-size:.8rem;color:#9a7f45;letter-spacing:2px}
+.page .p-cta{margin-top:6px}
+.book-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:24px}
+.book-arrow{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--amber);font-size:1.5rem;cursor:pointer;font-family:inherit;line-height:1}
+.book-arrow:disabled{opacity:.35;cursor:default}
+.book-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:220px}
+.book-dots button{width:9px;height:9px;border-radius:50%;border:0;background:#3a2c1c;cursor:pointer;padding:0}
+.book-dots button.on{background:var(--amber)}
+.book-hint{text-align:center;color:var(--muted);font-size:.9rem;font-weight:700;margin-top:12px}
+.book-list{max-width:560px;margin:36px auto 0;display:flex;flex-direction:column;gap:10px}
+.book-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;text-align:right}
+.book-row .br-thumb{width:64px;height:64px;border-radius:12px;overflow:hidden;flex:none;background:#241a12}
+.book-row .br-thumb img{width:100%;height:100%;object-fit:cover}
+.book-row .br-thumb.typo{display:grid;place-items:center;background:linear-gradient(135deg,#2b1c0e,#171210)}
+.book-row .br-thumb.typo b{font-size:1.7rem;color:var(--amber);font-family:'Amiri',serif}
+.book-row .br-name{flex:1;min-width:0}
+.book-row .br-name b{display:block;font-size:1.02rem}
+.book-row .br-name span{color:var(--muted);font-size:.85rem}
+.book-row .br-price{color:var(--amber);font-weight:800;font-size:.92rem;white-space:nowrap}
+.book-row .br-add{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(135deg,#ffb020,#ff7a1a);color:#17100a;font-size:1.35rem;font-weight:900;cursor:pointer;font-family:inherit;line-height:1}
+.book-row .br-add.added{background:linear-gradient(135deg,#25d366,#1da851);color:#fff}
+.book-row .br-add:active,.page .p-add:active{transform:scale(.93)}
+@media (prefers-reduced-motion: reduce){.book-page.turning{transition:none}}
 /* chapter pill */
 #chPill{position:fixed;bottom:78px;right:12px;z-index:65;background:rgba(15,12,10,.85);border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:.82rem;font-weight:800;color:var(--muted);backdrop-filter:blur(6px)}
 #chPill b{color:var(--amber)}
@@ -352,10 +415,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
       <a href="#signature">03 التوقيع</a>
       <a href="#film">04 الفيلم</a>
       <a href="#menu">05 المنيو</a>
-      <a href="#numbers">06 أرقامنا</a>
-      <a href="#story">07 القصة</a>
-      <a href="#findus">08 فين تلقانا</a>
-      <a href="#order">09 اطلب</a>
+      <a href="#book">06 كتاب المنيو</a>
+      <a href="#numbers">07 أرقامنا</a>
+      <a href="#story">08 القصة</a>
+      <a href="#findus">09 فين تلقانا</a>
+      <a href="#order">10 اطلب</a>
     </nav>
     <a class="btn btn-wa btn-sm" href="https://wa.me/212633847625?text=%D8%B3%D9%84%D8%A7%D9%85%20Tchoco%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%B7%D9%84%D8%A8" target="_blank" rel="noopener">اطلب واتساب</a>
   </div>
@@ -514,11 +578,40 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 
 
 
-<!-- ============ 06 · أرقامنا ============ -->
-<section class="block scene" id="numbers" data-chapter="06" data-name="أرقامنا" aria-label="أرقامنا">
+<!-- ============ 06 · كتاب المنيو — presentation: pin 1 dark app framing + pin 2 luxury 3D book ============ -->
+<section class="block scene book-sec" id="book" data-chapter="06" data-name="كتاب المنيو">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">06 · أرقامنا</span>
+      <span class="kicker">06 · العرض — كتاب المنيو</span>
+      <h2>قلّب <span>كتاب تشوكو</span></h2>
+      <p>المنيو كامل فـ كتاب واحد — قلّب الصفحات بصبعك، وزيد اللي عجبك للطلب بالزر الذهبي.</p>
+    </div>
+    <div class="book-stage reveal">
+      <div class="book3d" id="book3d">
+        <div class="book" id="bookEl" aria-label="كتاب منيو تشوكو — قلّب الصفحات">
+          <div class="book-under u3" aria-hidden="true"></div>
+          <div class="book-under u2" aria-hidden="true"></div>
+          <div class="book-under" aria-hidden="true"></div>
+          <div class="book-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <!-- pages are built by JS from MENU -->
+        </div>
+      </div>
+      <div class="book-nav">
+        <button class="book-arrow" id="bookPrev" type="button" aria-label="الصفحة اللي قبل">›</button>
+        <div class="book-dots" id="bookDots" role="tablist" aria-label="صفحات الكتاب"></div>
+        <button class="book-arrow" id="bookNext" type="button" aria-label="الصفحة الجاية">‹</button>
+      </div>
+      <p class="book-hint" id="bookHint">اسحب للتقليب ← ولا اضغط على الأسهم</p>
+    </div>
+    <div class="book-list reveal" id="bookList" aria-label="لائحة أطباق تشوكو"></div>
+  </div>
+</section>
+
+<!-- ============ 07 · أرقامنا ============ -->
+<section class="block scene" id="numbers" data-chapter="07" data-name="أرقامنا" aria-label="أرقامنا">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">07 · أرقامنا</span>
       <h2>بلا تزويق — <span>الأرقام كتهضر</span></h2>
     </div>
     <div class="stats-grid reveal">
@@ -535,10 +628,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 </section>
 
 <!-- ============ 07 · قصة تشوكو ============ -->
-<section class="block scene" id="story" data-chapter="07" data-name="القصة" aria-label="القصة">
+<section class="block scene" id="story" data-chapter="08" data-name="القصة" aria-label="القصة">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">07 · القصة</span>
+      <span class="kicker">08 · القصة</span>
       <h2>قصة تشوكو — <span>كيفاش وصّل أحسن سناك فطنجة؟</span></h2>
     </div>
     <div class="story-ch reveal">
@@ -569,10 +662,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 </section>
 
 <!-- ============ 08 · فين تلقانا ============ -->
-<section class="block scene" id="findus" data-chapter="08" data-name="فين تلقانا" aria-label="فين تلقانا" style="padding-top:0">
+<section class="block scene" id="findus" data-chapter="09" data-name="فين تلقانا" aria-label="فين تلقانا" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="kicker">08 · فين تلقانا</span>
+      <span class="kicker">09 · فين تلقانا</span>
       <h2>المحل <span>حداك</span></h2>
       <p>جولة فالمحل — الواجهة والداخلية، طنجة.</p>
     </div>
@@ -597,7 +690,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 </section>
 
 <!-- ORDER -->
-<section class="block scene" id="order" style="padding-top:0" data-chapter="09" data-name="اطلب">
+<section class="block scene" id="order" style="padding-top:0" data-chapter="10" data-name="اطلب">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="kicker">اطلب</span>
@@ -742,7 +835,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
   </div>
 </footer>
 
-<div id="chPill" aria-hidden="true"><b id="chNow">01 / 09</b><span id="chName"> — الواجهة</span></div>
+<div id="chPill" aria-hidden="true"><b id="chNow">01 / 10</b><span id="chName"> — الواجهة</span></div>
 <div class="sticky-bar">
   <div class="sticky-in">
     <div class="sum"><span id="barCount">السلة خاوية</span><small>الثمن كيتأكد فـ واتساب</small></div>
@@ -1063,6 +1156,7 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
       gyroOn = true;
       gY = Math.max(-10, Math.min(10, e.gamma * 0.4));
       gX = Math.max(-6, Math.min(6, (e.beta - 45) * 0.3));
+      window.__gyro = {y: gY, x: gX, on: true};
     }
     if (!reduced && "DeviceOrientationEvent" in window) {
       if (typeof DeviceOrientationEvent.requestPermission === "function") {
@@ -1194,7 +1288,242 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
       }
     }
   }
-  /* chapter indicator: 01 / 09 — الواجهة */
+  /* ===== menu book presentation — pin 1 dark app framing + pin 2 luxury 3D book (Tchoco dishes only, no invented ratings/prices) ===== */
+  (function(){
+    var bookEl = document.getElementById("bookEl");
+    if (!bookEl) return;
+    var corners = '<span class="page-corner tl">✦</span><span class="page-corner tr">✦</span><span class="page-corner bl">✦</span><span class="page-corner br">✦</span>';
+    function faceHTML(inner){
+      return '<div class="page-frame"></div>' + corners + '<div class="page">' + inner + '</div>';
+    }
+    function dishFace(m, n){
+      var photo = m.img
+        ? '<div class="p-photo"><img src="' + m.img + '" alt="' + m.alt + '" loading="lazy"></div>'
+        : '<div class="p-photo typo"><b>' + m.initial + '</b></div>';
+      var price = m.price
+        ? '<span class="p-price">' + m.price + ' درهم<small>الثمن مؤكد من ريلات تشوكو</small></span>'
+        : '<span class="p-price">الثمن فـ واتساب<small>كيتأكد معاك قبل الطلب</small></span>';
+      return faceHTML(
+        '<span class="p-kicker">' + CAT_LABEL[m.cat] + '</span>' + photo +
+        '<h3>' + m.name + '</h3>' +
+        '<p class="p-desc">' + m.desc + '</p>' +
+        '<div class="p-foot"><div class="p-price-row">' + price +
+        '<button class="p-add" type="button" data-book-add="' + m.id + '" aria-label="زيد ' + m.name + ' للطلب">+</button></div>' +
+        '<span class="p-pageno">— Page ' + n + ' —</span></div>'
+      );
+    }
+    var faces = [];
+    faces.push(faceHTML(
+      '<span class="p-kicker">تشوكو — طنجة · فاست فود</span>' +
+      '<div class="p-title-latin">TCHOCO</div>' +
+      '<h3>كتاب المنيو</h3>' +
+      '<div class="p-rule">— ✦ —</div>' +
+      '<p class="p-desc">المنيو كامل فـ كتاب واحد — 9 أطباق من ريلات تشوكو. قلّب الصفحات وزيد اللي عجبك للطلب بالزر الذهبي.</p>' +
+      '<div class="p-foot"><span class="p-pageno">— الغلاف —</span></div>'
+    ));
+    MENU.forEach(function(m, i){ faces.push(dishFace(m, i + 1)); });
+    faces.push(faceHTML(
+      '<span class="p-kicker">اطلب دابا</span>' +
+      '<h3>طلبك فـ واتساب</h3>' +
+      '<div class="p-rule">— ✦ —</div>' +
+      '<p class="p-desc">زيد الأطباق فالسلة من الكتاب ولا من المنيو، وكمّل طلبك فواتساب — الثمن كيتأكد معاك قبل ما تخلص والو. الدفع عند الاستلام.</p>' +
+      '<div class="p-foot"><button class="btn btn-amber p-cta" type="button" data-book-order>اطلب عبر واتساب</button>' +
+      '<span class="p-pageno">— Page 10 —</span></div>'
+    ));
+    faces.push(faceHTML(
+      '<span class="p-kicker">تشوكو — طنجة</span>' +
+      '<h3>شكراً</h3>' +
+      '<div class="p-rule">— ✦ —</div>' +
+      '<p class="p-desc">@tchoco_abd_rahman — 296 ألف متابع<br>المحل الرئيسي + الفرع الثاني @tchoco_2</p>' +
+      '<div class="p-foot"><span class="p-pageno">— النهاية —</span></div>'
+    ));
+    var N = faces.length;
+    var pages = faces.map(function(html, i){
+      var d = document.createElement("div");
+      d.className = "book-page" + (i === 0 ? "" : " hidden-page");
+      d.innerHTML = html;
+      d.style.zIndex = N - i;
+      bookEl.appendChild(d);
+      return d;
+    });
+    var cur = 0, animating = false, interacted = false;
+    var prevBtn = document.getElementById("bookPrev"), nextBtn = document.getElementById("bookNext");
+    var dotsEl = document.getElementById("bookDots");
+    var dots = faces.map(function(_, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role", "tab");
+      b.setAttribute("aria-label", "صفحة " + (i + 1));
+      b.addEventListener("click", function(){ goToFace(i); });
+      dotsEl.appendChild(b);
+      return b;
+    });
+    function syncUI(){
+      dots.forEach(function(d, i){ d.classList.toggle("on", i === cur); });
+      prevBtn.disabled = cur === 0;
+      nextBtn.disabled = cur === N - 1;
+    }
+    function showFace(n){
+      pages.forEach(function(p, i){
+        p.classList.toggle("hidden-page", i !== n);
+        p.classList.remove("turning", "turning-back");
+        p.style.transform = ""; p.style.opacity = ""; p.style.zIndex = N - i;
+      });
+      cur = n;
+      syncUI();
+    }
+    function turnTo(n, dir){
+      if (animating || n === cur || n < 0 || n >= N) return;
+      animating = true; interacted = true;
+      var old = pages[cur], next = pages[n];
+      next.classList.remove("hidden-page");
+      next.style.zIndex = N + 2;
+      old.style.zIndex = N + 3;
+      var cls = dir < 0 ? "turning-back" : "turning";
+      void old.offsetWidth;
+      old.classList.add(cls);
+      setTimeout(function(){
+        old.classList.remove(cls);
+        showFace(n);
+        animating = false;
+      }, 700);
+    }
+    function goToFace(n){ turnTo(n, n > cur ? 1 : -1); }
+    prevBtn.addEventListener("click", function(){ turnTo(cur - 1, -1); });
+    nextBtn.addEventListener("click", function(){ turnTo(cur + 1, 1); });
+    /* swipe / drag to turn (horizontal drag; vertical scroll untouched via touch-action:pan-y) */
+    var drag = null;
+    bookEl.addEventListener("pointerdown", function(e){
+      if (animating) return;
+      if (e.target.closest("[data-book-add],[data-book-order],button,a")) return;
+      drag = {x: e.clientX, active: false};
+      try { bookEl.setPointerCapture(e.pointerId); } catch(_){}
+    });
+    bookEl.addEventListener("pointermove", function(e){
+      if (!drag || animating) return;
+      var dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 8) drag.active = true;
+      if (!drag.active) return;
+      var p = pages[cur];
+      if (dx < 0 && cur < N - 1) {
+        p.style.transformOrigin = "left center";
+        p.style.transform = "rotateY(" + Math.max(-160, dx * 0.9).toFixed(1) + "deg)";
+        p.style.opacity = String(Math.max(.15, 1 + dx / 400));
+      } else if (dx > 0 && cur > 0) {
+        p.style.transformOrigin = "right center";
+        p.style.transform = "rotateY(" + Math.min(160, dx * 0.9).toFixed(1) + "deg)";
+        p.style.opacity = String(Math.max(.15, 1 - dx / 400));
+      }
+    });
+    function endDrag(e){
+      if (!drag) return;
+      var dx = e.clientX - drag.x; drag = null;
+      var p = pages[cur];
+      p.style.transform = ""; p.style.opacity = "";
+      if (animating) return;
+      if (dx < -70) turnTo(cur + 1, 1);
+      else if (dx > 70) turnTo(cur - 1, -1);
+    }
+    bookEl.addEventListener("pointerup", endDrag);
+    bookEl.addEventListener("pointercancel", function(){
+      drag = null;
+      var p = pages[cur]; p.style.transform = ""; p.style.opacity = "";
+    });
+    /* keyboard: ArrowLeft = next page in RTL */
+    document.addEventListener("keydown", function(e){
+      var tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      var r = bookEl.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) return;
+      if (e.key === "ArrowLeft") turnTo(cur + 1, 1);
+      else if (e.key === "ArrowRight") turnTo(cur - 1, -1);
+    });
+    /* scroll into view: the cover opens by itself (a scroll-triggered page-turn) */
+    if ("IntersectionObserver" in window) {
+      var bo = new IntersectionObserver(function(es){
+        es.forEach(function(en){
+          if (en.isIntersecting && cur === 0 && !interacted && !reduced) {
+            bo.disconnect();
+            setTimeout(function(){ if (cur === 0) turnTo(1, 1); }, 700);
+          }
+        });
+      }, {threshold: .45});
+      bo.observe(bookEl);
+    }
+    /* add to cart from book pages + list (gold + buttons, pin 1 style) */
+    document.getElementById("book").addEventListener("click", function(e){
+      var add = e.target.closest("[data-book-add]");
+      if (add) {
+        addToCart(add.dataset.bookAdd);
+        add.classList.add("added");
+        var oldTxt = add.textContent;
+        add.textContent = "✓";
+        setTimeout(function(){ add.classList.remove("added"); add.textContent = oldTxt; }, 900);
+        return;
+      }
+      var ord = e.target.closest("[data-book-order]");
+      if (ord) {
+        if (cartCount() > 0) { sendOrder(); return; }
+        var m = document.getElementById("menu");
+        if (m) { if (window.__lenis) window.__lenis.scrollTo(m, {duration: 1.2}); else m.scrollIntoView({behavior: "smooth"}); }
+      }
+    });
+    /* app-style dish list (pin 1 format, Tchoco dishes only — no ratings) */
+    var listEl = document.getElementById("bookList");
+    MENU.forEach(function(m){
+      var row = document.createElement("div");
+      row.className = "book-row";
+      var thumb = m.img
+        ? '<div class="br-thumb"><img src="' + m.img + '" alt="' + m.alt + '" loading="lazy"></div>'
+        : '<div class="br-thumb typo"><b>' + m.initial + '</b></div>';
+      row.innerHTML = thumb +
+        '<div class="br-name"><b>' + m.name + '</b><span>' + CAT_LABEL[m.cat] + '</span></div>' +
+        '<span class="br-price">' + (m.price ? m.price + ' درهم' : 'الثمن فـ واتساب') + '</span>' +
+        '<button class="br-add" type="button" data-book-add="' + m.id + '" aria-label="زيد ' + m.name + ' للطلب">+</button>';
+      listEl.appendChild(row);
+    });
+    /* 3D tilt on the book: mouse pointer + shared gyro + idle sway */
+    var b3d = document.getElementById("book3d");
+    var bStage = document.querySelector(".book-stage");
+    if (b3d && !reduced) {
+      var btY = 0, btX = 0, bty = 0, btx = 0, bLast = 0;
+      if (bStage) {
+        bStage.addEventListener("pointermove", function(e){
+          if (e.pointerType !== "mouse") return;
+          var r = bStage.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+          bty = px * 10; btx = -py * 6; bLast = Date.now();
+        });
+        bStage.addEventListener("pointerleave", function(e){
+          if (e && e.pointerType === "touch") return;
+          bty = 0; btx = 0; bLast = Date.now();
+        });
+      }
+      var bookVisible = true, bt0 = Date.now();
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function(es){ bookVisible = es[0].isIntersecting; }, {threshold: 0}).observe(b3d);
+      }
+      (function bookSway(){
+        var now = Date.now();
+        if (now - bLast > 2500 && bookVisible) {
+          var g = window.__gyro;
+          if (g && g.on) {
+            bty = Math.max(-5, Math.min(5, g.y * 0.5));
+            btx = Math.max(-3, Math.min(3, g.x * 0.5));
+          } else {
+            var t = (now - bt0) / 1000;
+            bty = Math.sin(t / 3.8) * 3.5;
+            btx = Math.cos(t / 5.1) * 2;
+          }
+        }
+        btY += (bty - btY) * 0.06; btX += (btx - btX) * 0.06;
+        b3d.style.transform = "perspective(1400px) rotateY(" + btY.toFixed(2) + "deg) rotateX(" + btX.toFixed(2) + "deg)";
+        requestAnimationFrame(bookSway);
+      })();
+    }
+    syncUI();
+  })();
+
+  /* chapter indicator: 01 / 10 — الواجهة */
   var chNow = document.getElementById("chNow"), chName = document.getElementById("chName");
   var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene[data-chapter]"));
   if (chNow && scenes.length) {
@@ -1204,7 +1533,7 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
         var r = s.getBoundingClientRect();
         if (r.top <= window.innerHeight * .55 && r.bottom > 0) lastScene = s;
       });
-      chNow.textContent = lastScene.dataset.chapter + " / 09";
+      chNow.textContent = lastScene.dataset.chapter + " / 10";
       chName.textContent = " — " + lastScene.dataset.name;
     };
     window.addEventListener("scroll", setChapter, {passive:true});
