@@ -93,6 +93,17 @@
     };
   }
 
+  /* v4: a car added from its showcase ("Ajouter au Pack") is pre-selected here */
+  try {
+    var stored = localStorage.getItem('mm-pack-car');
+    if (stored) {
+      var ix = -1;
+      DATA.cars.forEach(function (c, i) { if (c.name === stored) ix = i; });
+      if (ix >= 0) carSel.value = String(ix);
+      localStorage.removeItem('mm-pack-car');
+    }
+  } catch (e) {}
+
   carSel.addEventListener('change', update);
   seaSel.addEventListener('change', update);
   update();

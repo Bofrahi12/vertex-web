@@ -196,3 +196,129 @@
     revBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   }
 })();
+
+/* ---------- v4 pro layer: gold cursor glow, touch-drag tilt, gyro/idle sway ---------- */
+(function () {
+  'use strict';
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* gold cursor glow (fine pointers only) */
+  if (window.matchMedia('(pointer: fine)').matches && !reduced) {
+    var glow = document.querySelector('.cursor-glow');
+    if (glow) {
+      var gx = 0, gy = 0, tx = 0, ty = 0, init = false;
+      window.addEventListener('mousemove', function (e) {
+        tx = e.clientX; ty = e.clientY; glow.style.opacity = 1;
+        if (!init) { init = true; gx = tx; gy = ty; }
+      }, { passive: true });
+      (function loop() {
+        gx += (tx - gx) * 0.08; gy += (ty - gy) * 0.08;
+        glow.style.transform = 'translate(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px)';
+        requestAnimationFrame(loop);
+      })();
+    }
+  }
+
+  /* touch-drag tilt on .tilt cards (coarse pointers): drag tilts, lift resets.
+     Fine-pointer hover tilt already exists above; this only adds touch. */
+  if (window.matchMedia('(pointer: coarse)').matches && !reduced) {
+    var tCard = null, tPid = null;
+    function tiltAt(card, x, y) {
+      var r = card.getBoundingClientRect();
+      var px = Math.max(0, Math.min(1, (x - r.left) / r.width));
+      var py = Math.max(0, Math.min(1, (y - r.top) / r.height));
+      card.style.transform = 'perspective(900px) rotateX(' + ((0.5 - py) * 7).toFixed(1) + 'deg) rotateY(' + ((px - 0.5) * 9).toFixed(1) + 'deg) translateY(-3px)';
+      card.style.setProperty('--mx', (px * 100).toFixed(0) + '%');
+      card.style.setProperty('--my', (py * 100).toFixed(0) + '%');
+    }
+    function resetCard(card) { if (card) card.style.transform = ''; }
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse') return;
+      var card = e.target.closest ? e.target.closest('.tilt') : null;
+      if (!card) return;
+      tCard = card; tPid = e.pointerId;
+      tiltAt(card, e.clientX, e.clientY);
+    }, { passive: true });
+    document.addEventListener('pointermove', function (e) {
+      if (!tCard || e.pointerId !== tPid) return;
+      tiltAt(tCard, e.clientX, e.clientY);
+    }, { passive: true });
+    function endTouch(e) {
+      if (e && e.pointerId !== tPid) return;
+      var c = tCard; tCard = null; tPid = null;
+      setTimeout(function () { resetCard(c); }, 250);
+    }
+    document.addEventListener('pointerup', endTouch, { passive: true });
+    document.addEventListener('pointercancel', endTouch, { passive: true });
+  }
+
+  /* gyro + idle auto-sway on [data-sway] heroes (showcase photos).
+     Mouse/touch drag tilts; phone gyro tilts; idle sway breathes gently. */
+  if (!reduced) {
+    $$('[data-sway]').forEach(function (el) {
+      var img = el.querySelector('.sc-hero-wrap') || el; /* sway rotates the wrap; the img keeps its Ken Burns animation */
+      var touching = false, lastInteract = 0, curY = 0, curX = 0, tY = 0, tX = 0;
+      var gyroOn = false, gY = 0, gX = 0, visible = true;
+      function applyRot(y, x) {
+        img.style.transform = 'perspective(1100px) rotateY(' + y.toFixed(2) + 'deg) rotateX(' + x.toFixed(2) + 'deg)';
+        el.style.setProperty('--mx', (50 + y * 4) + '%');
+        el.style.setProperty('--my', (42 + x * 4) + '%');
+      }
+      function tiltFromEvent(e) {
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        tY = px * 10; tX = -py * 7;
+        applyRot(tY, tX);
+      }
+      el.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'mouse') { lastInteract = Date.now(); tiltFromEvent(e); return; }
+        if (!touching) return;
+        lastInteract = Date.now(); tiltFromEvent(e);
+      }, { passive: true });
+      el.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse') return;
+        touching = true; lastInteract = Date.now();
+        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        tiltFromEvent(e);
+      }, { passive: true });
+      var endTouch = function () { if (!touching) return; touching = false; lastInteract = Date.now(); };
+      el.addEventListener('pointerup', endTouch, { passive: true });
+      el.addEventListener('pointercancel', endTouch, { passive: true });
+      el.addEventListener('pointerleave', function (e) {
+        if (e && e.pointerType === 'touch') return;
+        if (!touching) { tY = 0; tX = 0; applyRot(0, 0); }
+      });
+      function onOrient(e) {
+        if (e.gamma == null || e.beta == null) return;
+        gyroOn = true;
+        gY = Math.max(-8, Math.min(8, e.gamma * 0.35));
+        gX = Math.max(-5, Math.min(5, (e.beta - 45) * 0.25));
+      }
+      if ('DeviceOrientationEvent' in window) {
+        if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+          window.addEventListener('pointerdown', function askGyro() {
+            try { DeviceOrientationEvent.requestPermission().then(function (s) { if (s === 'granted') addEventListener('deviceorientation', onOrient); }).catch(function () {}); } catch (err) {}
+          }, { once: true });
+        } else {
+          addEventListener('deviceorientation', onOrient);
+        }
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(el);
+      }
+      var t0 = Date.now();
+      (function swayLoop() {
+        var now = Date.now();
+        if (!touching && now - lastInteract > 2500 && visible) {
+          var t = (now - t0) / 1000;
+          var ty = gyroOn ? gY : Math.sin(t / 3.5) * 4;
+          var tx = gyroOn ? gX : Math.cos(t / 4.7) * 2.5;
+          curY += (ty - curY) * 0.06; curX += (tx - curX) * 0.06;
+          applyRot(curY, curX);
+        } else if (touching) { curY = tY; curX = tX; }
+        requestAnimationFrame(swayLoop);
+      })();
+    });
+  }
+})();

@@ -25,7 +25,7 @@
 </head>
 <body>
 <div id="pre"><div class="plogo">MM Motorsport — Tanger</div><div class="pnum">0%</div><div class="pbar"><i></i></div><div class="plab">Chargement du showroom 3D</div></div>
-<div id="progress"></div><div id="grain"></div>
+<div id="progress"></div><div id="grain"></div><div class="cursor-glow" aria-hidden="true"></div>
 <script>(function(){var pre=document.getElementById('pre');if(!pre)return;var n=pre.querySelector('.pnum'),f=pre.querySelector('.pbar i'),p=0;var iv=setInterval(function(){p=Math.min(100,p+Math.random()*18);n.textContent=Math.floor(p)+'%';f.style.width=p+'%';if(p>=100){clearInterval(iv);setTimeout(function(){pre.classList.add('done');setTimeout(function(){pre.remove()},700)},150)}},110);setTimeout(function(){if(document.body.contains(pre)){pre.classList.add('done');setTimeout(function(){pre.remove()},700)}},3500);})();</script>
 <header id="hdr"><div class="hwrap">
   <a class="logo" href="index.html">EL MARNISSI<b> · MM MOTORSPORT</b><small>TANGER — MAROC</small></a>
@@ -41,7 +41,7 @@
 <main>
 <section class="page-hero"><div class="wrap"><div class="eyebrow rv">Le showroom</div><h1 class="rv">MM Motorsport,<br><span class="stroke">la référence</span><br><span class="rd">à Tanger</span></h1><p class="rv">« MM Motorsport représente le summum des véhicules de luxe et des motomarines, sélectionnés par Mohamed El Marnissi. » — la promesse du showroom, mot pour mot.</p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap split"><div class="facade tilt rv"><img class="f-night" src="img/site/about-mm.jpg" alt="Le showroom MM Motorsport la nuit — logo MM lumineux, jetskis au balcon, voitures et bateau derrière la vitre"><img class="f-day" src="img/site/about-bg.jpg" alt="Le showroom MM Motorsport le jour — façade vitrée avec deux voitures devant"><div class="cap">MM Motorsport — <b>Tanger</b></div></div><div class="rv d1"><div class="eyebrow">Le fondateur</div><h2 class="big">Mohamed<br><span class="stroke">El Marnissi</span></h2><p class="quote">« Faire rayonner le sport automobile marocain <em>sur la scène internationale.</em> »</p><p class="sub">Créateur de contenu automobile, pilote professionnel de drift et fondateur de MM Motorsport. Basé à Tanger, il est devenu l’une des figures emblématiques de la scène motorsport marocaine — et construit une communauté de passionnés de vitesse et de mécanique en Afrique du Nord et au-delà.</p><div class="facts"><div class="fact"><b>🎂 18 mars 1994</b><span>Né à Tanger, Maroc</span></div><div class="fact"><b>🏁 Drift &amp; Legendcar</b><span>Pilote professionnel</span></div><div class="fact"><b>👑 Founder &amp; CEO</b><span>MM Motorsport</span></div><div class="fact"><b>🌍 250K+ abonnés</b><span>Instagram — Maroc &amp; au-delà</span></div></div></div></div></section>
-<section class="sec" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap"><div class="eyebrow rv">Garage 3D</div><h2 class="big rv">Une voiture 3D,<br><span class="stroke">trois peintures</span></h2><p class="sub rv">Modèle 3D « CarConcept » — Khronos Group, CC BY 4.0. Glissez pour la faire tourner, choisissez sa peinture. Ce n’est pas la voiture exacte de Mohamed : c’est l’expérience garage MM Motorsport.</p><div class="garage rv" id="garageWrap" style="margin-top:36px"><canvas id="garageGl" aria-label="Garage 3D — voiture en rotation"></canvas><div class="garage-load" id="garageLoad"><p>Le garage 3D pèse 11,7 Mo — il ne se charge que si vous le demandez.</p><button class="btn btn-red" id="garageBtn" type="button">Charger le garage 3D</button></div><div class="garage-ui" id="garageUi" hidden><div class="swatches"><button class="swatch on" data-paint="carmine" type="button"><i style="background:#aa0000"></i>Carmine Candy</button><button class="swatch" data-paint="pearl" type="button"><i style="background:#edeae2"></i>Pearly Swirly</button><button class="swatch" data-paint="graphite" type="button"><i style="background:#26282c"></i>Torched Graphite</button></div><div class="drag-hint">↔ Glissez pour tourner</div></div></div><p class="garage-note rv">Modèle 3D « CarConcept » © 2024 Darmstadt Graphics Group GmbH, Eric Chadwick — <b>CC BY 4.0</b> (KhronosGroup glTF Sample Assets). La Ferrari du showroom d’accueil vient de three.js (MIT).</p></div></section>
+<section class="sec" id="garage" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap"><div class="eyebrow rv">Garage 3D</div><h2 class="big rv">Une voiture 3D,<br><span class="stroke">trois peintures</span></h2><p class="sub rv">Modèle 3D « CarConcept » — Khronos Group, CC BY 4.0. Glissez pour la faire tourner, choisissez sa peinture. Ce n’est pas la voiture exacte de Mohamed : c’est l’expérience garage MM Motorsport — les vraies voitures sont en photo dans la collection.</p><div class="garage rv" id="garageWrap" style="margin-top:36px"><canvas id="garageGl" aria-label="Garage 3D — voiture en rotation"></canvas><div class="garage-load" id="garageLoad"><p>Le garage 3D pèse 11,7 Mo — il ne se charge que si vous le demandez.</p><button class="btn btn-red" id="garageBtn" type="button">Charger le garage 3D</button></div><div class="garage-ui" id="garageUi" hidden></div><div class="swatches"><button class="swatch on" data-paint="carmine" type="button"><i style="background:#aa0000"></i>Carmine Candy</button><button class="swatch" data-paint="pearl" type="button"><i style="background:#edeae2"></i>Pearly Swirly</button><button class="swatch" data-paint="graphite" type="button"><i style="background:#26282c"></i>Torched Graphite</button></div><div class="drag-hint">↔ Glissez pour tourner</div></div></div><p class="garage-note rv">Modèle 3D « CarConcept » © 2024 Darmstadt Graphics Group GmbH, Eric Chadwick — <b>CC BY 4.0</b> (KhronosGroup glTF Sample Assets). La Ferrari du showroom d’accueil vient de three.js (MIT). Peintures : la teinte choisie depuis la fiche d’une voiture est la plus proche de sa vraie couleur — le garage reste un modèle générique.</p></div></section>
 <section class="sec"><div class="wrap"><div class="eyebrow rv">Le showroom en images</div><h2 class="big rv">Dedans<br><span class="stroke">comme dehors</span></h2><div class="gal-grid"><figure class="wide rv"><img src="img/site/showcase-cars-01.jpg" alt="L’intérieur du showroom MM Motorsport — Brabus G-Class" loading="lazy"><figcaption>L’intérieur du showroom — Brabus G-Class</figcaption></figure><figure class="rv"><img src="img/site/about-bg.jpg" alt="La façade du showroom MM Motorsport le jour" loading="lazy"><figcaption>La façade, de jour — les deux voitures devant ne font pas partie du catalogue</figcaption></figure><figure class="rv d1"><img src="img/site/about-mm.jpg" alt="La façade du showroom MM Motorsport la nuit" loading="lazy"><figcaption>La façade, de nuit — le logo MM s’illumine</figcaption></figure></div></div></section>
 <section class="sec" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap"><div class="eyebrow rv">Ce que propose le showroom</div><h2 class="big rv">Cinq univers,<br><span class="rd">un seul lieu</span></h2><div class="cards"><article class="card3d tilt rv"><div class="bg"><img src="img/site/cars-hero.jpg" alt="Deux Ferrari blanches — la collection MM Motorsport" loading="lazy"></div><div class="shine"></div><div class="cin tz"><span class="tag">12 pièces</span><h3>Voitures de luxe</h3><p>Supercars, SUV et sportives — Porsche, Ferrari, Brabus, BMW, Audi, Bentley. Prix sur demande.</p></div></article><article class="card3d tilt rv d1"><div class="bg"><img src="img/jetskis/fx-limited-svho-2026-black-8.jpg" alt="2026 FX Limited SVHO — la collection MM Motorsport" loading="lazy"></div><div class="shine"></div><div class="cin tz"><span class="tag gold">26 pièces — dès 180 000 DH</span><h3>Jetskis &amp; motomarines</h3><p>La plus grande flotte du catalogue, prix affichés en dirhams — dont 5 pièces « One of a Kind ».</p></div></article><article class="card3d tilt rv d2"><div class="bg"><img src="img/off-road/raptor-0.jpg" alt="Raptor 700R SE — la collection MM Motorsport" loading="lazy"></div><div class="shine"></div><div class="cin tz"><span class="tag">4 pièces</span><h3>Tout-Terrain</h3><p>Quads Yamaha et Polaris, buggy YXZ 1000R — pour la terre, après la mer.</p></div></article><article class="card3d tilt rv"><div class="bg"><img src="img/watercraft/boat-0.jpg" alt="Scarab 165 SE Open — la collection MM Motorsport" loading="lazy"></div><div class="shine"></div><div class="cin tz"><span class="tag">1 pièce</span><h3>Scarab 165 SE Open</h3><p>Le bateau du showroom — le grand large, version MM Motorsport.</p></div></article><article class="card3d tilt rv d1"><div class="bg"><img src="img/motorcycles/vanderhall-carmel-0.jpg" alt="Vanderhall Carmel — la collection MM Motorsport" loading="lazy"></div><div class="shine"></div><div class="cin tz"><span class="tag">1 pièce</span><h3>Vanderhall Carmel</h3><p>Trois roues, un style à part — l’autocycle du showroom.</p></div></article></div><div style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap" class="rv"><a class="btn btn-red" href="machines.html">Voir les 44 pièces →</a><a class="btn btn-wa" href="https://wa.me/212675100100?text=Bonjour%20MM%20Motorsport%2C%20je%20veux%20visiter%20le%20showroom" target="_blank" rel="noopener">Visiter le showroom — WhatsApp</a></div></div></section>
 <section class="sec"><div class="wrap"><div class="eyebrow rv">Contact direct</div><h2 class="big rv">Une question ?<br><span class="stroke">Un prix ? Une visite ?</span></h2><div class="contact-cards"><div class="ccard rv"><h3>Téléphone / WhatsApp</h3><a class="big-link" href="https://wa.me/212675100100" target="_blank" rel="noopener">+212 6 75 100 100</a><p>Le plus rapide — réponse directe du showroom.</p></div><div class="ccard rv d1"><h3>E-mail</h3><a class="big-link" href="mailto:marnissi.motors@gmail.com">marnissi.motors@gmail.com</a><p>Pour les demandes détaillées et les propositions.</p></div><div class="ccard rv d2"><h3>Instagram</h3><a class="big-link" href="https://www.instagram.com/mm.motorsport_" target="_blank" rel="noopener">@mm.motorsport_</a><p>Le showroom en images, tous les jours.</p></div></div></div></section>
@@ -67,27 +67,33 @@ import { initGarage } from './garage.js';
 const btn = document.getElementById('garageBtn');
 const load = document.getElementById('garageLoad');
 const ui = document.getElementById('garageUi');
+const wrap = document.getElementById('garageWrap');
+const q = new URLSearchParams(location.search);
 let garage = null, loading = false;
-btn.addEventListener('click', async () => {
-  if (loading || garage) return;
+async function loadGarage() {
+  if (loading) return;
   loading = true;
   btn.textContent = 'Chargement du garage…';
   btn.disabled = true;
   try {
+    if (garage) { try { garage.dispose(); } catch (e) {} garage = null; }
     garage = await initGarage(document.getElementById('garageGl'), { glb: 'gl/carconcept.glb' });
     window.__garageApi = garage;
     window.__garageSetMode = garage.setMode;
+    window.__garageModel = 'carconcept';
     if (window.__theme) garage.setMode(window.__theme);
+    const paint = q.get('paint');
+    if (paint) { garage.setPaint(paint); document.querySelectorAll('.swatch[data-paint]').forEach(x => x.classList.toggle('on', x.dataset.paint === paint)); }
     load.style.display = 'none';
     ui.hidden = false;
   } catch (e) {
     console.warn('Garage 3D indisponible:', e);
     btn.textContent = 'Garage 3D indisponible — réessayer';
     btn.disabled = false;
-    loading = false;
     window.__garageError = String(e && e.message || e);
-  }
-});
+  } finally { loading = false; }
+}
+btn.addEventListener('click', () => loadGarage());
 document.querySelectorAll('.swatch[data-paint]').forEach(b => {
   b.addEventListener('click', () => {
     if (!garage) return;
@@ -95,6 +101,11 @@ document.querySelectorAll('.swatch[data-paint]').forEach(b => {
     document.querySelectorAll('.swatch[data-paint]').forEach(x => x.classList.toggle('on', x === b));
   });
 });
+if (q.get('garage') === '1') {
+  const sec = document.getElementById('garage');
+  if (sec) sec.scrollIntoView();
+  setTimeout(() => loadGarage(), 600);
+}
 </script>
 </body>
 </html>

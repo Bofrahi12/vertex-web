@@ -25,7 +25,7 @@
 </head>
 <body>
 <div id="pre"><div class="plogo">MM Motorsport — Tanger</div><div class="pnum">0%</div><div class="pbar"><i></i></div><div class="plab">Chargement du showroom 3D</div></div>
-<div id="progress"></div><div id="grain"></div>
+<div id="progress"></div><div id="grain"></div><div class="cursor-glow" aria-hidden="true"></div>
 <script>(function(){var pre=document.getElementById('pre');if(!pre)return;var n=pre.querySelector('.pnum'),f=pre.querySelector('.pbar i'),p=0;var iv=setInterval(function(){p=Math.min(100,p+Math.random()*18);n.textContent=Math.floor(p)+'%';f.style.width=p+'%';if(p>=100){clearInterval(iv);setTimeout(function(){pre.classList.add('done');setTimeout(function(){pre.remove()},700)},150)}},110);setTimeout(function(){if(document.body.contains(pre)){pre.classList.add('done');setTimeout(function(){pre.remove()},700)}},3500);})();</script>
 <header id="hdr"><div class="hwrap">
   <a class="logo" href="index.html">EL MARNISSI<b> · MM MOTORSPORT</b><small>TANGER — MAROC</small></a>
