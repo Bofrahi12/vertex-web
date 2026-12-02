@@ -30,7 +30,7 @@
 <style>
 :root{--bg:#faf8f4;--bg2:#f1ede5;--panel:#ffffff;--line:#e3ddd0;--dark:#0f1b1a;--dark2:#142524;--acc:#b8933a;--acc2:#a07f2a;--txt:#1c2423;--mut:#5f6a66;--wa:#22c064;--gold:#c9a227}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html,body{overscroll-behavior-x:none}
 body{background:var(--bg);color:var(--txt);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;overflow-x:hidden}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -180,8 +180,7 @@ section{padding:64px 0}
 @media(max-width:480px){.gallery{grid-template-columns:1fr}}
 .g-item{border-radius:18px;overflow:hidden;height:270px;position:relative;transform-style:preserve-3d;transition:opacity .45s,transform .45s}
 .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.g-item:hover img{transform:scale(1.08)}
-.g-item span{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px}
+.g-item span{position:absolute;left:14px;bottom:14px;z-index:2;background:rgba(0,0,0,.65);color:#fff;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px}
 .g-item.hide{display:none}
 .g-item.tall{grid-row:span 1}
 /* ============ SURPRISES ============ */
@@ -249,10 +248,26 @@ footer a{color:#e8cd7d}
 .reveal{opacity:0;transform:translateY(34px) rotateX(7deg);transform-origin:top center;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-media .hero-poster{animation:none}.hero-scroll{animation:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-media .hero-poster{animation:none}.hero-scroll{animation:none}.g-item img{animation:none!important}}
+/* ============ PRO LAYER — porté de tchoco v6 (or, Lenis, grain, glow, tilt) ============ */
+#progress{position:fixed;top:0;right:0;left:0;height:3px;z-index:150;background:linear-gradient(90deg,var(--acc),#e8cd7d);transform:scaleX(0);transform-origin:left center}
+.grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+.cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(circle,rgba(201,162,39,.16),rgba(232,205,125,.06) 42%,transparent 68%);mix-blend-mode:screen}
+@media(pointer:coarse){.cursor-glow{display:none}}
+.card.tilt,.g-item{touch-action:pan-y}
+.card .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(232,205,125,.30),transparent 62%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card.tilting .ph::after{opacity:1}
+.g-item::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(232,205,125,.32),transparent 62%);opacity:0;transition:opacity .25s;pointer-events:none;z-index:1}
+.g-item.tilting::after{opacity:1}
+.g-item img{animation:kb 28s ease-in-out infinite alternate}
+.g-item:nth-child(3n+2) img{animation-delay:-9s}
+.g-item:nth-child(3n) img{animation-delay:-18s}
 </style>
 </head>
 <body>
+<div id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
 
 <div class="demobar">✦ <b>DÉMO GRATUITE</b> — Aperçu de ce que pourrait être le site de Centrico Hospitality Tanger · Réalisée par <b>VERTEX WEB</b> · Photos &amp; vidéos réelles de Centrico</div>
 
@@ -743,10 +758,28 @@ footer a{color:#e8cd7d}
   <a class="btn btn-wa" href="https://wa.me/212660021117?text=Bonjour%20Centrico%2C%20je%20souhaite%20r%C3%A9server%20un%20appartement%20%C3%A0%20Tanger." target="_blank" rel="noopener">WhatsApp · Réserver</a>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
-// Reveal on scroll — 3D choreography
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// Reveal on scroll — GSAP ScrollTrigger when available, IntersectionObserver fallback
+(function(){
+  var rEls=document.querySelectorAll('.reveal');
+  var done=false;
+  if(window.gsap&&window.ScrollTrigger&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    try{
+      gsap.registerPlugin(ScrollTrigger);
+      rEls.forEach(function(el){
+        ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){el.classList.add('in');}});
+      });
+      done=true;
+    }catch(e){done=false;}
+  }
+  if(!done){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+    rEls.forEach(el=>io.observe(el));
+  }
+})();
 // FAQ accordion
 document.querySelectorAll('.faq-item button').forEach(btn=>{
   btn.addEventListener('click',()=>{
@@ -765,30 +798,173 @@ document.querySelectorAll('#filters button').forEach(btn=>{
     document.querySelectorAll('#gallery .g-item').forEach(it=>{
       const show=(f==='all'||it.dataset.cat===f);
       it.classList.toggle('hide',!show);
+      if(show&&!it.classList.contains('in'))it.classList.add('in');
     });
+    if(window.ScrollTrigger){try{window.ScrollTrigger.refresh();}catch(e){}}
   });
 });
-// 3D pointer tilt — property cards + surprises
-const fine=window.matchMedia('(pointer:fine)').matches;
-if(fine){
-  document.querySelectorAll('.card.tilt').forEach(card=>{
-    card.addEventListener('pointermove',e=>{
-      const r=card.getBoundingClientRect();
-      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      card.style.transform='perspective(1000px) rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg) translateY(-4px)';
-      card.classList.add('tilting');
+// ===== PRO LAYER (porté de tchoco v6) : Lenis, progress, gyro, sway, card tilt, cursor glow =====
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Lenis smooth scroll */
+  var lenis=null;
+  try{
+    if(window.Lenis&&!reduced){
+      lenis=new Lenis({lerp:0.08,smoothWheel:true});
+      window.__lenis=lenis;
+      if(window.gsap&&window.ScrollTrigger){try{gsap.registerPlugin(ScrollTrigger);lenis.on('scroll',ScrollTrigger.update);}catch(e){}}
+      if(window.gsap){gsap.ticker.add(function(t){lenis.raf(t*1000);});gsap.ticker.lagSmoothing(0);}
+      else{var rafLoop=function(t){lenis.raf(t);requestAnimationFrame(rafLoop);};requestAnimationFrame(rafLoop);}
+    }
+  }catch(e){lenis=null;}
+  /* Anchor scrolling via Lenis when available */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');
+      if(id&&id.length>1){
+        var el=document.querySelector(id);
+        if(el){e.preventDefault();if(lenis)lenis.scrollTo(el,{duration:1.4});else el.scrollIntoView({behavior:'smooth'});}
+      }
     });
-    card.addEventListener('pointerleave',()=>{card.style.transform='';card.classList.remove('tilting');});
   });
-  // Hero headline 3D tilt
-  const hero=document.getElementById('hero'), inner=document.getElementById('heroInner');
-  hero.addEventListener('pointermove',e=>{
-    const r=hero.getBoundingClientRect();
-    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-    inner.style.transform='rotateY('+(x*5)+'deg) rotateX('+(-y*4)+'deg)';
-  });
-  hero.addEventListener('pointerleave',()=>{inner.style.transform='';});
-}
+  /* Gold scroll progress bar */
+  var prog=document.getElementById('progress');
+  function setProg(p){if(prog)prog.style.transform='scaleX('+p+')';}
+  var progDone=false;
+  if(window.gsap&&window.ScrollTrigger){
+    try{gsap.registerPlugin(ScrollTrigger);gsap.to('#progress',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.3}});progDone=true;}catch(e){}
+  }
+  if(!progDone){
+    var onScrollProg=function(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;setProg(max>0?(h.scrollTop||document.body.scrollTop)/max:0);};
+    window.addEventListener('scroll',onScrollProg,{passive:true});onScrollProg();
+  }
+  /* Gyroscope — phone tilt moves the 3D showroom camera + hero (iOS permission on first tap) */
+  var gyroOn=false;
+  function onOrient(e){
+    if(e.gamma==null||e.beta==null)return;
+    gyroOn=true;
+    window.__gyroYaw=Math.max(-0.06,Math.min(0.06,e.gamma*0.0035));
+    window.__gyroPitch=Math.max(-0.04,Math.min(0.04,(e.beta-45)*0.0016));
+    window.__gyroHeroX=Math.max(-4,Math.min(4,e.gamma*0.22));
+    window.__gyroHeroY=Math.max(-3,Math.min(3,(e.beta-45)*0.14));
+  }
+  if(!reduced&&'DeviceOrientationEvent' in window){
+    if(typeof DeviceOrientationEvent.requestPermission==='function'){
+      window.addEventListener('pointerdown',function askGyro(){
+        try{DeviceOrientationEvent.requestPermission().then(function(s){if(s==='granted')addEventListener('deviceorientation',onOrient);}).catch(function(){});}catch(_){}
+      },{once:true});
+    }else{addEventListener('deviceorientation',onOrient);}
+  }
+  /* Hero tilt — pointer + idle auto-sway + gyro */
+  var hero=document.getElementById('hero'),inner=document.getElementById('heroInner');
+  if(hero&&inner){
+    var lastHeroInteract=0,heroVisible=true;
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;},{threshold:0}).observe(hero);}
+    hero.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse')return;
+      lastHeroInteract=Date.now();
+      var r=hero.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      inner.style.transform='rotateY('+(x*5)+'deg) rotateX('+(-y*4)+'deg)';
+    });
+    hero.addEventListener('pointerleave',function(e){if(e&&e.pointerType==='touch')return;inner.style.transform='';});
+    if(!reduced){
+      var hT0=Date.now();
+      (function heroSway(){
+        var now=Date.now();
+        if(heroVisible&&now-lastHeroInteract>2500){
+          var t=(now-hT0)/1000;
+          var ry=gyroOn?(window.__gyroHeroX||0):Math.sin(t/3.5)*2.5;
+          var rx=gyroOn?(window.__gyroHeroY||0):Math.cos(t/4.7)*1.5;
+          inner.style.transform='rotateY('+ry.toFixed(2)+'deg) rotateX('+rx.toFixed(2)+'deg)';
+        }
+        requestAnimationFrame(heroSway);
+      })();
+    }
+  }
+  /* Card tilt + gold shine — property cards, Airbnb cards, surprises, gallery */
+  (function(){
+    if(reduced)return;
+    function tiltAt(card,x,y){
+      var r=card.getBoundingClientRect();
+      var px=Math.max(0,Math.min(1,(x-r.left)/r.width));
+      var py=Math.max(0,Math.min(1,(y-r.top)/r.height));
+      card.style.transform='perspective(900px) rotateX('+((.5-py)*7).toFixed(1)+'deg) rotateY('+((px-.5)*9).toFixed(1)+'deg) translateY(-3px)';
+      card.style.setProperty('--gx',(px*100).toFixed(0)+'%');
+      card.style.setProperty('--gy',(py*100).toFixed(0)+'%');
+      card.classList.add('tilting');
+    }
+    function resetCard(card){if(card){card.style.transform='';card.classList.remove('tilting');}}
+    var cards=Array.prototype.slice.call(document.querySelectorAll('.card.tilt, .g-item'));
+    if(window.matchMedia('(pointer: fine)').matches){
+      cards.forEach(function(card){
+        card.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;tiltAt(card,e.clientX,e.clientY);});
+        card.addEventListener('pointerleave',function(e){if(e&&e.pointerType==='touch')return;resetCard(card);});
+      });
+    }
+    var tCard=null,tPid=null;
+    cards.forEach(function(card){
+      card.addEventListener('pointerdown',function(e){
+        if(e.pointerType==='mouse')return;
+        tCard=card;tPid=e.pointerId;window.__cardTouched=true;
+        tiltAt(card,e.clientX,e.clientY);
+      });
+    });
+    document.addEventListener('pointermove',function(e){
+      if(!tCard||e.pointerId!==tPid)return;
+      tiltAt(tCard,e.clientX,e.clientY);
+    });
+    function endCardTouch(e){
+      if(e&&e.pointerId!==tPid)return;
+      var c=tCard;tCard=null;tPid=null;
+      setTimeout(function(){resetCard(c);},250);
+    }
+    document.addEventListener('pointerup',endCardTouch);
+    document.addEventListener('pointercancel',endCardTouch);
+    /* one-time demo tilt when a card first scrolls into view (coarse pointers only) */
+    if(window.matchMedia('(pointer: coarse)').matches&&'IntersectionObserver' in window){
+      var shown=[];
+      var cio=new IntersectionObserver(function(es){
+        es.forEach(function(en){
+          if(!en.isIntersecting||shown.indexOf(en.target)!==-1||window.__cardTouched)return;
+          if(!en.target.classList.contains('in'))en.target.classList.add('in'); /* reveal first (ScrollTrigger may lag the IO callback) */
+          shown.push(en.target);
+          var card=en.target;
+          card.classList.add('tilting');
+          card.style.transform='perspective(900px) rotateX(-4deg) rotateY(6deg)';
+          card.style.setProperty('--gx','65%');card.style.setProperty('--gy','35%');
+          setTimeout(function(){card.style.transform='';card.classList.remove('tilting');},700);
+        });
+      },{threshold:.5});
+      document.querySelectorAll('.card.tilt').forEach(function(c){cio.observe(c);});
+    }
+  })();
+  /* Gold cursor glow (fine pointers only) */
+  if(window.matchMedia('(pointer: fine)').matches&&!reduced){
+    var glow=document.querySelector('.cursor-glow');
+    if(glow){
+      if(window.gsap){
+        var cgx=gsap.quickTo(glow,'x',{duration:.9,ease:'expo.out'});
+        var cgy=gsap.quickTo(glow,'y',{duration:.9,ease:'expo.out'});
+        window.addEventListener('mousemove',function(e){
+          gsap.to(glow,{opacity:1,duration:.5,overwrite:'auto'});
+          cgx(e.clientX);cgy(e.clientY);
+        });
+      }else{
+        var gtx=0,gty=0,gcx=0,gcy=0,gInit=false;
+        window.addEventListener('mousemove',function(e){
+          gtx=e.clientX;gty=e.clientY;glow.style.opacity=1;
+          if(!gInit){gInit=true;gcx=gtx;gcy=gty;}
+        });
+        (function glowLoop(){
+          gcx+=(gtx-gcx)*.08;gcy+=(gty-gcy)*.08;
+          glow.style.transform='translate('+gcx+'px,'+gcy+'px)';
+          requestAnimationFrame(glowLoop);
+        })();
+      }
+    }
+  }
+})();
 // Scroll parallax — hero media + banner (rAF, only while visible)
 const heroMedia=document.getElementById('heroMedia'), bannerBg=document.getElementById('bannerBg');
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -814,7 +990,7 @@ hv.addEventListener('pause',()=>{playBtn.textContent='▶ Lecture';});
 playBtn.addEventListener('click',()=>{ if(hv.paused){hv.play();}else{hv.pause();} });
 soundBtn.addEventListener('click',()=>{ hv.muted=!hv.muted; soundBtn.textContent=hv.muted?'🔇 Son : off':'🔊 Son : on'; });
 // Intro 3D — lancer la visite vidéo (le geste autorise le son)
-(function(){var b=document.getElementById('playTour');if(!b)return;b.addEventListener('click',function(){var h=document.getElementById('heroVideo'),s=document.getElementById('soundBtn');document.getElementById('hero').scrollIntoView({behavior:'smooth'});if(h){h.muted=false;h.play().catch(function(){});if(s)s.textContent='🔊 Son : on';}});})();
+(function(){var b=document.getElementById('playTour');if(!b)return;b.addEventListener('click',function(){var h=document.getElementById('heroVideo'),s=document.getElementById('soundBtn');var heroEl=document.getElementById('hero');if(window.__lenis){window.__lenis.scrollTo(heroEl,{duration:1.2});}else{heroEl.scrollIntoView({behavior:'smooth'});}if(h){h.muted=false;h.play().catch(function(){});if(s)s.textContent='🔊 Son : on';}});})();
 // If the hero video cannot play, the Ken Burns poster behind it stays visible
 hv.addEventListener('error',()=>{ hv.style.display='none'; });
 // Booking bar defaults: check-in in 7 days, check-out in 9 days
@@ -981,11 +1157,11 @@ window.__centrico3dLoading = true;
     }
     var sway=Math.sin(t*0.08)*0.06;
     var pose=camPose(curP);
-    var az=pose.az+dragYaw+sway;
+    var az=pose.az+dragYaw+sway+(window.__gyroYaw||0);
     var portrait=camera.aspect<0.85;
     var dist=portrait?pose.d*1.35:pose.d;
     var lookY=portrait?0.8:1.9;
-    camera.position.set(Math.sin(az)*dist,portrait?pose.h+0.4:pose.h+Math.sin(t*0.3)*0.05,Math.cos(az)*dist);
+    camera.position.set(Math.sin(az)*dist,(portrait?pose.h+0.4:pose.h+Math.sin(t*0.3)*0.05)+(window.__gyroPitch||0),Math.cos(az)*dist);
     camera.lookAt(0,lookY,0);
     var arr=pGeo.attributes.position.array;
     for(var i=0;i<P_COUNT;i++){
