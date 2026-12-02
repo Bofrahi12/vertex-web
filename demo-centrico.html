@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Centrico Hospitality Tanger — Appartements d'exception au cœur de Tanger | Réservation directe</title>
-<meta name="description" content="Centrico Hospitality Tanger — 4 appartements d'exception à Idrissia et Bendiban, en vraies photos et en vidéo. Noté 9,1/10 sur Booking.com et 4,8/5 sur Google. WiFi gratuit, cuisine équipée, réception 24h/24. Réservez direct sur WhatsApp, sans commission.">
+<meta name="description" content="Centrico Hospitality Tanger — 15 appartements d'exception à Tanger, en vraies photos et en vidéo. Noté 9,1/10 sur Booking.com et 4,8/5 sur Google. WiFi gratuit, cuisine équipée, réception 24h/24. Réservez direct sur WhatsApp, sans commission.">
 <meta name="theme-color" content="#0f1b1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
   "@type": "LodgingBusiness",
   "name": "Centrico Hospitality Tanger",
   "slogan": "Luxury fit into your stay",
-  "description": "Réservez un logement d'exception à Tanger. 4 appartements à Idrissia et Bendiban, notés 9,1/10 sur Booking.com.",
+  "description": "Réservez un logement d'exception à Tanger. 15 appartements à Tanger, notés 9,1/10 sur Booking.com.",
   "telephone": "+212660021117",
   "address": [
     {"@type": "PostalAddress", "streetAddress": "Av Tarik Ibn Ziad Lt 64", "addressLocality": "Tanger", "postalCode": "90060", "addressCountry": "MA"},
@@ -118,6 +118,24 @@ section{padding:64px 0}
 .trustbar .row{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;padding:28px 0;text-align:center}
 .trustbar b{display:block;font-size:30px;font-weight:900;color:#e8cd7d;font-family:'Marcellus',serif}
 .trustbar span{font-size:13.5px;color:#c9c2b0;font-weight:700}
+/* ============ HOST + AIRBNB ============ */
+.host{padding:44px 0 0}
+.host-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 28px;display:flex;gap:22px;align-items:flex-start}
+.host-ava{width:72px;height:72px;border-radius:50%;background:var(--dark);color:#e8cd7d;display:flex;align-items:center;justify-content:center;font-family:'Marcellus',serif;font-size:34px;flex:none}
+.host-card h3{font-size:22px;font-weight:800}
+.host-badge{display:inline-block;background:#ff5a5f;color:#fff;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.host-stats{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0 12px;font-size:14px;font-weight:700;color:var(--mut)}
+.host-stats b{color:var(--txt);font-size:16px}
+.host-card blockquote{color:var(--mut);font-size:15.5px;line-height:1.9;font-style:italic;margin:0}
+.abnb{font-size:14px;font-weight:700;color:var(--mut);margin:0 0 14px}
+.abnb a{color:#ff5a5f;text-decoration:none}
+.abnb a:hover{text-decoration:underline}
+.btn-abnb{display:inline-flex;align-items:center;gap:8px;background:#ff5a5f;color:#fff;padding:13px 26px;border-radius:999px;font-weight:800;font-size:15.5px;justify-content:center;text-decoration:none;transition:transform .25s,filter .25s}
+.btn-abnb:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.know{background:#f7f3ea;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:26px}
+.know h3{font-size:18px;font-weight:800;margin-bottom:8px}
+.know ul{margin:0;padding-left:20px;color:var(--mut);font-size:15px;line-height:2}
+@media(max-width:480px){.host-card{padding:20px;flex-direction:column}.host-ava{width:56px;height:56px;font-size:27px}}
 /* ============ 3D CARDS ============ */
 .tilt-zone{perspective:1400px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}
@@ -242,6 +260,7 @@ footer a{color:#e8cd7d}
     <a class="logo" href="#">CENTRICO<b>.</b><small>HOSPITALITY · TANGER</small></a>
     <nav class="chaps">
       <a href="#appartements">Appartements</a>
+      <a href="#airbnb">Airbnb</a>
       <a href="#film">Le film</a>
       <a href="#galerie">Galerie</a>
       <a href="#avis">Avis</a>
@@ -336,10 +355,23 @@ footer a{color:#e8cd7d}
   <div class="wrap row">
     <div><b>9,1 / 10</b><span>Booking.com · 43 avis</span></div>
     <div><b>4,8 / 5</b><span>Google · 28 avis</span></div>
-    <div><b>4</b><span>Résidences à Tanger</span></div>
+    <div><b>15</b><span>Appartements à Tanger</span></div>
     <div><b>10 / 10</b><span>WiFi noté par les voyageurs</span></div>
   </div>
 </div>
+
+<section class="host">
+  <div class="wrap">
+    <div class="host-card reveal">
+      <div class="host-ava">J</div>
+      <div>
+        <h3>Jalal <span class="host-badge">★ Superhost Airbnb</span></h3>
+        <div class="host-stats"><span><b>4,92 ★</b> moyenne Airbnb</span><span><b>722</b> avis</span><span><b>100&nbsp;%</b> de réponse en moins d'1&nbsp;h</span><span><b>24/7</b> concierge</span></div>
+        <blockquote>«&nbsp;I'm Jalal, and with my Centrico team, we're committed to making your stay in Tangier exceptional. Passionate about my work, I am proud of every Centrico service we offer: privileged locations, high quality standards, and a concierge service available 24/7 for your comfort.&nbsp;» — Jalal, votre hôte</blockquote>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="appartements">
   <div class="wrap">
@@ -355,6 +387,7 @@ footer a{color:#e8cd7d}
           <div class="specs"><span>70 m²</span><span>2 chambres</span><span>5 pers.</span><span>4 lits</span><span>Insonorisé</span></div>
           <p>Notre appartement le mieux noté : 2 chambres, 1 salle de bain, cuisine complète et salon lumineux, à deux pas de tout à Idrissia.</p>
           <div class="price">à partir de <b>685 DH</b> <small>/ nuit</small><br><small>tarif constaté sur Booking.com, à confirmer</small></div>
+          <p class="abnb">★ 4,97 · 98 avis sur Airbnb — <a href="https://www.airbnb.com/rooms/1030220269655303619" target="_blank" rel="noopener">Voir sur Airbnb ↗</a></p>
           <a class="btn btn-wa" href="https://wa.me/212660021117?text=Bonjour%20Centrico%2C%20je%20souhaite%20r%C3%A9server%20le%20Centrico%201%20(Idrissia).%20Pouvez-vous%20me%20confirmer%20les%20disponibilit%C3%A9s%20et%20le%20tarif%20%3F" target="_blank" rel="noopener">Réserver ce logement</a>
         </div>
       </div>
@@ -377,6 +410,7 @@ footer a{color:#e8cd7d}
           <div class="specs"><span>Appartement</span><span>Cuisine équipée</span><span>WiFi gratuit</span></div>
           <p>Au même immeuble que le Centrico 1, au cœur d'Idrissia — le choix malin pour un séjour confortable à Tanger.</p>
           <div class="price"><b>Prix sur demande</b><br><small>contactez-nous pour le tarif du séjour</small></div>
+          <p class="abnb">★ 4,94 · 109 avis sur Airbnb — <a href="https://www.airbnb.com/rooms/821472724532405067" target="_blank" rel="noopener">Voir sur Airbnb ↗</a></p>
           <a class="btn btn-wa" href="https://wa.me/212660021117?text=Bonjour%20Centrico%2C%20je%20souhaite%20r%C3%A9server%20le%20Centrico%203%20(Idrissia).%20Quel%20est%20le%20tarif%20pour%20mon%20s%C3%A9jour%20%3F" target="_blank" rel="noopener">Réserver ce logement</a>
         </div>
       </div>
@@ -393,6 +427,96 @@ footer a{color:#e8cd7d}
       </div>
     </div>
     <p class="note">Tarifs « à partir de » constatés sur Booking.com pour les dates indiquées dans nos vérifications — ils peuvent varier selon les dates et les disponibilités. Le tarif exact de votre séjour vous est confirmé sur WhatsApp avant toute réservation.</p>
+  </div>
+</section>
+
+<section id="airbnb">
+  <div class="wrap">
+    <div class="eyebrow reveal">Sur Airbnb</div>
+    <h2 class="title reveal">Nos appartements sur Airbnb</h2>
+    <p class="lede reveal">Neuf logements vérifiés sur Airbnb, notés entre 4,8 et 4,97 ★ par les voyageurs — avec Jalal, hôte Superhost qui répond en moins d'une heure. D'après les avis Airbnb, les voyageurs saluent la propreté des logements et l'équipe réactive et accueillante. Réservez sur Airbnb, ou direct sur WhatsApp.</p>
+    <div class="grid tilt-zone">
+      <div class="card tilt reveal">
+        <div class="ph"><img src="demo-centrico-assets/DTEXS4cjNRn-s8.jpg" alt="Chambre double, armoire en bois et miroir"><span class="tag">★ Guest favorite</span><span class="rating">4,94 ★ <small>· 16 avis · Airbnb</small></span></div>
+        <div class="tx">
+          <h3>Centrico 5</h3>
+          <div class="loc">Tanger — appartement 1 chambre</div>
+          <div class="specs"><span>3 pers.</span><span>1 chambre</span><span>2 lits</span><span>WiFi 74 Mbps</span></div>
+          <p>Un appartement 1 chambre lumineux, au 2ᵉ étage sans ascenseur — cuisine, Nespresso, TV et espace de travail. Arrivée après 14:00, départ avant 12:00, 3 voyageurs maximum.</p>
+          <a class="btn-abnb" href="https://www.airbnb.com/rooms/1303694838290505055" target="_blank" rel="noopener">Voir sur Airbnb ↗</a>
+        </div>
+      </div>
+      <div class="card tilt reveal d1">
+        <div class="ph"><img src="demo-centrico-assets/DSpymrjjEJn-s3.jpg" alt="Salon, canapé d'angle gris"><span class="tag">★ Guest favorite</span><span class="rating">4,8 ★ <small>· 15 avis · Airbnb</small></span></div>
+        <div class="tx">
+          <h3>Centrico 9</h3>
+          <div class="loc">Tanger — appartement 1 chambre</div>
+          <div class="specs"><span>3 pers.</span><span>1 chambre</span><span>2 lits</span><span>WiFi gratuit</span></div>
+          <p>Un appartement 1 chambre confortable — kitchenette, Nespresso et TV, au cœur de Tanger.</p>
+          <a class="btn-abnb" href="https://www.airbnb.com/rooms/1589380787070976491" target="_blank" rel="noopener">Voir sur Airbnb ↗</a>
+        </div>
+      </div>
+      <div class="card tilt reveal d2">
+        <div class="ph"><img src="demo-centrico-assets/DSpymrjjEJn-s8.jpg" alt="Cuisine, placards en bois"><span class="rating">4,94 ★ <small>· 51 avis · Airbnb</small></span></div>
+        <div class="tx">
+          <h3>Centrico 12</h3>
+          <div class="loc">Tanger — appartement 1 chambre</div>
+          <div class="specs"><span>3 pers.</span><span>1 chambre</span><span>1 lit</span><span>WiFi gratuit</span></div>
+          <p>Un appartement 1 chambre avec balcon privé — cuisine, TV et WiFi, pour un séjour tranquille à Tanger.</p>
+          <a class="btn-abnb" href="https://www.airbnb.com/rooms/1274098224862567787" target="_blank" rel="noopener">Voir sur Airbnb ↗</a>
+        </div>
+      </div>
+      <div class="card tilt reveal d3">
+        <div class="ph"><img src="demo-centrico-assets/DTV9fHaDhpH-s8.jpg" alt="Chambre double"><span class="rating">4,93 ★ <small>· 30 avis · Airbnb</small></span></div>
+        <div class="tx">
+          <h3>Centrico 14</h3>
+          <div class="loc">Tanger — appartement 1 chambre</div>
+          <div class="specs"><span>3 pers.</span><span>1 chambre</span><span>2 lits</span><span>WiFi 88 Mbps</span></div>
+          <p>Un appartement 1 chambre avec balcon — kitchenette, Nespresso et TV, WiFi rapide à 88 Mbps.</p>
+          <a class="btn-abnb" href="https://www.airbnb.com/rooms/1285649449462996365" target="_blank" rel="noopener">Voir sur Airbnb ↗</a>
+        </div>
+      </div>
+      <div class="card tilt reveal">
+        <div class="ph"><img src="demo-centrico-assets/DTEXS4cjNRn-s3.jpg" alt="Cuisine, tabourets turquoise"><span class="rating">4,82 ★ <small>· 22 avis · Airbnb</small></span></div>
+        <div class="tx">
+          <h3>Centrico 15</h3>
+          <div class="loc">Tanger — appartement 1 chambre</div>
+          <div class="specs"><span>3 pers.</span><span>1 chambre</span><span>3 lits</span><span>WiFi 93 Mbps</span></div>
+          <p>Un appartement 1 chambre, avec le WiFi le plus rapide du portfolio (93 Mbps) — cuisine avec four et Nespresso, TV.</p>
+          <a class="btn-abnb" href="https://www.airbnb.com/rooms/1306692174033122560" target="_blank" rel="noopener">Voir sur Airbnb ↗</a>
+        </div>
+      </div>
+      <div class="card tilt reveal d1">
+        <div class="ph"><img src="demo-centrico-assets/DTEXS4cjNRn-s5.jpg" alt="Salon, canapé gris"><span class="tag">★ Guest favorite</span><span class="rating">4,94 ★ <small>· 17 avis · Airbnb</small></span></div>
+        <div class="tx">
+          <h3>Centrico 16</h3>
+          <div class="loc">Tanger — appartement 1 chambre</div>
+          <div class="specs"><span>3 pers.</span><span>1 chambre</span><span>2 lits</span><span>WiFi 86 Mbps</span></div>
+          <p>Un appartement 1 chambre — cuisine complète avec Nespresso, TV et WiFi à 86 Mbps.</p>
+          <a class="btn-abnb" href="https://www.airbnb.com/rooms/1315921820051083140" target="_blank" rel="noopener">Voir sur Airbnb ↗</a>
+        </div>
+      </div>
+      <div class="card tilt reveal d2">
+        <div class="ph"><img src="demo-centrico-assets/DTV9fHaDhpH-s3.jpg" alt="Salon, canapé d'angle terracotta"><span class="rating">4,8 ★ <small>· 25 avis · Airbnb</small></span></div>
+        <div class="tx">
+          <h3>Centrico 17</h3>
+          <div class="loc">Tanger — appartement 2 chambres</div>
+          <div class="specs"><span>5 pers.</span><span>2 chambres</span><span>4 lits</span><span>WiFi 82 Mbps</span></div>
+          <p>Un appartement 2 chambres pour 5 voyageurs — patio avec assises extérieures et TV 50″ avec Netflix.</p>
+          <a class="btn-abnb" href="https://www.airbnb.com/rooms/1313221951507494549" target="_blank" rel="noopener">Voir sur Airbnb ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="know reveal">
+      <h3>Bon à savoir — valable pour tous les appartements</h3>
+      <ul>
+        <li>Séjours en famille, couples mariés ou amis non mixtes uniquement.</li>
+        <li>Aucun ascenseur dans les immeubles — prévoyez les escaliers.</li>
+        <li>Arrivée à partir de 14:00, départ avant 12:00.</li>
+        <li>Parking de rue gratuit la nuit, à 2–3 minutes à pied — pas de parking sur place.</li>
+      </ul>
+    </div>
+    <p class="note">Photos d'illustration : de vraies pièces Centrico, présentées par type de pièce. Les tarifs Airbnb varient selon les dates — le tarif exact de votre séjour vous est confirmé sur WhatsApp avant toute réservation.</p>
   </div>
 </section>
 
