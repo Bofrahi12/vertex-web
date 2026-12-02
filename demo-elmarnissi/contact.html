@@ -1,167 +1,100 @@
 <!DOCTYPE html>
-<html lang="fr" class="no-js">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Contact — Mohamed El Marnissi &amp; MM Motorsport, Tanger</title>
-<meta name="description" content="Contacter Mohamed El Marnissi et MM Motorsport à Tanger : WhatsApp +212 6 75 100 100, marnissi.motors@gmail.com, Instagram @mohamed.elmarnissi et @mm.motorsport_.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | Mohamed El Marnissi · MM Motorsport Tanger</title>
+<meta name="description" content="Contacter Mohamed El Marnissi et MM Motorsport Tanger : WhatsApp +212 6 75 100 100, marnissi.motors@gmail.com, Instagram @mohamed.elmarnissi et @mm.motorsport_.">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e10600'/%3E%3Ctext x='32' y='44' font-family='Arial Black' font-size='34' font-weight='900' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-H0KHMTQZJ0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-H0KHMTQZJ0');document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="wa.me"]'):null;if(a)gtag('event','whatsapp_click',{link_url:a.href,page_path:location.pathname})});</script>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-<div id="preloader" aria-hidden="true">
-  <div class="pl-num"><b>0</b><small>%</small></div>
-  <div class="pl-bar"><i></i></div>
-  <div class="pl-label">MM Motorsport — Tanger</div>
-</div>
-<script>
-/* Preloader autonome : ne dépend d'aucun CDN (GSAP/Lenis) — compteur 0→100% + sortie garantie. */
-(function(){var p=document.getElementById('preloader');if(!p)return;p.setAttribute('data-driven','1');var b=p.querySelector('.pl-num b'),bar=p.querySelector('.pl-bar i'),t0=Date.now(),out=false;
-function hide(){if(out)return;out=true;p.classList.add('done');document.body.classList.add('loaded');setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p);},1000);}
-var iv=setInterval(function(){var v=Math.min(100,Math.round((Date.now()-t0)/13));if(b)b.textContent=v;if(bar)bar.style.width=v+'%';if(v>=100){clearInterval(iv);setTimeout(hide,250);}},50);
-setTimeout(hide,4000);})();
-</script>
-<div id="progress" aria-hidden="true"></div>
+<div id="pre"><div class="plogo">MM Motorsport — Tanger</div><div class="pnum">0%</div><div class="pbar"><i></i></div><div class="plab">Chargement du showroom 3D</div></div>
+<div id="progress"></div><div id="grain"></div>
+<script>(function(){var pre=document.getElementById('pre');if(!pre)return;var n=pre.querySelector('.pnum'),f=pre.querySelector('.pbar i'),p=0;var iv=setInterval(function(){p=Math.min(100,p+Math.random()*18);n.textContent=Math.floor(p)+'%';f.style.width=p+'%';if(p>=100){clearInterval(iv);setTimeout(function(){pre.classList.add('done');setTimeout(function(){pre.remove()},700)},150)}},110);setTimeout(function(){if(document.body.contains(pre)){pre.classList.add('done');setTimeout(function(){pre.remove()},700)}},3500);})();</script>
 
-<header class="site">
-  <a class="logo" href="index.html">El Marnissi<span>MM Motorsport</span></a>
+<header id="hdr"><div class="hwrap">
+  <a class="logo" href="index.html">EL MARNISSI<b> · MM MOTORSPORT</b><small>TANGER — MAROC</small></a>
   <nav class="main" aria-label="Navigation principale">
-    <a href="index.html">Accueil</a>
-    <a href="machines.html">Collections</a>
-    <a href="videos.html">Reels &amp; Vidéos</a>
-    <a href="mm-motorsport.html">MM Motorsport</a>
-    <a href="contact.html" class="active">Contact</a>
+    <a href="index.html">Accueil</a><a href="machines.html">Collection</a><a href="videos.html">Vidéos</a><a href="mm-motorsport.html">Showroom</a><a href="contact.html" class="on">Contact</a>
   </nav>
-  <button class="burger" id="burger" aria-label="Ouvrir le menu">☰</button>
-</header>
-<div class="mobile-nav" id="mobile-nav">
-  <button class="close" id="mnav-close" aria-label="Fermer le menu">✕</button>
-  <a href="index.html"><span>01</span>Accueil</a>
-  <a href="machines.html"><span>02</span>Collections</a>
-  <a href="videos.html"><span>03</span>Reels &amp; Vidéos</a>
-  <a href="mm-motorsport.html"><span>04</span>MM Motorsport</a>
-  <a href="contact.html"><span>05</span>Contact</a>
+  <a class="hcta" href="https://wa.me/212675100100?text=Bonjour%20MM%20Motorsport%2C%20je%20viens%20du%20site%20de%20Mohamed%20El%20Marnissi" target="_blank" rel="noopener">WhatsApp</a>
+  <button id="burger" aria-label="Menu">☰</button>
+</div></header>
+<div id="mnav"><button class="x" aria-label="Fermer">✕</button>
+  <a href="index.html"><small>01 ·</small> Accueil</a>
+  <a href="machines.html"><small>02 ·</small> Collection</a>
+  <a href="videos.html"><small>03 ·</small> Vidéos</a>
+  <a href="mm-motorsport.html"><small>04 ·</small> Showroom</a>
+  <a href="contact.html"><small>05 ·</small> Contact</a>
+  <a class="mwa" href="https://wa.me/212675100100" target="_blank" rel="noopener">WhatsApp — +212 6 75 100 100</a>
 </div>
 
 <main>
-  <!-- Page hero -->
-  <section class="page-hero">
-    <div class="hero-bg"><img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=1600&q=80&auto=format&fit=crop" alt="Voiture de sport sur route au coucher du soleil — image d'ambiance" data-parallax="0.1" fetchpriority="high"></div>
-    <p class="kicker">Tanger — Maroc</p>
-    <h1><span class="line"><span>Contact</span></span></h1>
-    <p class="lede">Une voiture, un jetski, un partenariat — ou juste un mot. Le plus rapide : WhatsApp.</p>
-    <div class="hero-ctas" style="margin-top:26px">
-      <a class="btn wa" href="https://wa.me/212675100100" target="_blank" rel="noopener">WhatsApp — +212 6 75 100 100</a>
-      <a class="btn" href="https://www.instagram.com/mohamed.elmarnissi" target="_blank" rel="noopener">Instagram — @mohamed.elmarnissi</a>
-    </div>
-  </section>
+<section class="page-hero"><div class="wrap">
+  <div class="eyebrow rv">Contact</div>
+  <h1 class="rv">Parlons<br><span class="stroke">motorsport</span></h1>
+  <p class="rv">Un prix, une visite du showroom, un essai, un partenariat — un message suffit. Réponse directe de MM Motorsport, Tanger.</p>
+</div></section>
 
-  <!-- MM contact box -->
-  <section class="scene" style="padding-top:clamp(48px,7vw,80px)">
-    <div class="wrap">
-      <div class="mm-grid">
-        <div class="contact-box rv">
-          <p class="kicker">MM Motorsport — Showroom</p>
-          <h3>Contacter le showroom</h3>
-          <div class="c-row">
-            <span class="ic">✆</span>
-            <div class="t"><small>Téléphone / WhatsApp</small><a href="https://wa.me/212675100100" target="_blank" rel="noopener">+212 6 75 100 100</a></div>
-          </div>
-          <div class="c-row">
-            <span class="ic">✉</span>
-            <div class="t"><small>E-mail</small><a href="mailto:marnissi.motors@gmail.com">marnissi.motors@gmail.com</a></div>
-          </div>
-          <div class="c-row">
-            <span class="ic">◎</span>
-            <div class="t"><small>Instagram — MM Motorsport</small><a href="https://www.instagram.com/mm.motorsport_" target="_blank" rel="noopener">@mm.motorsport_</a></div>
-          </div>
-          <div class="c-row">
-            <span class="ic">🌐</span>
-            <div class="t"><small>Site officiel</small><a href="https://motorsport.ma" target="_blank" rel="noopener">motorsport.ma</a></div>
-          </div>
-          <a class="btn wa" href="https://wa.me/212675100100" target="_blank" rel="noopener">Écrire sur WhatsApp →</a>
-        </div>
-        <div class="mm-visual spot rv rv-d1">
-          <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1400&q=80&auto=format&fit=crop" alt="Voiture de sport rouge en showroom — image d'ambiance" loading="lazy">
-          <div class="cap"><small>MM Motorsport — Tanger</small>La référence motorsport</div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="contact-cards" style="margin-top:0">
+    <div class="ccard rv"><h3>Téléphone / WhatsApp</h3><a class="big-link" href="https://wa.me/212675100100" target="_blank" rel="noopener">+212 6 75 100 100</a><p>Le plus rapide — message direct au showroom.</p>
+      <div style="margin-top:14px"><a class="btn btn-wa" href="https://wa.me/212675100100?text=Bonjour%20MM%20Motorsport%2C%20je%20viens%20du%20site%20de%20Mohamed%20El%20Marnissi" target="_blank" rel="noopener">Écrire sur WhatsApp →</a></div></div>
+    <div class="ccard rv d1"><h3>E-mail</h3><a class="big-link" href="mailto:marnissi.motors@gmail.com">marnissi.motors@gmail.com</a><p>Pour les demandes détaillées, les offres et les partenariats.</p></div>
+    <div class="ccard rv d2"><h3>Showroom</h3><a class="big-link" href="mm-motorsport.html">MM Motorsport — Tanger</a><p>Voitures de luxe, motomarines, quads, bateau et moto. Contactez-nous pour l'adresse et les horaires.</p></div>
+  </div>
 
-  <!-- Socials -->
-  <section class="scene" style="padding-top:0">
-    <div class="wrap">
-      <div class="scene-head">
-        <p class="kicker rv">Suivre Mohamed</p>
-        <h2 class="rv">Partout,<br>tout le temps</h2>
+  <div class="eyebrow rv" style="margin-top:56px">Suivre Mohamed</div>
+  <h2 class="big rv" style="margin-top:12px">Partout,<br><span class="stroke">tout le temps</span></h2>
+  <div class="socials">
+    <a class="soc tilt rv" href="https://www.instagram.com/mohamed.elmarnissi" target="_blank" rel="noopener"><span class="ic" style="background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)">◎</span><span><b>@mohamed.elmarnissi</b><span>Instagram — 250K+ abonnés · 252 posts</span></span></a>
+    <a class="soc tilt rv d1" href="https://www.instagram.com/mm.motorsport_" target="_blank" rel="noopener"><span class="ic" style="background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)">◎</span><span><b>@mm.motorsport_</b><span>Instagram — le showroom en images</span></span></a>
+    <a class="soc tilt rv d2" href="https://youtu.be/Z_MrfkUT-dY" target="_blank" rel="noopener"><span class="ic" style="background:#ff0000">▶</span><span><b>YouTube — Mohamed El Marnissi</b><span>154K abonnés · 8M+ vues · depuis 2014</span></span></a>
+    <a class="soc tilt rv" href="https://www.tiktok.com/@mohamed.elmarnissi" target="_blank" rel="noopener"><span class="ic" style="background:#111;border:1px solid var(--line2)">♪</span><span><b>@mohamed.elmarnissi</b><span>TikTok — drift et coulisses</span></span></a>
+    <a class="soc tilt rv d1" href="https://www.facebook.com/m.elmarnissi" target="_blank" rel="noopener"><span class="ic" style="background:#1877f2">f</span><span><b>Mohamed EL Marnissi Officiel</b><span>Facebook — page officielle</span></span></a>
+    <div class="soc tilt rv d2"><span class="ic" style="background:#f7f400;color:#111">👻</span><span><b>m.elmarnissi</b><span>Snapchat — live et stories</span></span></div>
+  </div>
+
+  <div class="split" style="margin-top:64px">
+    <div class="rv">
+      <div class="eyebrow">Avant de venir</div>
+      <h2 class="big">Ce qu'il faut<br><span class="rd">savoir</span></h2>
+      <div class="faq">
+        <details open><summary>Les prix sont-ils négociables ? <i>+</i></summary><p>Les prix des jetskis sont affichés sur le site ; pour les voitures, quads, bateau et moto, le prix est sur demande — contactez le showroom sur WhatsApp, chaque pièce a son histoire.</p></details>
+        <details><summary>Puis-je visiter le showroom ? <i>+</i></summary><p>Oui — le showroom est à Tanger. Écrivez sur WhatsApp pour convenir de l'horaire de visite et voir la collection en vrai.</p></details>
+        <details><summary>Et les partenariats / essais ? <i>+</i></summary><p>Mohamed teste et présente des véhicules — contactez MM Motorsport par e-mail (marnissi.motors@gmail.com) pour toute proposition.</p></details>
       </div>
-      <div class="socials">
-        <a class="social spot rv" href="https://www.instagram.com/mohamed.elmarnissi" target="_blank" rel="noopener">
-          <span class="ic">◎</span>
-          <div class="t"><small>Instagram — 250K+ abonnés</small><b>@mohamed.elmarnissi</b><span>Drifts, essais, collection — 252 publications</span></div>
-          <span class="arr">→</span>
-        </a>
-        <a class="social spot rv rv-d1" href="https://www.youtube.com/results?search_query=Mohamed+El+Marnissi" target="_blank" rel="noopener">
-          <span class="ic">▶</span>
-          <div class="t"><small>YouTube — 154K abonnés</small><b>Mohamed El Marnissi</b><span>8M+ vues — en ligne depuis le 28 février 2014</span></div>
-          <span class="arr">→</span>
-        </a>
-        <a class="social spot rv" href="https://www.tiktok.com/@mohamed.elmarnissi" target="_blank" rel="noopener">
-          <span class="ic">♪</span>
-          <div class="t"><small>TikTok</small><b>@mohamed.elmarnissi</b><span>Drifts et moments du showroom</span></div>
-          <span class="arr">→</span>
-        </a>
-        <a class="social spot rv rv-d1" href="https://www.facebook.com/m.elmarnissi11" target="_blank" rel="noopener">
-          <span class="ic">f</span>
-          <div class="t"><small>Facebook</small><b>Mohamed EL Marnissi Officiel</b><span>La page officielle</span></div>
-          <span class="arr">→</span>
-        </a>
-        <div class="social wide spot rv">
-          <span class="ic">👻</span>
-          <div class="t"><small>Snapchat</small><b>m.elmarnissi</b><span>Le Snapchat de Mohamed — à ajouter directement dans l'application Snapchat.</span></div>
-          <span class="arr">👻</span>
-        </div>
-        <a class="social wide spot rv rv-d1" href="https://www.instagram.com/mm.motorsport_" target="_blank" rel="noopener">
-          <span class="ic">◎</span>
-          <div class="t"><small>Instagram — Le showroom</small><b>@mm.motorsport_</b><span>La collection en direct : voitures, jetskis, bateaux — motorsport.ma</span></div>
-          <span class="arr">→</span>
-        </a>
-      </div>
-      <p class="note rv">Coordonnées vérifiées sur <a href="https://motorsport.ma" target="_blank" rel="noopener">motorsport.ma</a> et <a href="https://www.instagram.com/mohamed.elmarnissi" target="_blank" rel="noopener">instagram.com/mohamed.elmarnissi</a> le 2 décembre 2026. Snapchat est indiqué en texte uniquement — il n'existe pas de lien web officiel vers un profil Snapchat.</p>
     </div>
-  </section>
+    <div class="ph tilt rv d1">
+      <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=1400&q=80&auto=format&fit=crop" alt="Voiture de sport rouge en showroom — image d'ambiance" loading="lazy">
+      <div class="cap">MM Motorsport — <b>Tanger</b></div>
+    </div>
+  </div>
+</div></section>
 </main>
 
-<footer class="site">
-  <div class="f-top">
-    <a class="logo" href="index.html">El Marnissi<span>MM Motorsport</span></a>
-    <nav aria-label="Navigation pied de page">
-      <a href="index.html">Accueil</a>
-      <a href="machines.html">Collections</a>
-      <a href="videos.html">Reels &amp; Vidéos</a>
-      <a href="mm-motorsport.html">MM Motorsport</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
-  <p class="f-note">© 2026 Mohamed El Marnissi — MM Motorsport, Tanger. WhatsApp : +212 6 75 100 100 — E-mail : marnissi.motors@gmail.com.</p>
-  <div class="f-credit">
-    <span>© 2026 Mohamed El Marnissi — MM Motorsport, Tanger</span>
-    <span>Démo réalisée par <b>VERTEX WEB — Tanger</b></span>
-  </div>
-</footer>
+<footer><div class="fwrap">
+  <div>© <span id="year">2026</span> Mohamed El Marnissi — MM Motorsport, Tanger.<br>
+  Démo réalisée par <a href="https://vertex-web-tanger.onrender.com/" target="_blank" rel="noopener">VERTEX WEB</a> — Tanger.</div>
+  <div>Photos d'ambiance : Unsplash — les vraies photos de Mohamed et du showroom les remplaceront dès qu'il les partagera.<br>
+  Informations vérifiées le 2 décembre 2026 sur motorsport.ma et Instagram.</div>
+</div></footer>
 
 <div class="sticky-cta">
-  <a class="cta-wa" href="https://wa.me/212675100100" target="_blank" rel="noopener">✆ WhatsApp</a>
-  <a class="cta-ig" href="https://www.instagram.com/mohamed.elmarnissi" target="_blank" rel="noopener">◎ Instagram</a>
+  <a class="wa" href="https://wa.me/212675100100?text=Bonjour%20MM%20Motorsport%2C%20je%20viens%20du%20site%20de%20Mohamed%20El%20Marnissi" target="_blank" rel="noopener">✆ WhatsApp</a>
+  <a class="ig" href="https://www.instagram.com/mohamed.elmarnissi" target="_blank" rel="noopener">◎ Instagram</a>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="gl/lib/gsap.min.js"></script>
+<script src="gl/lib/ScrollTrigger.min.js"></script>
+<script src="gl/lib/lenis.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
