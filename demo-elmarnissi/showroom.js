@@ -13,26 +13,41 @@ const clamp01 = v => Math.max(0, Math.min(1, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 
 /* Procedural studio environment (no HDR file needed) */
-function makeEnvironment(renderer) {
+function makeEnvironment(renderer, mode) {
   const c = document.createElement('canvas');
   c.width = 1024; c.height = 512;
   const g = c.getContext('2d');
   const grad = g.createLinearGradient(0, 0, 0, 512);
-  grad.addColorStop(0, '#05060a');
-  grad.addColorStop(0.42, '#0b0d13');
-  grad.addColorStop(0.5, '#232833');
-  grad.addColorStop(0.56, '#0a0a0e');
-  grad.addColorStop(1, '#020203');
-  g.fillStyle = grad; g.fillRect(0, 0, 1024, 512);
-  // warm key strip (softbox) + red accent strip on the horizon
-  g.fillStyle = 'rgba(255,240,214,0.95)';
-  g.fillRect(120, 210, 300, 26);
-  g.fillStyle = 'rgba(255,240,214,0.55)';
-  g.fillRect(620, 214, 240, 18);
-  g.fillStyle = 'rgba(225,6,0,0.9)';
-  g.fillRect(430, 226, 130, 10);
-  g.fillStyle = 'rgba(120,160,255,0.5)';
-  g.fillRect(880, 216, 90, 14);
+  if (mode === 'day') {
+    grad.addColorStop(0, '#cfd6de');
+    grad.addColorStop(0.42, '#e8ebee');
+    grad.addColorStop(0.5, '#f4f6f8');
+    grad.addColorStop(0.56, '#dfe3e8');
+    grad.addColorStop(1, '#b9bec6');
+    g.fillStyle = grad; g.fillRect(0, 0, 1024, 512);
+    g.fillStyle = 'rgba(255,255,255,0.95)';
+    g.fillRect(120, 210, 300, 26);
+    g.fillStyle = 'rgba(255,255,255,0.6)';
+    g.fillRect(620, 214, 240, 18);
+    g.fillStyle = 'rgba(225,6,0,0.55)';
+    g.fillRect(430, 226, 130, 10);
+  } else {
+    grad.addColorStop(0, '#05060a');
+    grad.addColorStop(0.42, '#0b0d13');
+    grad.addColorStop(0.5, '#232833');
+    grad.addColorStop(0.56, '#0a0a0e');
+    grad.addColorStop(1, '#020203');
+    g.fillStyle = grad; g.fillRect(0, 0, 1024, 512);
+    // warm key strip (softbox) + red accent strip on the horizon
+    g.fillStyle = 'rgba(255,240,214,0.95)';
+    g.fillRect(120, 210, 300, 26);
+    g.fillStyle = 'rgba(255,240,214,0.55)';
+    g.fillRect(620, 214, 240, 18);
+    g.fillStyle = 'rgba(225,6,0,0.9)';
+    g.fillRect(430, 226, 130, 10);
+    g.fillStyle = 'rgba(120,160,255,0.5)';
+    g.fillRect(880, 216, 90, 14);
+  }
   const tex = new THREE.CanvasTexture(c);
   tex.mapping = THREE.EquirectangularReflectionMapping;
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -72,12 +87,16 @@ export async function initShowroom(canvas, opts = {}) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.environment = makeEnvironment(renderer);
+  let envNight = null, envDay = null;
+  try { envNight = makeEnvironment(renderer, 'night'); } catch (e) { /* env optional */ }
+  try { envDay = makeEnvironment(renderer, 'day'); } catch (e) { /* env optional */ }
+  scene.environment = envNight;
 
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
 
   /* ---------- lights ---------- */
-  scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+  const ambient = new THREE.AmbientLight(0xffffff, 0.25);
+  scene.add(ambient);
   const key = new THREE.SpotLight(0xfff1d6, 260, 40, Math.PI / 5, 0.45, 1.6);
   key.position.set(6, 9, 6);
   key.castShadow = true;
@@ -93,11 +112,16 @@ export async function initShowroom(canvas, opts = {}) {
   const under = new THREE.PointLight(0xff2a1f, 9, 6, 2);
   under.position.set(0, 0.35, 0);
   scene.add(under);
+  /* exhaust glow (REV) — rear of the car, +X side after the +90° yaw */
+  const exhaust = new THREE.PointLight(0xff5a1f, 0, 7, 2);
+  exhaust.position.set(2.15, 0.4, 0);
+  scene.add(exhaust);
 
   /* ---------- floor : glossy dark disc + light pool + red ring ---------- */
+  const floorMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0d, metalness: 0.85, roughness: 0.38, envMapIntensity: 0.7 });
   const floor = new THREE.Mesh(
     new THREE.CircleGeometry(16, 72),
-    new THREE.MeshStandardMaterial({ color: 0x0a0a0d, metalness: 0.85, roughness: 0.38, envMapIntensity: 0.7 })
+    floorMat
   );
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
@@ -225,6 +249,39 @@ export async function initShowroom(canvas, opts = {}) {
   window.addEventListener('resize', resize);
 
   const clock = new THREE.Clock();
+  let revLevel = 0, sceneMode = 'night', baseUnder = 8;
+  /* Jour / Nuit — relight the whole 3D scene */
+  function setMode(m) {
+    sceneMode = m === 'day' ? 'day' : 'night';
+    if (sceneMode === 'day') {
+      scene.environment = envDay;
+      renderer.toneMappingExposure = 1.25;
+      ambient.intensity = 0.95;
+      key.intensity = 340; key.color.set(0xffffff);
+      rim.intensity = 18; rim.color.set(0xff6a3d);
+      fill.intensity = 42; fill.color.set(0xcfe0ff);
+      baseUnder = 3;
+      floorMat.color.set(0x2e3036); floorMat.roughness = 0.5;
+      particles.material.opacity = 0.22;
+      pool.material.opacity = 0.35;
+    } else {
+      scene.environment = envNight;
+      renderer.toneMappingExposure = 1.15;
+      ambient.intensity = 0.25;
+      key.intensity = 260; key.color.set(0xfff1d6);
+      rim.intensity = 60; rim.color.set(0xe10600);
+      fill.intensity = 22; fill.color.set(0x7aa0ff);
+      baseUnder = 8;
+      floorMat.color.set(0x0a0a0d); floorMat.roughness = 0.38;
+      particles.material.opacity = 0.55;
+      pool.material.opacity = 0.9;
+    }
+    window.__showroomMode = sceneMode;
+  }
+  /* REV — 0..1 throttle; vibrates the car + exhaust glow (visual only) */
+  function setRev(v) { revLevel = clamp01(v); }
+  window.__showroomSetMode = setMode;
+  window.__showroomSetRev = setRev;
   function frame() {
     if (disposed) return;
     requestAnimationFrame(frame);
@@ -245,8 +302,8 @@ export async function initShowroom(canvas, opts = {}) {
     const az = pose.az + dragYaw + sway;
     // portrait phones: pull the car up above the headline + bring it closer
     const portrait = camera.aspect < 0.85;
-    const dist = portrait ? pose.d * 1.5 : pose.d;
-    const lookY = portrait ? -1.05 : 0.85;
+    const dist = portrait ? pose.d * 1.55 : pose.d;
+    const lookY = portrait ? -3.0 : 0.85;
     const camH = portrait ? pose.h + 0.35 : pose.h;
     camera.position.set(
       Math.sin(az) * dist,
@@ -265,7 +322,19 @@ export async function initShowroom(canvas, opts = {}) {
     // beams breathe + ring pulse
     beamMat.opacity = 0.035 + Math.sin(t * 0.7) * 0.012;
     ring.material.opacity = 0.65 + Math.sin(t * 1.4) * 0.2;
-    under.intensity = 8 + Math.sin(t * 1.8) * 2;
+    // REV: car vibrates + exhaust glows (visual only, no audio)
+    if (revLevel > 0.02) {
+      const j = revLevel;
+      carGroup.position.x = (Math.random() - 0.5) * 0.035 * j;
+      carGroup.position.y = Math.abs(Math.sin(t * 47)) * 0.02 * j;
+      carGroup.rotation.z = (Math.random() - 0.5) * 0.012 * j;
+      under.intensity = baseUnder + Math.sin(t * 1.8) * 2 + 34 * j;
+      exhaust.intensity = 55 * j * (0.75 + Math.random() * 0.5);
+    } else {
+      carGroup.position.x = 0; carGroup.position.y = 0; carGroup.rotation.z = 0;
+      under.intensity = baseUnder + Math.sin(t * 1.8) * 2;
+      exhaust.intensity = 0;
+    }
     renderer.render(scene, camera);
     // first painted frame: hide the poster photo underneath
     if (!wrap.classList.contains('gl-live')) wrap.classList.add('gl-live');
@@ -273,8 +342,12 @@ export async function initShowroom(canvas, opts = {}) {
   frame();
 
   window.__showroomReady = true;
+  window.__showroomMode = sceneMode;
   return {
     setProgress(p) { targetP = clamp01(p); },
+    setMode,
+    setRev,
+    getRev() { return revLevel; },
     dispose() { disposed = true; io.disconnect(); window.removeEventListener('resize', resize); renderer.dispose(); }
   };
 }

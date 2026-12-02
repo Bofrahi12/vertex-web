@@ -126,3 +126,73 @@
 
   window.__uiReady = true;
 })();
+
+/* ---------- v3: Jour/Nuit theme + REV button ---------- */
+(function () {
+  'use strict';
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* --- theme: night (default) / day — persists, relights 3D scenes --- */
+  var stored = null;
+  try { stored = localStorage.getItem('mm-theme'); } catch (e) {}
+  var theme = (stored === 'day' || stored === 'night') ? stored : 'night';
+  function applyTheme(t, save) {
+    theme = t;
+    document.body.dataset.theme = t;
+    if (save) { try { localStorage.setItem('mm-theme', t); } catch (e) {} }
+    $$('[data-theme-toggle]').forEach(function (b) {
+      b.setAttribute('aria-pressed', t === 'day' ? 'true' : 'false');
+      var ic = b.querySelector('.ti');
+      if (ic) ic.textContent = t === 'day' ? '☾' : '☀';
+      var lb = b.querySelector('.tl');
+      if (lb) lb.textContent = t === 'day' ? 'Nuit' : 'Jour';
+    });
+    if (window.__showroomSetMode) { try { window.__showroomSetMode(t); } catch (e) {} }
+    if (window.__garageSetMode) { try { window.__garageSetMode(t); } catch (e) {} }
+    document.dispatchEvent(new CustomEvent('mm:theme', { detail: { theme: t } }));
+    window.__theme = t;
+  }
+  $$('[data-theme-toggle]').forEach(function (b) {
+    b.addEventListener('click', function () { applyTheme(theme === 'day' ? 'night' : 'day', true); });
+  });
+  applyTheme(theme, false);
+  window.__applyTheme = applyTheme;
+
+  /* --- REV: hold to rev — RPM climbs, car vibrates, exhaust glows --- */
+  var revBtn = document.getElementById('revBtn');
+  var rpmFill = document.getElementById('rpmFill');
+  var rpmNum = document.getElementById('rpmNum');
+  if (revBtn) {
+    var rev = 0, revTarget = 0, revRaf = null, holding = false, lastTs = null;
+    function tick(ts) {
+      if (lastTs === null) lastTs = ts;
+      var dt = Math.min(((ts || 0) - lastTs) / 1000, 0.1); lastTs = ts;
+      var k = 1 - Math.exp(-dt / 0.22); /* time-based ramp: ~95% in 0.7s at any frame rate */
+      rev += (revTarget - rev) * k;
+      if (Math.abs(revTarget - rev) < 0.004 && revTarget === 0) rev = 0;
+      var rpm = Math.round(rev * 9000);
+      if (rpmFill) rpmFill.style.width = (rev * 100).toFixed(1) + '%';
+      if (rpmNum) rpmNum.textContent = rpm.toLocaleString('fr-FR').replace(/\u202f/g, ' ') + ' tr/min';
+      if (window.__showroomSetRev) { try { window.__showroomSetRev(rev); } catch (e) {} }
+      window.__revLevel = rev;
+      if (holding || rev > 0.004) { revRaf = requestAnimationFrame(tick); }
+      else { revRaf = null; lastTs = null; }
+    }
+    function startRev(e) {
+      if (e) e.preventDefault();
+      holding = true; revTarget = 1;
+      revBtn.classList.add('holding');
+      if (!revRaf) revRaf = requestAnimationFrame(tick);
+    }
+    function stopRev() {
+      holding = false; revTarget = 0;
+      revBtn.classList.remove('holding');
+      if (!revRaf) revRaf = requestAnimationFrame(tick);
+    }
+    revBtn.addEventListener('pointerdown', startRev);
+    revBtn.addEventListener('pointerup', stopRev);
+    revBtn.addEventListener('pointercancel', stopRev);
+    revBtn.addEventListener('pointerleave', stopRev);
+    revBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  }
+})();
