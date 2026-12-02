@@ -81,6 +81,30 @@ section{padding:64px 0}
 @keyframes heroFade{from{opacity:0}to{opacity:1}}
 @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
 @media(max-width:760px){.hero-scroll{display:none}}
+/* ============ INTRO 3D — cube à tourner ============ */
+.intro3d{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(900px 480px at 50% -10%,#203a36,#0b1514 70%);color:#f2efe7;padding:64px 20px 48px;overflow:hidden;text-align:center}
+.intro3d .eyebrow{color:#e8cd7d}
+.intro3d h2{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(30px,6vw,48px);line-height:1.2;color:#fff}
+.intro3d h2 em{color:#e8cd7d;font-style:normal}
+.intro3d p.lede{color:#c9c2b0;max-width:560px;margin:0 auto}
+.stage{perspective:1100px;width:min(76vw,320px);height:min(76vw,320px);margin:8px auto 0;touch-action:pan-y}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;cursor:grab;will-change:transform}
+.cube:active{cursor:grabbing}
+.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;border:1px solid rgba(232,205,125,.55);box-shadow:0 24px 60px rgba(0,0,0,.55);backface-visibility:hidden;background:#000}
+.face img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.face span{position:absolute;left:10px;bottom:10px;background:rgba(10,20,19,.75);color:#e8cd7d;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px}
+.face.front{transform:translateZ(var(--hz))}
+.face.right{transform:rotateY(90deg) translateZ(var(--hz))}
+.face.back{transform:rotateY(180deg) translateZ(var(--hz))}
+.face.left{transform:rotateY(-90deg) translateZ(var(--hz))}
+.face.top{transform:rotateX(90deg) translateZ(var(--hz))}
+.face.bottom{transform:rotateX(-90deg) translateZ(var(--hz))}
+.cube-cap{font-size:14px;font-weight:800;color:#e8cd7d;letter-spacing:1px;min-height:20px}
+.drag-hint{font-size:13.5px;font-weight:700;color:#9fb3ae;animation:bob 2.2s ease-in-out infinite}
+.btn-play{background:#e8cd7d;color:#14201e;border:none;border-radius:999px;padding:16px 30px;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 14px 34px rgba(232,205,125,.35)}
+.btn-play:hover{filter:brightness(1.07)}
+.intro-skip{color:#9fb3ae;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){.stage{width:min(80vw,300px);height:min(80vw,300px)}}
 /* ============ BOOKING BAR ============ */
 .bookbar{position:relative;z-index:6;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(15,27,26,.16);margin:-8px auto 0;max-width:1180px;padding:20px 22px;display:grid;grid-template-columns:1.3fr 1fr 1fr .7fr auto;gap:12px;align-items:end;transition:transform .3s,box-shadow .3s}
 .bookbar:focus-within{transform:translateY(-3px);box-shadow:0 26px 54px rgba(15,27,26,.22)}
@@ -227,6 +251,26 @@ footer a{color:#e8cd7d}
     <a class="btn btn-sm" href="https://wa.me/212660021117?text=Bonjour%20Centrico%2C%20je%20souhaite%20r%C3%A9server%20un%20appartement%20%C3%A0%20Tanger." target="_blank" rel="noopener">Réserver</a>
   </div>
 </header>
+
+<section class="intro3d" id="intro3d">
+  <div class="eyebrow">Centrico Hospitality · Tanger — touchez, tournez</div>
+  <h2>Tournez le cube.<br><em>Entrez dans l'appartement.</em></h2>
+  <p class="lede">Faites glisser le cube avec le doigt pour visiter les pièces en 3D — puis lancez la vidéo de la visite complète.</p>
+  <div class="stage" id="stage3d">
+    <div class="cube" id="cube3d">
+      <div class="face front"><img src="demo-centrico-assets/poster-drone.jpg" alt="Façade de l'immeuble Centrico"><span>Façade</span></div>
+      <div class="face right"><img src="demo-centrico-assets/DSpymrjjEJn-s1.jpg" alt="Chambre : lit double, serviettes roulées"><span>Chambre</span></div>
+      <div class="face back"><img src="demo-centrico-assets/DSpymrjjEJn-s3.jpg" alt="Salon : canapé gris"><span>Salon</span></div>
+      <div class="face left"><img src="demo-centrico-assets/DTEXS4cjNRn-s3.jpg" alt="Cuisine : tabourets turquoise"><span>Cuisine</span></div>
+      <div class="face top"><img src="demo-centrico-assets/DSpymrjjEJn-s7.jpg" alt="Terrasse au crépuscule"><span>Terrasse</span></div>
+      <div class="face bottom"><img src="demo-centrico-assets/DGWd4mpsM5U-s3.jpg" alt="Surprise romantique : ballons et roses"><span>Surprise</span></div>
+    </div>
+  </div>
+  <div class="cube-cap" id="cubeCap">La façade Centrico</div>
+  <div class="drag-hint">↔ Glissez avec le doigt pour tourner le cube</div>
+  <button class="btn-play" id="playTour" type="button">▶ Lancer la visite vidéo</button>
+  <a class="intro-skip" href="#hero">Passer directement à la vidéo ↓</a>
+</section>
 
 <section class="hero" id="hero">
   <div class="hero-media" id="heroMedia">
@@ -634,6 +678,49 @@ function parallax(){
 }
 window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(parallax);ticking=true;}},{passive:true});
 parallax();
+// Intro 3D — cube à tourner au doigt, puis la vidéo se lance (avec son : le geste autorise l'audio)
+(function(){
+  const stage=document.getElementById('stage3d'), cube=document.getElementById('cube3d'), cap=document.getElementById('cubeCap'), playBtn3=document.getElementById('playTour');
+  if(!stage||!cube) return;
+  const faces=['La façade Centrico','Chambre · lit double','Salon lumineux','Cuisine équipée'];
+  let rotX=-10, rotY=0, velY=0, velX=0, dragging=false, lastX=0, lastY=0, lastMove=Date.now();
+  function half(){ return stage.clientWidth/2; }
+  function setHz(){ stage.style.setProperty('--hz', half()+'px'); }
+  setHz(); window.addEventListener('resize', setHz);
+  function apply(){
+    cube.style.transform='translateZ('+(-half())+'px) rotateX('+rotX+'deg) rotateY('+rotY+'deg)';
+    const idx=((Math.round(-rotY/90)%4)+4)%4;
+    if(cap) cap.textContent=faces[idx];
+  }
+  function tick(){
+    if(!dragging){
+      rotY+=velY; rotX+=velX;
+      velY*=0.95; velX*=0.95;
+      if(Date.now()-lastMove>3000){ rotY+=0.18; }
+      if(Math.abs(velY)>0.01||Math.abs(velX)>0.01||Date.now()-lastMove>3000){ apply(); }
+    }
+    requestAnimationFrame(tick);
+  }
+  apply(); tick();
+  cube.addEventListener('pointerdown',e=>{ dragging=true; lastX=e.clientX; lastY=e.clientY; velY=0; velX=0; lastMove=Date.now(); try{cube.setPointerCapture(e.pointerId);}catch(_){} });
+  cube.addEventListener('pointermove',e=>{
+    if(!dragging) return;
+    const dx=e.clientX-lastX, dy=e.clientY-lastY;
+    lastX=e.clientX; lastY=e.clientY;
+    rotY+=dx*0.45; rotX=Math.max(-30,Math.min(30,rotX-dy*0.25));
+    velY=dx*0.45; velX=-dy*0.25; lastMove=Date.now(); apply();
+  });
+  const endDrag=()=>{ dragging=false; lastMove=Date.now(); };
+  cube.addEventListener('pointerup',endDrag);
+  cube.addEventListener('pointercancel',endDrag);
+  if(playBtn3){
+    playBtn3.addEventListener('click',()=>{
+      const hv=document.getElementById('heroVideo'), sb=document.getElementById('soundBtn');
+      document.getElementById('hero').scrollIntoView({behavior:'smooth'});
+      if(hv){ hv.muted=false; hv.play().catch(function(){}); if(sb) sb.textContent='🔊 Son : on'; }
+    });
+  }
+})();
 // Hero video controls — tap to play/pause; the tour video has sound, autoplay stays muted until the visitor taps Son
 const hv=document.getElementById('heroVideo'), playBtn=document.getElementById('playBtn'), soundBtn=document.getElementById('soundBtn');
 hv.addEventListener('click',()=>{ if(hv.paused){hv.play();}else{hv.pause();} });
