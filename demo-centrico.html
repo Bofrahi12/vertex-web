@@ -81,30 +81,31 @@ section{padding:64px 0}
 @keyframes heroFade{from{opacity:0}to{opacity:1}}
 @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
 @media(max-width:760px){.hero-scroll{display:none}}
-/* ============ INTRO 3D — cube à tourner ============ */
-.intro3d{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(900px 480px at 50% -10%,#203a36,#0b1514 70%);color:#f2efe7;padding:64px 20px 48px;overflow:hidden;text-align:center}
-.intro3d .eyebrow{color:#e8cd7d}
-.intro3d h2{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(30px,6vw,48px);line-height:1.2;color:#fff}
-.intro3d h2 em{color:#e8cd7d;font-style:normal}
-.intro3d p.lede{color:#c9c2b0;max-width:560px;margin:0 auto}
-.stage{perspective:1100px;width:min(76vw,320px);height:min(76vw,320px);margin:8px auto 0;touch-action:pan-y}
-.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;cursor:grab;will-change:transform}
-.cube:active{cursor:grabbing}
-.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;border:1px solid rgba(232,205,125,.55);box-shadow:0 24px 60px rgba(0,0,0,.55);backface-visibility:hidden;background:#000}
-.face img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.face span{position:absolute;left:10px;bottom:10px;background:rgba(10,20,19,.75);color:#e8cd7d;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px}
-.face.front{transform:translateZ(var(--hz))}
-.face.right{transform:rotateY(90deg) translateZ(var(--hz))}
-.face.back{transform:rotateY(180deg) translateZ(var(--hz))}
-.face.left{transform:rotateY(-90deg) translateZ(var(--hz))}
-.face.top{transform:rotateX(90deg) translateZ(var(--hz))}
-.face.bottom{transform:rotateX(-90deg) translateZ(var(--hz))}
-.cube-cap{font-size:14px;font-weight:800;color:#e8cd7d;letter-spacing:1px;min-height:20px}
-.drag-hint{font-size:13.5px;font-weight:700;color:#9fb3ae;animation:bob 2.2s ease-in-out infinite}
-.btn-play{background:#e8cd7d;color:#14201e;border:none;border-radius:999px;padding:16px 30px;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 14px 34px rgba(232,205,125,.35)}
+/* ============ INTRO 3D — showroom Three.js (style Marnissi) ============ */
+.intro3d{position:relative;background:#07090b;color:#f2efe7;overflow-x:clip}
+.stage-tall{height:350vh;position:relative}
+.stage-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.glwrap{position:absolute;inset:0;background:#07090b url(demo-centrico-assets/poster-drone.jpg) center/cover no-repeat}
+.glwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.glwrap canvas:active{cursor:grabbing}
+.gl-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.intro-ui{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:86px 20px 24px;pointer-events:none}
+.intro-ui .eyebrow{color:#e8cd7d}
+.intro-title{font-family:'Marcellus',serif;font-weight:400;font-size:clamp(46px,11vw,96px);line-height:1;letter-spacing:.14em;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.65);margin-top:6px}
+.intro-sub{color:#e6e2d8;font-size:15.5px;line-height:1.7;max-width:560px;margin:12px auto 0;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.intro-foot{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+.panel-cap{font-size:14px;font-weight:800;color:#e8cd7d;letter-spacing:1px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.panel-cap b{font-size:17px}
+.panel-dots{display:flex;gap:8px}
+.panel-dots i{width:26px;height:3px;border-radius:2px;background:rgba(255,255,255,.35);transition:background .3s}
+.panel-dots i.on{background:#e8cd7d}
+.btn-play{background:#e8cd7d;color:#14201e;border:none;border-radius:999px;padding:16px 30px;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 14px 34px rgba(232,205,125,.35);pointer-events:auto}
 .btn-play:hover{filter:brightness(1.07)}
-.intro-skip{color:#9fb3ae;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:480px){.stage{width:min(80vw,300px);height:min(80vw,300px)}}
+.intro-skip{color:#c9c2b0;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;pointer-events:auto}
+.drag-hint{font-size:13.5px;font-weight:700;color:#9fb3ae;animation:bob 2.2s ease-in-out infinite}
+.no3d #intro3d{display:none}
+@media(max-width:760px){.intro-ui{padding-bottom:96px}}
+@media(max-width:480px){.intro-title{font-size:clamp(40px,13vw,64px)}.intro-ui{padding-top:78px}}
 /* ============ BOOKING BAR ============ */
 .bookbar{position:relative;z-index:6;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(15,27,26,.16);margin:-8px auto 0;max-width:1180px;padding:20px 22px;display:grid;grid-template-columns:1.3fr 1fr 1fr .7fr auto;gap:12px;align-items:end;transition:transform .3s,box-shadow .3s}
 .bookbar:focus-within{transform:translateY(-3px);box-shadow:0 26px 54px rgba(15,27,26,.22)}
@@ -272,23 +273,26 @@ footer a{color:#e8cd7d}
 </header>
 
 <section class="intro3d" id="intro3d">
-  <div class="eyebrow">Centrico Hospitality · Tanger — touchez, tournez</div>
-  <h2>Tournez le cube.<br><em>Entrez dans l'appartement.</em></h2>
-  <p class="lede">Faites glisser le cube avec le doigt pour visiter les pièces en 3D — puis lancez la vidéo de la visite complète.</p>
-  <div class="stage" id="stage3d">
-    <div class="cube" id="cube3d">
-      <div class="face front"><img src="demo-centrico-assets/poster-drone.jpg" alt="Façade de l'immeuble Centrico"><span>Façade</span></div>
-      <div class="face right"><img src="demo-centrico-assets/DSpymrjjEJn-s1.jpg" alt="Chambre : lit double, serviettes roulées"><span>Chambre</span></div>
-      <div class="face back"><img src="demo-centrico-assets/DSpymrjjEJn-s3.jpg" alt="Salon : canapé gris"><span>Salon</span></div>
-      <div class="face left"><img src="demo-centrico-assets/DTEXS4cjNRn-s3.jpg" alt="Cuisine : tabourets turquoise"><span>Cuisine</span></div>
-      <div class="face top"><img src="demo-centrico-assets/DSpymrjjEJn-s7.jpg" alt="Terrasse au crépuscule"><span>Terrasse</span></div>
-      <div class="face bottom"><img src="demo-centrico-assets/DGWd4mpsM5U-s3.jpg" alt="Surprise romantique : ballons et roses"><span>Surprise</span></div>
+  <div class="stage-tall" id="stageTall3d">
+    <div class="stage-pin" id="stagePin3d">
+      <div class="glwrap" id="glWrap3d"><canvas id="gl3d" aria-label="Showroom 3D Centrico — glissez pour explorer les pièces"></canvas></div>
+      <div class="gl-vig"></div>
+      <div class="intro-ui">
+        <div>
+          <div class="eyebrow">Hospitality · Tanger</div>
+          <h1 class="intro-title">CENTRICO</h1>
+          <p class="intro-sub">Sept pièces, un seul lieu — glissez pour explorer, faites défiler pour traverser le showroom.</p>
+        </div>
+        <div class="intro-foot">
+          <div class="panel-cap" id="panelCap"><b id="panelNum">01</b> / 07 — <span id="panelName">La façade Centrico</span></div>
+          <div class="panel-dots" id="panelDots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <button class="btn-play" id="playTour" type="button">▶ Lancer la visite vidéo</button>
+          <a class="intro-skip" href="#hero">Passer directement à la vidéo ↓</a>
+          <div class="drag-hint">↔ Glissez pour tourner · Défiler ↓</div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="cube-cap" id="cubeCap">La façade Centrico</div>
-  <div class="drag-hint">↔ Glissez avec le doigt pour tourner le cube</div>
-  <button class="btn-play" id="playTour" type="button">▶ Lancer la visite vidéo</button>
-  <a class="intro-skip" href="#hero">Passer directement à la vidéo ↓</a>
 </section>
 
 <section class="hero" id="hero">
@@ -802,49 +806,6 @@ function parallax(){
 }
 window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(parallax);ticking=true;}},{passive:true});
 parallax();
-// Intro 3D — cube à tourner au doigt, puis la vidéo se lance (avec son : le geste autorise l'audio)
-(function(){
-  const stage=document.getElementById('stage3d'), cube=document.getElementById('cube3d'), cap=document.getElementById('cubeCap'), playBtn3=document.getElementById('playTour');
-  if(!stage||!cube) return;
-  const faces=['La façade Centrico','Chambre · lit double','Salon lumineux','Cuisine équipée'];
-  let rotX=-10, rotY=0, velY=0, velX=0, dragging=false, lastX=0, lastY=0, lastMove=Date.now();
-  function half(){ return stage.clientWidth/2; }
-  function setHz(){ stage.style.setProperty('--hz', half()+'px'); }
-  setHz(); window.addEventListener('resize', setHz);
-  function apply(){
-    cube.style.transform='translateZ('+(-half())+'px) rotateX('+rotX+'deg) rotateY('+rotY+'deg)';
-    const idx=((Math.round(-rotY/90)%4)+4)%4;
-    if(cap) cap.textContent=faces[idx];
-  }
-  function tick(){
-    if(!dragging){
-      rotY+=velY; rotX+=velX;
-      velY*=0.95; velX*=0.95;
-      if(Date.now()-lastMove>3000){ rotY+=0.18; }
-      if(Math.abs(velY)>0.01||Math.abs(velX)>0.01||Date.now()-lastMove>3000){ apply(); }
-    }
-    requestAnimationFrame(tick);
-  }
-  apply(); tick();
-  cube.addEventListener('pointerdown',e=>{ dragging=true; lastX=e.clientX; lastY=e.clientY; velY=0; velX=0; lastMove=Date.now(); try{cube.setPointerCapture(e.pointerId);}catch(_){} });
-  cube.addEventListener('pointermove',e=>{
-    if(!dragging) return;
-    const dx=e.clientX-lastX, dy=e.clientY-lastY;
-    lastX=e.clientX; lastY=e.clientY;
-    rotY+=dx*0.45; rotX=Math.max(-30,Math.min(30,rotX-dy*0.25));
-    velY=dx*0.45; velX=-dy*0.25; lastMove=Date.now(); apply();
-  });
-  const endDrag=()=>{ dragging=false; lastMove=Date.now(); };
-  cube.addEventListener('pointerup',endDrag);
-  cube.addEventListener('pointercancel',endDrag);
-  if(playBtn3){
-    playBtn3.addEventListener('click',()=>{
-      const hv=document.getElementById('heroVideo'), sb=document.getElementById('soundBtn');
-      document.getElementById('hero').scrollIntoView({behavior:'smooth'});
-      if(hv){ hv.muted=false; hv.play().catch(function(){}); if(sb) sb.textContent='🔊 Son : on'; }
-    });
-  }
-})();
 // Hero video controls — tap to play/pause; the tour video has sound, autoplay stays muted until the visitor taps Son
 const hv=document.getElementById('heroVideo'), playBtn=document.getElementById('playBtn'), soundBtn=document.getElementById('soundBtn');
 hv.addEventListener('click',()=>{ if(hv.paused){hv.play();}else{hv.pause();} });
@@ -852,6 +813,8 @@ hv.addEventListener('play',()=>{playBtn.textContent='⏸ Pause';});
 hv.addEventListener('pause',()=>{playBtn.textContent='▶ Lecture';});
 playBtn.addEventListener('click',()=>{ if(hv.paused){hv.play();}else{hv.pause();} });
 soundBtn.addEventListener('click',()=>{ hv.muted=!hv.muted; soundBtn.textContent=hv.muted?'🔇 Son : off':'🔊 Son : on'; });
+// Intro 3D — lancer la visite vidéo (le geste autorise le son)
+(function(){var b=document.getElementById('playTour');if(!b)return;b.addEventListener('click',function(){var h=document.getElementById('heroVideo'),s=document.getElementById('soundBtn');document.getElementById('hero').scrollIntoView({behavior:'smooth'});if(h){h.muted=false;h.play().catch(function(){});if(s)s.textContent='🔊 Son : on';}});})();
 // If the hero video cannot play, the Ken Burns poster behind it stays visible
 hv.addEventListener('error',()=>{ hv.style.display='none'; });
 // Booking bar defaults: check-in in 7 days, check-out in 9 days
@@ -876,6 +839,175 @@ function bookNow(ev){
   window.open('https://wa.me/212660021117?text='+encodeURIComponent(msg),'_blank');
   return false;
 }
+</script>
+<script>
+// Fallback 3D — si le showroom ne démarre pas, on le cache et la vidéo devient la première chose visible
+(function(){
+  var done=false;
+  function hide(){ if(done)return; done=true; document.documentElement.classList.add('no3d'); }
+  window.__centrico3dHide=hide;
+  setTimeout(function(){
+    if(window.__centrico3dReady) return;
+    if(window.__centrico3dLoading){ setTimeout(function(){ if(!window.__centrico3dReady) hide(); },5000); }
+    else hide();
+  },4000);
+})();
+</script>
+<script type="importmap">{"imports":{"three":"./demo-centrico-assets/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+window.__centrico3dLoading = true;
+(function(){
+  var canvas=document.getElementById('gl3d'), pin=document.getElementById('stagePin3d'), tall=document.getElementById('stageTall3d');
+  if(!canvas||!pin||!tall) return;
+  var hide=function(){ if(window.__centrico3dHide) window.__centrico3dHide(); };
+  var PANELS=[
+    {src:'demo-centrico-assets/poster-drone.jpg',name:'La façade Centrico'},
+    {src:'demo-centrico-assets/DSpymrjjEJn-s1.jpg',name:'Chambre · lit double'},
+    {src:'demo-centrico-assets/DSpymrjjEJn-s3.jpg',name:'Salon lumineux'},
+    {src:'demo-centrico-assets/DTEXS4cjNRn-s3.jpg',name:'Cuisine équipée'},
+    {src:'demo-centrico-assets/DTV9fHaDhpH-s7.jpg',name:'Salle de bain'},
+    {src:'demo-centrico-assets/DSpymrjjEJn-s7.jpg',name:'Terrasse au crépuscule'},
+    {src:'demo-centrico-assets/DGWd4mpsM5U-s3.jpg',name:'Surprise romantique'}
+  ];
+  var isMobile=function(){ return window.innerWidth<768; };
+  var clamp01=function(v){ return Math.max(0,Math.min(1,v)); };
+  var lerp=function(a,b,t){ return a+(b-a)*t; };
+  var D2R=Math.PI/180;
+  var manager=new THREE.LoadingManager();
+  manager.onError=function(){ hide(); };
+  var renderer;
+  try{
+    if(!window.WebGLRenderingContext) throw new Error('no-webgl');
+    renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreference:'high-performance'});
+  }catch(e){ console.warn('3D fallback:',e); hide(); return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,isMobile()?1.6:2));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.15;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  var scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x07090b);
+  scene.fog=new THREE.FogExp2(0x07090b,0.016);
+  var camera=new THREE.PerspectiveCamera(40,1,0.1,100);
+  scene.add(new THREE.AmbientLight(0xffffff,0.35));
+  var key=new THREE.SpotLight(0xffe9c4,300,45,Math.PI/4.2,0.5,1.6);
+  key.position.set(0,10,5); scene.add(key);
+  var fill=new THREE.PointLight(0x7aa0ff,25,25,1.8); fill.position.set(-6,3,6); scene.add(fill);
+  var gold=new THREE.PointLight(0xe8cd7d,30,25,1.8); gold.position.set(6,2.5,-4); scene.add(gold);
+  var floor=new THREE.Mesh(new THREE.CircleGeometry(18,72),new THREE.MeshStandardMaterial({color:0x0a0a0d,metalness:0.85,roughness:0.38}));
+  floor.rotation.x=-Math.PI/2; scene.add(floor);
+  var pc=document.createElement('canvas'); pc.width=pc.height=512;
+  var pg=pc.getContext('2d');
+  var rg=pg.createRadialGradient(256,256,10,256,256,256);
+  rg.addColorStop(0,'rgba(255,236,200,0.5)'); rg.addColorStop(0.4,'rgba(255,236,200,0.14)'); rg.addColorStop(1,'rgba(0,0,0,0)');
+  pg.fillStyle=rg; pg.fillRect(0,0,512,512);
+  var poolTex=new THREE.CanvasTexture(pc); poolTex.colorSpace=THREE.SRGBColorSpace;
+  var pool=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshBasicMaterial({map:poolTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0.9}));
+  pool.rotation.x=-Math.PI/2; pool.position.y=0.01; scene.add(pool);
+  var ring=new THREE.Mesh(new THREE.RingGeometry(9.0,9.06,128),new THREE.MeshBasicMaterial({color:0xe8cd7d,transparent:true,opacity:0.4,side:THREE.DoubleSide}));
+  ring.rotation.x=-Math.PI/2; ring.position.y=0.02; scene.add(ring);
+  var P_COUNT=isMobile()?140:420;
+  var pGeo=new THREE.BufferGeometry();
+  var pos=new Float32Array(P_COUNT*3), spd=new Float32Array(P_COUNT);
+  for(var i=0;i<P_COUNT;i++){ var r=2+Math.random()*10,a=Math.random()*Math.PI*2; pos[i*3]=Math.cos(a)*r; pos[i*3+1]=Math.random()*6; pos[i*3+2]=Math.sin(a)*r; spd[i]=0.05+Math.random()*0.22; }
+  pGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  var particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0xe8cd7d,size:0.05,transparent:true,opacity:0.5,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true}));
+  scene.add(particles);
+  var loader=new THREE.TextureLoader(manager);
+  var maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  var R=9,PW=3.1,PH=4.1,PY=2.15;
+  var ANG=[-70,-46.7,-23.3,0,23.3,46.7,70];
+  var frameMat=new THREE.MeshStandardMaterial({color:0x8a6d2f,metalness:0.85,roughness:0.35});
+  PANELS.forEach(function(p,idx){
+    var tex=loader.load(p.src);
+    tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=maxAniso;
+    var g=new THREE.Group();
+    var frame=new THREE.Mesh(new THREE.PlaneGeometry(PW+0.18,PH+0.18),frameMat);
+    var photo=new THREE.Mesh(new THREE.PlaneGeometry(PW,PH),new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));
+    photo.position.z=0.02; g.add(frame); g.add(photo);
+    var th=ANG[idx]*D2R;
+    g.position.set(-R*Math.sin(th),PY,-R*Math.cos(th));
+    g.lookAt(0,PY,0);
+    scene.add(g);
+  });
+  var KEYS=[[-70,2.3,11.5],[-46.7,2.3,11],[-23.3,2.4,10.5],[0,2.4,10.5],[23.3,2.4,10.5],[46.7,2.3,11],[70,2.3,11.5]];
+  var targetP=0,curP=0,dragYaw=0,dragVel=0,dragging=false,lastX=0,idleT=0,visible=true,disposed=false,started=false;
+  function camPose(p){
+    var seg=KEYS.length-1,f=clamp01(p)*seg,i=Math.min(Math.floor(f),seg-1),t=f-i,a=KEYS[i],b=KEYS[i+1];
+    return {az:lerp(a[0],b[0],t)*D2R,h:lerp(a[1],b[1],t),d:lerp(a[2],b[2],t)};
+  }
+  pin.style.touchAction='pan-y';
+  pin.addEventListener('pointerdown',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('button,a')) return;
+    dragging=true; lastX=e.clientX; dragVel=0; idleT=0;
+    try{pin.setPointerCapture(e.pointerId);}catch(_){}
+  });
+  pin.addEventListener('pointermove',function(e){
+    if(!dragging) return;
+    var dx=e.clientX-lastX; lastX=e.clientX;
+    dragYaw+=dx*0.0052; dragVel=dx*0.0052; idleT=0;
+  });
+  var endDrag=function(){ dragging=false; };
+  pin.addEventListener('pointerup',endDrag);
+  pin.addEventListener('pointercancel',endDrag);
+  var io=new IntersectionObserver(function(es){ visible=es[0].isIntersecting; },{threshold:0.02});
+  io.observe(canvas);
+  function resize(){
+    var w=pin.clientWidth,h=pin.clientHeight;
+    if(!w||!h) return;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h; camera.updateProjectionMatrix();
+  }
+  resize(); window.addEventListener('resize',resize);
+  var capNum=document.getElementById('panelNum'),capName=document.getElementById('panelName'),dots=document.getElementById('panelDots');
+  var curIdx=-1;
+  function updateCap(phiDeg){
+    var idx=Math.max(0,Math.min(6,Math.round((phiDeg+70)/(140/6))));
+    if(idx===curIdx) return; curIdx=idx;
+    if(capNum) capNum.textContent=String(idx+1).padStart(2,'0');
+    if(capName) capName.textContent=PANELS[idx].name;
+    if(dots){ var ds=dots.querySelectorAll('i'); ds.forEach(function(d,i){ d.classList.toggle('on',i===idx); }); }
+  }
+  var clock=new THREE.Clock();
+  function frame(){
+    if(disposed) return;
+    requestAnimationFrame(frame);
+    if(!visible||document.hidden) return;
+    var dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
+    curP+=(targetP-curP)*0.08;
+    if(!dragging){
+      dragYaw+=dragVel; dragVel*=0.94; idleT+=dt;
+      if(idleT>2) dragYaw+=dt*0.05;
+    }
+    var sway=Math.sin(t*0.08)*0.06;
+    var pose=camPose(curP);
+    var az=pose.az+dragYaw+sway;
+    var portrait=camera.aspect<0.85;
+    var dist=portrait?pose.d*1.35:pose.d;
+    var lookY=portrait?0.8:1.9;
+    camera.position.set(Math.sin(az)*dist,portrait?pose.h+0.4:pose.h+Math.sin(t*0.3)*0.05,Math.cos(az)*dist);
+    camera.lookAt(0,lookY,0);
+    var arr=pGeo.attributes.position.array;
+    for(var i=0;i<P_COUNT;i++){
+      arr[i*3+1]+=spd[i]*dt;
+      arr[i*3]+=Math.sin(t*0.4+i)*0.0009;
+      if(arr[i*3+1]>6) arr[i*3+1]=0;
+    }
+    pGeo.attributes.position.needsUpdate=true;
+    renderer.render(scene,camera);
+    if(!started){ started=true; window.__centrico3dReady=true; }
+    updateCap((pose.az/D2R)+((dragYaw+sway)/D2R));
+  }
+  function onScroll(){
+    var rect=tall.getBoundingClientRect();
+    var total=rect.height-window.innerHeight;
+    targetP=total>0?clamp01(-rect.top/total):0;
+  }
+  var ticking=false;
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(function(){ onScroll(); ticking=false; }); } },{passive:true});
+  onScroll();
+  manager.onLoad=function(){ frame(); };
+})();
 </script>
 
 </body>
