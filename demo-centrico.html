@@ -229,8 +229,8 @@ footer a{color:#e8cd7d}
 
 <section class="hero" id="hero">
   <div class="hero-media" id="heroMedia">
-    <img class="hero-poster" src="demo-centrico-assets/poster-drone.jpg" alt="Façade de l'immeuble Centrico à Tanger">
-    <video id="heroVideo" src="demo-centrico-assets/drone-reel-h264.mp4" poster="demo-centrico-assets/poster-drone.jpg" autoplay muted loop playsinline preload="auto"></video>
+    <img class="hero-poster" src="demo-centrico-assets/poster-centrico-tour.jpg" alt="Visite vidéo : façade de l'immeuble Centrico à Tanger">
+    <video id="heroVideo" src="demo-centrico-assets/centrico-tour-hero-h264.mp4" poster="demo-centrico-assets/poster-centrico-tour.jpg" autoplay muted loop playsinline preload="auto"></video>
   </div>
   <div class="hero-shade"></div>
   <div class="hero-inner" id="heroInner">
@@ -249,6 +249,7 @@ footer a{color:#e8cd7d}
   </div>
   <div class="hero-tools">
     <button id="playBtn" type="button">⏸ Pause</button>
+    <button id="soundBtn" type="button">🔇 Son : off</button>
   </div>
   <a class="hero-scroll" href="#appartements">Défiler ↓</a>
 </section>
@@ -364,8 +365,12 @@ footer a{color:#e8cd7d}
         <video src="demo-centrico-assets/romantic-table-h264.mp4" poster="demo-centrico-assets/poster-romantic.jpg" controls playsinline preload="metadata"></video>
         <div class="cap"><div class="ch">Chapitre 02 · La table romantique</div><h3>Une table dressée pour deux</h3><p>Bougies, pétales et « Happy Birthday » à l'écran : la surprise Centrico, filmée sur place.</p></div>
       </div>
+      <div class="film-card reveal d2">
+        <video src="demo-centrico-assets/drone-reel-h264.mp4" poster="demo-centrico-assets/poster-drone.jpg" controls playsinline preload="metadata"></video>
+        <div class="cap"><div class="ch">Chapitre 03 · La façade</div><h3>L'immeuble Centrico, de l'extérieur</h3><p>La façade de l'immeuble Centrico, puis la visite de l'appartement — la vidéo drone de Centrico.</p></div>
+      </div>
     </div>
-    <p class="note" style="color:#8fa39e">Vidéos réelles de Centrico Hospitality Tanger — la vidéo en haut de la page commence par la façade de l'immeuble Centrico, puis visite l'appartement.</p>
+    <p class="note" style="color:#8fa39e">Vidéos réelles de Centrico Hospitality Tanger — la vidéo en haut de la page est la visite complète : façade, chambre « LOVE », cuisine et salon.</p>
   </div>
 </section>
 
@@ -628,12 +633,13 @@ function parallax(){
 }
 window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(parallax);ticking=true;}},{passive:true});
 parallax();
-// Hero video controls — tap to play/pause (the reel is silent: no audio track in the original)
-const hv=document.getElementById('heroVideo'), playBtn=document.getElementById('playBtn');
+// Hero video controls — tap to play/pause; the tour video has sound, autoplay stays muted until the visitor taps Son
+const hv=document.getElementById('heroVideo'), playBtn=document.getElementById('playBtn'), soundBtn=document.getElementById('soundBtn');
 hv.addEventListener('click',()=>{ if(hv.paused){hv.play();}else{hv.pause();} });
 hv.addEventListener('play',()=>{playBtn.textContent='⏸ Pause';});
 hv.addEventListener('pause',()=>{playBtn.textContent='▶ Lecture';});
 playBtn.addEventListener('click',()=>{ if(hv.paused){hv.play();}else{hv.pause();} });
+soundBtn.addEventListener('click',()=>{ hv.muted=!hv.muted; soundBtn.textContent=hv.muted?'🔇 Son : off':'🔊 Son : on'; });
 // If the hero video cannot play, the Ken Burns poster behind it stays visible
 hv.addEventListener('error',()=>{ hv.style.display='none'; });
 // Booking bar defaults: check-in in 7 days, check-out in 9 days
