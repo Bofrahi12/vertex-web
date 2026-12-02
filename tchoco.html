@@ -23,7 +23,7 @@
   --wa:#25d366; --radius:18px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html,body{overscroll-behavior-x:none}
 body{background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -199,7 +199,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 /* 3D stage */
 .stage-sec{text-align:center}
 .stage3d{perspective:1200px;max-width:520px;margin:0 auto}
-.stage-tilt{position:relative;overflow:hidden;border-radius:24px;transform-style:preserve-3d;will-change:transform}
+.stage-tilt{position:relative;overflow:hidden;border-radius:24px;transform-style:preserve-3d;will-change:transform;cursor:grab}
 .stage-float{position:relative;animation:floaty 5s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .stage-tilt img{border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.55);border:1px solid var(--line);width:100%}
@@ -225,6 +225,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 /* card tilt */
 .card{transform-style:preserve-3d;will-change:transform}
+/* gold cursor glow (fine pointers only; pro-layer glow, Tchoco amber) */
+.cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(circle,rgba(255,176,32,.14),rgba(255,122,26,.05) 42%,transparent 68%);mix-blend-mode:screen}
+@media(pointer:coarse){.cursor-glow{display:none}}
+/* v19: touch-action pan-y — horizontal finger drag tilts, vertical scroll still works */
+.stage3d,.card{touch-action:pan-y}
+/* gold shine on menu cards, position follows --gx/--gy (pro-layer card shine) */
+.card .ph{position:relative}
+.card .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,224,150,.30),transparent 62%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card.tilting{box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.card.tilting .ph::after{opacity:1}
 /* reveal — only when JS runs; content is fully visible without JS */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
 .js .reveal.in{opacity:1;transform:none}
@@ -330,6 +340,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 120px;background:#0b0806}
 <div id="preloader" aria-hidden="true"><div class="pl-mark">T</div><div class="pl-name">TCHOCO</div><div class="pl-bar"><i></i></div></div>
 <div id="progress" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
 <noscript><style>#preloader{display:none}</style></noscript>
 
 <header>
@@ -783,6 +794,7 @@ document.getElementById("chips").addEventListener("click", function(e){
   document.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("active"); });
   b.classList.add("active");
   renderMenu(b.dataset.cat);
+  if (window.__observeMenuCards) window.__observeMenuCards();
 });
 grid.addEventListener("click", function(e){
   var b = e.target.closest("[data-add]"); if(!b) return;
@@ -903,7 +915,13 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* preloader */
   var pre = document.getElementById("preloader");
-  function hidePre(){ if (pre) pre.classList.add("done"); }
+  function hidePre(){
+    if (pre) pre.classList.add("done");
+    if (window.gsap && !reduced && !window.__heroIntroDone) {
+      window.__heroIntroDone = true;
+      try { gsap.from(".hero-core > *", {opacity:0, y:18, duration:.8, ease:"expo.out", stagger:.08, clearProps:"all"}); } catch(e){}
+    }
+  }
   window.addEventListener("load", hidePre);
   setTimeout(hidePre, 2200);
   /* Lenis smooth scroll */
@@ -911,6 +929,10 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
   try {
     if (window.Lenis && !reduced) {
       lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+      window.__lenis = lenis;
+      if (window.gsap && window.ScrollTrigger) {
+        try { gsap.registerPlugin(ScrollTrigger); lenis.on("scroll", ScrollTrigger.update); } catch(e){}
+      }
       if (window.gsap) {
         gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
         gsap.ticker.lagSmoothing(0);
@@ -955,7 +977,7 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
     function draw(i){
       if (i === cur || !ready[i]) return;
       var img = frames[i]; if (!img) return;
-      var cw = cv.width, ch = cv.height, sc = Math.min(cw / img.width, ch / img.height);
+      var cw = cv.width, ch = cv.height, sc = Math.max(cw / img.width, ch / img.height);
       var w = img.width * sc, h = img.height * sc;
       ctx.fillStyle = "#0b0806"; ctx.fillRect(0, 0, cw, ch);
       ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
@@ -988,26 +1010,87 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
     window.addEventListener("resize", function(){ fit(); reqFilm(); });
     updateFilm();
   }
-  /* 3D stage tilt + glare */
+  /* 3D stage tilt + glare — mouse, touch drag, gyroscope, idle auto-sway (pro-layer touch fix) */
   var stage = document.getElementById("stageTilt"), glare = document.getElementById("stageGlare");
   if (stage) {
     var wrap = stage.closest(".stage3d");
+    var touching = false, lastInteract = 0, curY = 0, curX = 0, tY = 0, tX = 0;
+    var gyroOn = false, gY = 0, gX = 0;
     var setRot;
     if (window.gsap) {
       gsap.set(stage, {transformPerspective: 1200});
-      var qx = gsap.quickTo(stage, "rotationY", {duration:.7, ease:"expo.out"});
-      var qy = gsap.quickTo(stage, "rotationX", {duration:.7, ease:"expo.out"});
-      setRot = function(px, py){ qx(px * 16); qy(-py * 12); };
+      var sqx = gsap.quickTo(stage, "rotationY", {duration:.9, ease:"power2.out"});
+      var sqy = gsap.quickTo(stage, "rotationX", {duration:.9, ease:"power2.out"});
+      setRot = function(y, x){ sqx(y); sqy(x); };
     } else {
-      setRot = function(px, py){ stage.style.transform = "perspective(1200px) rotateY(" + (px * 16) + "deg) rotateX(" + (-py * 12) + "deg)"; };
+      setRot = function(y, x){ stage.style.transform = "perspective(1200px) rotateY(" + y.toFixed(2) + "deg) rotateX(" + x.toFixed(2) + "deg)"; };
     }
-    wrap.addEventListener("pointermove", function(e){
+    function applyRot(y, x){
+      setRot(y, x);
+      if (glare) glare.style.transform = "translateX(" + ((y / 16) * 90 - 20).toFixed(0) + "%)";
+    }
+    function tiltFromEvent(e){
       var r = wrap.getBoundingClientRect();
       var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-      setRot(px, py);
-      if (glare) glare.style.transform = "translateX(" + (px * 90 - 20) + "%)";
-    });
-    wrap.addEventListener("pointerleave", function(){ setRot(0, 0); if (glare) glare.style.transform = "translateX(-70%)"; });
+      tY = px * 16; tX = -py * 12;
+      applyRot(tY, tX);
+    }
+    if (wrap) {
+      wrap.addEventListener("pointermove", function(e){
+        if (e.pointerType === "mouse") { lastInteract = Date.now(); tiltFromEvent(e); return; }
+        if (!touching) return;
+        lastInteract = Date.now();
+        tiltFromEvent(e);
+      });
+      wrap.addEventListener("pointerdown", function(e){
+        if (e.pointerType === "mouse") return;
+        touching = true; lastInteract = Date.now();
+        try { wrap.setPointerCapture(e.pointerId); } catch(_){}
+        if (!window.gsap) stage.style.transition = "transform .12s ease-out";
+        tiltFromEvent(e);
+      });
+      var endTouch = function(){ if (!touching) return; touching = false; lastInteract = Date.now(); if (!window.gsap) stage.style.transition = ""; };
+      wrap.addEventListener("pointerup", endTouch);
+      wrap.addEventListener("pointercancel", endTouch);
+      wrap.addEventListener("pointerleave", function(e){
+        if (e && e.pointerType === "touch") return; /* touch lift must not snap the tilt */
+        if (!touching) { tY = 0; tX = 0; applyRot(0, 0); }
+      });
+    }
+    /* gyroscope: phone tilt moves the stage (touch always wins while touching) */
+    function onOrient(e){
+      if (e.gamma == null || e.beta == null) return;
+      gyroOn = true;
+      gY = Math.max(-10, Math.min(10, e.gamma * 0.4));
+      gX = Math.max(-6, Math.min(6, (e.beta - 45) * 0.3));
+    }
+    if (!reduced && "DeviceOrientationEvent" in window) {
+      if (typeof DeviceOrientationEvent.requestPermission === "function") {
+        window.addEventListener("pointerdown", function askGyro(){
+          try { DeviceOrientationEvent.requestPermission().then(function(s){ if (s === "granted") addEventListener("deviceorientation", onOrient); }).catch(function(){}); } catch(_){}
+        }, {once:true});
+      } else {
+        addEventListener("deviceorientation", onOrient);
+      }
+    }
+    /* idle auto-sway so the 3D is visible with zero interaction */
+    if (!reduced) {
+      var stageVisible = true, t0 = Date.now();
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function(es){ stageVisible = es[0].isIntersecting; }, {threshold: 0}).observe(stage);
+      }
+      (function swayLoop(){
+        var now = Date.now();
+        if (!touching && now - lastInteract > 2500 && stageVisible) {
+          var t = (now - t0) / 1000;
+          var ty = gyroOn ? gY : Math.sin(t / 3.5) * 5;
+          var tx = gyroOn ? gX : Math.cos(t / 4.7) * 3;
+          curY += (ty - curY) * 0.06; curX += (tx - curX) * 0.06;
+          applyRot(curY, curX);
+        } else if (touching) { curY = tY; curX = tX; }
+        requestAnimationFrame(swayLoop);
+      })();
+    }
   }
   /* opening price cards: add to cart + scroll to order */
   document.querySelectorAll("[data-open-add]").forEach(function(b){
@@ -1023,31 +1106,106 @@ document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
     var ord = document.getElementById("order");
     if (ord) { if (lenis) lenis.scrollTo(ord, {duration: 1.2}); else ord.scrollIntoView({behavior:"smooth"}); }
   });
-  /* card tilt (fine pointers only) */
-  if (window.matchMedia("(pointer: fine)").matches && !reduced) {
+  /* card tilt + gold shine — fine-pointer hover, touch tap/drag, demo tilt on first view (pro layer v18/v19) */
+  (function(){
+    if (reduced) return;
     var gridEl = document.getElementById("menuGrid");
-    gridEl.addEventListener("pointermove", function(e){
-      var card = e.target.closest(".card"); if (!card) return;
+    function tiltAt(card, x, y){
       var r = card.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-      card.style.transform = "perspective(900px) rotateY(" + (px * 7) + "deg) rotateX(" + (-py * 7) + "deg) translateY(-3px)";
+      var px = Math.max(0, Math.min(1, (x - r.left) / r.width));
+      var py = Math.max(0, Math.min(1, (y - r.top) / r.height));
+      card.style.transform = "perspective(900px) rotateX(" + ((.5 - py) * 7).toFixed(1) + "deg) rotateY(" + ((px - .5) * 9).toFixed(1) + "deg) translateY(-3px)";
+      card.style.setProperty("--gx", (px * 100).toFixed(0) + "%");
+      card.style.setProperty("--gy", (py * 100).toFixed(0) + "%");
+      card.classList.add("tilting");
+    }
+    function resetCard(card){ if (card){ card.style.transform = ""; card.classList.remove("tilting"); } }
+    if (window.matchMedia("(pointer: fine)").matches) {
+      gridEl.addEventListener("pointermove", function(e){
+        if (e.pointerType !== "mouse") return;
+        var card = e.target.closest(".card"); if (!card) return;
+        tiltAt(card, e.clientX, e.clientY);
+      });
+      gridEl.addEventListener("pointerout", function(e){
+        var card = e.target.closest(".card");
+        if (card && !card.contains(e.relatedTarget)) resetCard(card);
+      });
+    }
+    var tCard = null, tPid = null;
+    gridEl.addEventListener("pointerdown", function(e){
+      if (e.pointerType === "mouse") return;
+      var card = e.target.closest(".card"); if (!card) return;
+      tCard = card; tPid = e.pointerId; window.__cardTouched = true;
+      tiltAt(card, e.clientX, e.clientY);
     });
-    gridEl.addEventListener("pointerout", function(e){
-      var card = e.target.closest(".card"); if (card) card.style.transform = "";
+    gridEl.addEventListener("pointermove", function(e){
+      if (!tCard || e.pointerId !== tPid) return;
+      tiltAt(tCard, e.clientX, e.clientY);
     });
+    function endCardTouch(e){
+      if (e && e.pointerId !== tPid) return;
+      var c = tCard; tCard = null; tPid = null;
+      setTimeout(function(){ resetCard(c); }, 250);
+    }
+    gridEl.addEventListener("pointerup", endCardTouch);
+    gridEl.addEventListener("pointercancel", endCardTouch);
+    /* one-time demo tilt when a card first scrolls into view (coarse pointers only) */
+    if (window.matchMedia("(pointer: coarse)").matches && "IntersectionObserver" in window) {
+      var shown = [];
+      var cio = new IntersectionObserver(function(es){
+        es.forEach(function(en){
+          if (!en.isIntersecting || shown.indexOf(en.target) !== -1 || window.__cardTouched) return;
+          shown.push(en.target);
+          var card = en.target;
+          card.classList.add("tilting");
+          card.style.transform = "perspective(900px) rotateX(-4deg) rotateY(6deg)";
+          card.style.setProperty("--gx", "65%"); card.style.setProperty("--gy", "35%");
+          setTimeout(function(){ card.style.transform = ""; card.classList.remove("tilting"); }, 700);
+        });
+      }, {threshold: .5});
+      window.__observeMenuCards = function(){
+        document.querySelectorAll("#menuGrid .card").forEach(function(c){ cio.observe(c); });
+      };
+      window.__observeMenuCards();
+    }
+  })();
+  /* gold cursor glow (fine pointers only; pro-layer glow) */
+  if (window.matchMedia("(pointer: fine)").matches && !reduced) {
+    var glow = document.querySelector(".cursor-glow");
+    if (glow) {
+      if (window.gsap) {
+        var cgx = gsap.quickTo(glow, "x", {duration:.9, ease:"expo.out"});
+        var cgy = gsap.quickTo(glow, "y", {duration:.9, ease:"expo.out"});
+        window.addEventListener("mousemove", function(e){
+          gsap.to(glow, {opacity:1, duration:.5, overwrite:"auto"});
+          cgx(e.clientX); cgy(e.clientY);
+        });
+      } else {
+        var gtx = 0, gty = 0, gcx = 0, gcy = 0, gInit = false;
+        window.addEventListener("mousemove", function(e){
+          gtx = e.clientX; gty = e.clientY; glow.style.opacity = 1;
+          if (!gInit){ gInit = true; gcx = gtx; gcy = gty; }
+        });
+        (function glowLoop(){
+          gcx += (gtx - gcx) * .08; gcy += (gty - gcy) * .08;
+          glow.style.transform = "translate(" + gcx + "px," + gcy + "px)";
+          requestAnimationFrame(glowLoop);
+        })();
+      }
+    }
   }
   /* chapter indicator: 01 / 09 — الواجهة */
   var chNow = document.getElementById("chNow"), chName = document.getElementById("chName");
   var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene[data-chapter]"));
   if (chNow && scenes.length) {
+    var lastScene = scenes[0]; /* keep the last matched chapter when no scene is in band (e.g. footer) */
     var setChapter = function(){
-      var cur = scenes[0];
       scenes.forEach(function(s){
         var r = s.getBoundingClientRect();
-        if (r.top <= window.innerHeight * .55 && r.bottom > 0) cur = s;
+        if (r.top <= window.innerHeight * .55 && r.bottom > 0) lastScene = s;
       });
-      chNow.textContent = cur.dataset.chapter + " / 09";
-      chName.textContent = " — " + cur.dataset.name;
+      chNow.textContent = lastScene.dataset.chapter + " / 09";
+      chName.textContent = " — " + lastScene.dataset.name;
     };
     window.addEventListener("scroll", setChapter, {passive:true});
     setChapter();
