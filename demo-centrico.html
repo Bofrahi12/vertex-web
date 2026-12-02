@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Centrico Hospitality Tanger — Appartements d'exception au cœur de Tanger | Réservation directe</title>
-<meta name="description" content="Centrico Hospitality Tanger — 4 appartements d'exception à Idrissia et Bendiban. Noté 9,1/10 sur Booking.com et 4,8/5 sur Google. WiFi gratuit, cuisine équipée, réception 24h/24. Réservez direct sur WhatsApp, sans commission.">
+<meta name="description" content="Centrico Hospitality Tanger — 4 appartements d'exception à Idrissia et Bendiban, en vraies photos et en vidéo. Noté 9,1/10 sur Booking.com et 4,8/5 sur Google. WiFi gratuit, cuisine équipée, réception 24h/24. Réservez direct sur WhatsApp, sans commission.">
 <meta name="theme-color" content="#0f1b1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>C</text></svg>">
 <script type="application/ld+json">
@@ -33,7 +32,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:'Cairo','Segoe UI',Tahoma,sans-serif;overflow-x:hidden}
-img{display:block;max-width:100%}
+img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--acc);color:#fff}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
@@ -46,7 +45,7 @@ header .bar{display:flex;align-items:center;justify-content:space-between;gap:14
 .logo small{display:block;font-family:'Cairo',sans-serif;font-size:10.5px;letter-spacing:4px;color:var(--mut);font-weight:700}
 nav.chaps{display:flex;gap:20px;font-size:13.5px;color:var(--mut);font-weight:700}
 nav.chaps a:hover{color:var(--txt)}
-@media(max-width:820px){nav.chaps{display:none}}
+@media(max-width:860px){nav.chaps{display:none}}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--dark);color:#fff;padding:13px 26px;border-radius:999px;font-weight:800;font-size:15.5px;border:0;cursor:pointer;transition:transform .25s,filter .25s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
 .btn-wa{background:var(--wa)}
@@ -58,39 +57,50 @@ h1,h2.title{font-family:'Marcellus',serif;letter-spacing:.3px;font-weight:400}
 h2.title{font-size:clamp(27px,4.4vw,42px);line-height:1.35;margin:10px 0 8px}
 .lede{color:var(--mut);font-size:16.5px;line-height:1.9;max-width:640px}
 section{padding:64px 0}
-/* HERO */
-.hero{position:relative;padding:0;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;background:var(--dark)}
-.hero-bg{position:absolute;inset:0;overflow:hidden}
-.hero-bg img{width:100%;height:100%;object-fit:cover;animation:kb 24s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1) translateY(0)}to{transform:scale(1.12) translateY(-10px)}}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,19,.55) 0%,rgba(10,20,19,.35) 45%,rgba(10,20,19,.88) 100%)}
-.hero-inner{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:110px 22px 36px}
+/* ============ HERO — drone film + 3D ============ */
+.hero{position:relative;padding:0;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--dark);perspective:1200px}
+.hero-media{position:absolute;inset:-12% 0;overflow:hidden;will-change:transform}
+.hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-media .hero-poster{position:absolute;inset:0;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translateY(0)}to{transform:scale(1.14) translateY(-14px)}}
+.hero-media video{position:relative;z-index:2}
+.hero-shade{position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(10,20,19,.55) 0%,rgba(10,20,19,.28) 45%,rgba(10,20,19,.9) 100%)}
+.hero-inner{position:relative;z-index:4;width:100%;max-width:1180px;margin:0 auto;padding:110px 22px 40px;transform-style:preserve-3d;will-change:transform}
 .hero .eyebrow{color:#e8cd7d}
-.hero h1{font-size:clamp(38px,6.5vw,64px);line-height:1.12;margin:14px 0 16px;color:#fff}
+.hero h1{font-size:clamp(38px,6.5vw,66px);line-height:1.12;margin:14px 0 16px;color:#fff;transform:translateZ(60px)}
 .hero h1 em{color:#e8cd7d;font-style:normal}
-.hero .lede{color:#e6e2d8;font-size:17.5px}
+.hero .lede{color:#e6e2d8;font-size:17.5px;transform:translateZ(30px)}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .hero .trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;font-size:14.5px;color:#d8d2c2;font-weight:700}
 .hero .trust b{color:#fff}
 .hero .trust .stars{color:#e8cd7d;letter-spacing:2px}
-/* BOOKING BAR */
-.bookbar{position:relative;z-index:3;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(15,27,26,.16);margin:-8px auto 0;max-width:1180px;padding:20px 22px;display:grid;grid-template-columns:1.3fr 1fr 1fr .7fr auto;gap:12px;align-items:end}
+.hero-tools{position:absolute;z-index:5;right:20px;bottom:20px;display:flex;gap:10px}
+.hero-tools button{background:rgba(10,20,19,.6);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;padding:10px 16px;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;backdrop-filter:blur(6px)}
+.hero-tools button:hover{background:rgba(10,20,19,.85)}
+.hero-scroll{position:absolute;z-index:5;left:50%;bottom:18px;transform:translateX(-50%);color:#e8cd7d;font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+@media(max-width:760px){.hero-scroll{display:none}}
+/* ============ BOOKING BAR ============ */
+.bookbar{position:relative;z-index:6;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(15,27,26,.16);margin:-8px auto 0;max-width:1180px;padding:20px 22px;display:grid;grid-template-columns:1.3fr 1fr 1fr .7fr auto;gap:12px;align-items:end;transition:transform .3s,box-shadow .3s}
+.bookbar:focus-within{transform:translateY(-3px);box-shadow:0 26px 54px rgba(15,27,26,.22)}
 .bookbar label{display:block;font-size:12.5px;font-weight:800;color:var(--mut);margin-bottom:6px;letter-spacing:.5px;text-transform:uppercase}
 .bookbar select,.bookbar input{width:100%;padding:12px 12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;font-weight:700;color:var(--txt);background:#fff}
 .bookbar select:focus,.bookbar input:focus{outline:2px solid var(--acc);border-color:var(--acc)}
 @media(max-width:900px){.bookbar{grid-template-columns:1fr 1fr;margin:0 16px}.bookbar .btn{grid-column:1/-1;justify-content:center}}
 @media(max-width:480px){.bookbar{grid-template-columns:1fr}}
-/* TRUST BAR */
+/* ============ TRUST BAR ============ */
 .trustbar{background:var(--dark);color:#e6e2d8;padding:0}
 .trustbar .row{display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;padding:28px 0;text-align:center}
 .trustbar b{display:block;font-size:30px;font-weight:900;color:#e8cd7d;font-family:'Marcellus',serif}
 .trustbar span{font-size:13.5px;color:#c9c2b0;font-weight:700}
-/* CARDS */
+/* ============ 3D CARDS ============ */
+.tilt-zone{perspective:1400px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(15,27,26,.06);display:flex;flex-direction:column}
-.card .ph{height:200px;overflow:hidden;position:relative}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(15,27,26,.06);display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .3s}
+.card.tilting{box-shadow:0 30px 60px rgba(15,27,26,.22)}
+.card .ph{height:210px;overflow:hidden;position:relative;transform:translateZ(30px)}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.card:hover .ph img{transform:scale(1.07)}
+.card:hover .ph img{transform:scale(1.08)}
 .card .ph .tag{position:absolute;top:12px;left:12px;background:rgba(15,27,26,.82);color:#e8cd7d;font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px}
 .card .ph .rating{position:absolute;top:12px;right:12px;background:#fff;font-size:13.5px;font-weight:900;padding:6px 12px;border-radius:999px}
 .card .ph .rating small{font-weight:700;color:var(--mut)}
@@ -104,15 +114,33 @@ section{padding:64px 0}
 .card .price b{font-size:24px;color:var(--dark)}
 .card .price small{color:var(--mut);font-weight:700}
 .card .btn{justify-content:center}
-/* GALLERY */
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+/* ============ FILM CHAPTERS ============ */
+.film{background:var(--dark);color:#f2efe7}
+.film .lede{color:#c9c2b0}
+.film .eyebrow{color:#e8cd7d}
+.film-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+@media(max-width:760px){.film-grid{grid-template-columns:1fr}}
+.film-card{border-radius:18px;overflow:hidden;background:#1a2b29;border:1px solid #2c3f3c}
+.film-card video{width:100%;aspect-ratio:9/16;max-height:560px;object-fit:cover;background:#000}
+.film-card .cap{padding:18px 20px}
+.film-card .cap .ch{color:#e8cd7d;font-size:12px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+.film-card .cap h3{font-family:'Marcellus',serif;font-weight:400;font-size:21px;margin:6px 0 4px;color:#fff}
+.film-card .cap p{color:#c9c2b0;font-size:14.5px;line-height:1.8}
+/* ============ GALLERY + FILTERS ============ */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.filters button{border:1.5px solid var(--line);background:#fff;color:var(--mut);font-family:inherit;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;cursor:pointer;transition:all .25s}
+.filters button:hover{border-color:var(--acc2);color:var(--txt)}
+.filters button.active{background:var(--dark);border-color:var(--dark);color:#e8cd7d}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
 @media(max-width:760px){.gallery{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.gallery{grid-template-columns:1fr}}
-.g-item{border-radius:18px;overflow:hidden;height:260px;position:relative}
+.g-item{border-radius:18px;overflow:hidden;height:270px;position:relative;transform-style:preserve-3d;transition:opacity .45s,transform .45s}
 .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.g-item:hover img{transform:scale(1.07)}
+.g-item:hover img{transform:scale(1.08)}
 .g-item span{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px}
-/* SURPRISES */
+.g-item.hide{display:none}
+.g-item.tall{grid-row:span 1}
+/* ============ SURPRISES ============ */
 .surprises{background:var(--dark);color:#f2efe7}
 .surprises .lede{color:#c9c2b0}
 .surprises .card{background:#1a2b29;border-color:#2c3f3c;color:#f2efe7}
@@ -120,27 +148,30 @@ section{padding:64px 0}
 .surprises .card h3{color:#fff}
 .surprises .card .specs span{border-color:#2c3f3c;color:#c9c2b0}
 .surprises .eyebrow{color:#e8cd7d}
-/* SERVICES */
+/* ============ SERVICES ============ */
 .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
-.service{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+.service{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center;transition:transform .3s}
+.service:hover{transform:translateY(-4px)}
 .service .ic{width:56px;height:56px;border-radius:50%;background:var(--bg2);color:var(--acc2);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
 .service .ic svg{width:26px;height:26px}
 .service h3{font-size:16.5px;font-weight:800;margin-bottom:4px}
 .service p{color:var(--mut);font-size:14.5px;line-height:1.7}
-/* REVIEWS */
+/* ============ REVIEWS ============ */
 .review{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
 .review .stars{color:var(--gold);font-size:18px;letter-spacing:2px}
 .review p{font-size:16px;line-height:1.85;margin:12px 0}
 .review .who{font-weight:800;font-size:14.5px}
 .review .who small{display:block;color:var(--mut);font-weight:600}
 .note{font-size:13.5px;color:var(--mut);margin-top:18px}
-/* BANNER */
-.banner{position:relative;padding:110px 0;background:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80') center/cover}
-.banner::before{content:'';position:absolute;inset:0;background:rgba(10,20,19,.72)}
-.banner .wrap{position:relative;text-align:center;color:#fff}
+/* ============ BANNER (parallax) ============ */
+.banner{position:relative;padding:120px 0;overflow:hidden;background:var(--dark)}
+.banner-bg{position:absolute;inset:-18% 0;will-change:transform}
+.banner-bg img{width:100%;height:100%;object-fit:cover}
+.banner::before{content:'';position:absolute;inset:0;background:rgba(10,20,19,.68);z-index:1}
+.banner .wrap{position:relative;z-index:2;text-align:center;color:#fff}
 .banner h2{font-size:clamp(26px,4vw,40px);font-weight:400;font-family:'Marcellus',serif;line-height:1.4}
 .banner p{color:#e6e2d8;margin:12px auto 26px;font-size:16.5px;max-width:560px;line-height:1.9}
-/* LOCATION */
+/* ============ LOCATION ============ */
 .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
 @media(max-width:760px){.loc-grid{grid-template-columns:1fr}}
 .loc-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
@@ -150,13 +181,13 @@ section{padding:64px 0}
 .loc-card .dist span b{color:var(--acc2)}
 .mapbox{margin-top:18px;border-radius:18px;overflow:hidden;border:1px solid var(--line);height:320px}
 .mapbox iframe{width:100%;height:100%;border:0}
-/* FAQ */
+/* ============ FAQ ============ */
 .faq-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-top:12px;overflow:hidden}
 .faq-item button{width:100%;text-align:left;background:none;border:0;padding:18px 22px;font-family:inherit;font-size:16.5px;font-weight:800;color:var(--txt);cursor:pointer;display:flex;justify-content:space-between;gap:14px;align-items:center}
 .faq-item .a{display:none;padding:0 22px 18px;color:var(--mut);font-size:15.5px;line-height:1.9}
 .faq-item.open .a{display:block}
 .faq-item button .pm{color:var(--acc2);font-size:22px;font-weight:400}
-/* CTA CONTACT */
+/* ============ CONTACT ============ */
 .contact-box{background:var(--dark);color:#fff;border-radius:22px;padding:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
 .contact-box h3{font-size:22px;font-weight:800;margin-bottom:12px;font-family:'Marcellus',serif;font-weight:400}
 .contact-box p{line-height:2;color:#d8d2c2;font-size:15.5px}
@@ -170,20 +201,24 @@ footer a{color:#e8cd7d}
 .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:290;display:none;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:10px}
 .sticky-cta .btn{flex:1;justify-content:center;padding:13px 10px;font-size:14.5px}
 @media(max-width:760px){.sticky-cta{display:flex}.float-wa{display:none}body{padding-bottom:64px}}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+/* ============ REVEAL CHOREOGRAPHY (3D) ============ */
+.reveal{opacity:0;transform:translateY(34px) rotateX(7deg);transform-origin:top center;transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-media .hero-poster{animation:none}.hero-scroll{animation:none}}
 </style>
 </head>
 <body>
 
-<div class="demobar">✦ <b>DÉMO GRATUITE</b> — Aperçu de ce que pourrait être le site de Centrico Hospitality Tanger · Réalisée par <b>VERTEX WEB</b></div>
+<div class="demobar">✦ <b>DÉMO GRATUITE</b> — Aperçu de ce que pourrait être le site de Centrico Hospitality Tanger · Réalisée par <b>VERTEX WEB</b> · Photos &amp; vidéos réelles de Centrico</div>
 
 <header>
   <div class="bar">
     <a class="logo" href="#">CENTRICO<b>.</b><small>HOSPITALITY · TANGER</small></a>
     <nav class="chaps">
       <a href="#appartements">Appartements</a>
-      <a href="#experience">Expérience</a>
+      <a href="#film">Le film</a>
+      <a href="#galerie">Galerie</a>
       <a href="#avis">Avis</a>
       <a href="#surprises">Surprises</a>
       <a href="#contact">Contact</a>
@@ -193,10 +228,13 @@ footer a{color:#e8cd7d}
 </header>
 
 <section class="hero" id="hero">
-  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1800&q=80" alt="Salon lumineux d'un appartement Centrico"></div>
+  <div class="hero-media" id="heroMedia">
+    <img class="hero-poster" src="demo-centrico-assets/poster-drone.jpg" alt="Façade de l'immeuble Centrico à Tanger">
+    <video id="heroVideo" src="demo-centrico-assets/drone-reel-h264.mp4" poster="demo-centrico-assets/poster-drone.jpg" autoplay muted loop playsinline preload="auto"></video>
+  </div>
   <div class="hero-shade"></div>
-  <div class="hero-inner">
-    <div class="eyebrow">Tanger · Idrissia &amp; Bendiban</div>
+  <div class="hero-inner" id="heroInner">
+    <div class="eyebrow">Tanger · Idrissia &amp; Bendiban — en vidéo</div>
     <h1>Luxury fit<br>into <em>your stay</em></h1>
     <p class="lede">Des appartements d'exception au cœur de Tanger — propres, bien équipés et parfaitement situés. Réservez direct, sans commission.</p>
     <div class="cta">
@@ -209,6 +247,10 @@ footer a{color:#e8cd7d}
       <span><b>WiFi 10/10</b> noté par les voyageurs</span>
     </div>
   </div>
+  <div class="hero-tools">
+    <button id="playBtn" type="button">⏸ Pause</button>
+  </div>
+  <a class="hero-scroll" href="#appartements">Défiler ↓</a>
 </section>
 
 <div class="wrap" style="padding-top:26px">
@@ -258,9 +300,9 @@ footer a{color:#e8cd7d}
     <div class="eyebrow reveal">Nos appartements</div>
     <h2 class="title reveal">Quatre adresses, un même niveau d'exigence</h2>
     <p class="lede reveal">Chaque appartement est entièrement équipé — cuisine complète, WiFi rapide, linge de maison et réception 24h/24. Choisissez votre adresse, réservez direct sur WhatsApp.</p>
-    <div class="grid">
-      <div class="card reveal">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80" alt="Salon d'appartement"><span class="tag">Le plus apprécié</span><span class="rating">9,1 <small>/ 10 · Booking</small></span></div>
+    <div class="grid tilt-zone">
+      <div class="card tilt reveal">
+        <div class="ph"><img src="demo-centrico-assets/DSpymrjjEJn-s1.jpg" alt="Chambre double, draps blancs et serviettes roulées"><span class="tag">Le plus apprécié</span><span class="rating">9,1 <small>/ 10 · Booking</small></span></div>
         <div class="tx">
           <h3>Centrico 1</h3>
           <div class="loc">Idrissia — 64, Av. Tariq Ibn Ziad</div>
@@ -270,8 +312,8 @@ footer a{color:#e8cd7d}
           <a class="btn btn-wa" href="https://wa.me/212660021117?text=Bonjour%20Centrico%2C%20je%20souhaite%20r%C3%A9server%20le%20Centrico%201%20(Idrissia).%20Pouvez-vous%20me%20confirmer%20les%20disponibilit%C3%A9s%20et%20le%20tarif%20%3F" target="_blank" rel="noopener">Réserver ce logement</a>
         </div>
       </div>
-      <div class="card reveal">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80" alt="Appartement moderne"><span class="rating">4,5 <small>/ 5 · 43 avis</small></span></div>
+      <div class="card tilt reveal d1">
+        <div class="ph"><img src="demo-centrico-assets/DTV9fHaDhpH-s2.jpg" alt="Salon avec canapé d'angle terracotta, le soir"><span class="rating">4,5 <small>/ 5 · 43 avis</small></span></div>
         <div class="tx">
           <h3>Centrico 2</h3>
           <div class="loc">Bendiban — 54, Rue Florencia</div>
@@ -281,8 +323,8 @@ footer a{color:#e8cd7d}
           <a class="btn btn-wa" href="https://wa.me/212660021117?text=Bonjour%20Centrico%2C%20je%20souhaite%20r%C3%A9server%20le%20Centrico%202%20(Bendiban).%20Pouvez-vous%20me%20confirmer%20les%20disponibilit%C3%A9s%20et%20le%20tarif%20%3F" target="_blank" rel="noopener">Réserver ce logement</a>
         </div>
       </div>
-      <div class="card reveal">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80" alt="Chambre confortable"><span class="rating">4,5 <small>/ 5 · ~68 avis</small></span></div>
+      <div class="card tilt reveal d2">
+        <div class="ph"><img src="demo-centrico-assets/DTEXS4cjNRn-s6.jpg" alt="Chambre double vue depuis le salon, porte vitrée"><span class="rating">4,5 <small>/ 5 · ~68 avis</small></span></div>
         <div class="tx">
           <h3>Centrico 3</h3>
           <div class="loc">Idrissia — Av. Tariq Ibn Ziad N°64</div>
@@ -292,8 +334,8 @@ footer a{color:#e8cd7d}
           <a class="btn btn-wa" href="https://wa.me/212660021117?text=Bonjour%20Centrico%2C%20je%20souhaite%20r%C3%A9server%20le%20Centrico%203%20(Idrissia).%20Quel%20est%20le%20tarif%20pour%20mon%20s%C3%A9jour%20%3F" target="_blank" rel="noopener">Réserver ce logement</a>
         </div>
       </div>
-      <div class="card reveal">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80" alt="Chambre avec terrasse"><span class="tag">Terrasse</span><span class="rating">4,7 <small>/ 5 · 52 avis</small></span></div>
+      <div class="card tilt reveal d3">
+        <div class="ph"><img src="demo-centrico-assets/DSpymrjjEJn-s7.jpg" alt="Terrasse au crépuscule, vue sur la ville"><span class="tag">Terrasse</span><span class="rating">4,7 <small>/ 5 · 52 avis</small></span></div>
         <div class="tx">
           <h3>Centrico 4</h3>
           <div class="loc">Tanger — terrasse</div>
@@ -308,21 +350,105 @@ footer a{color:#e8cd7d}
   </div>
 </section>
 
+<section id="film" class="film">
+  <div class="wrap">
+    <div class="eyebrow reveal">Le film Centrico</div>
+    <h2 class="title reveal">Entrez dans l'appartement — en vidéo</h2>
+    <p class="lede reveal">Pas de photos retouchées : nos propres vidéos, tournées dans les appartements. Appuyez sur lecture et visitez avant de réserver.</p>
+    <div class="film-grid">
+      <div class="film-card reveal">
+        <video src="demo-centrico-assets/bedroom-tour-h264.mp4" poster="demo-centrico-assets/poster-bedroom.jpg" controls playsinline preload="metadata"></video>
+        <div class="cap"><div class="ch">Chapitre 01 · La visite</div><h3>La chambre, puis le balcon</h3><p>La visite commence par la chambre — deux lits faits, rangements en bois — et se termine sur le balcon, vue sur la rue.</p></div>
+      </div>
+      <div class="film-card reveal d1">
+        <video src="demo-centrico-assets/romantic-table-h264.mp4" poster="demo-centrico-assets/poster-romantic.jpg" controls playsinline preload="metadata"></video>
+        <div class="cap"><div class="ch">Chapitre 02 · La table romantique</div><h3>Une table dressée pour deux</h3><p>Bougies, pétales et « Happy Birthday » à l'écran : la surprise Centrico, filmée sur place.</p></div>
+      </div>
+    </div>
+    <p class="note" style="color:#8fa39e">Vidéos réelles de Centrico Hospitality Tanger — la vidéo en haut de la page commence par la façade de l'immeuble Centrico, puis visite l'appartement.</p>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="wrap">
+    <div class="eyebrow reveal">Galerie — vraies photos</div>
+    <h2 class="title reveal">Chaque pièce, telle qu'elle est vraiment</h2>
+    <p class="lede reveal">Toutes les photos ci-dessous viennent des appartements Centrico. Filtrez par pièce et visitez en 3D.</p>
+    <div class="filters reveal" id="filters">
+      <button class="active" data-f="all">Tout</button>
+      <button data-f="salon">Salon</button>
+      <button data-f="chambre">Chambre</button>
+      <button data-f="cuisine">Cuisine</button>
+      <button data-f="sdb">Salle de bain</button>
+      <button data-f="terrasse">Terrasse</button>
+      <button data-f="surprise">Surprises</button>
+    </div>
+    <div class="gallery" id="gallery">
+      <div class="g-item reveal" data-cat="salon"><img loading="lazy" src="demo-centrico-assets/ig-p1-s3-living.jpg" alt="Salon : canapé d'angle gris, table basse en bois, parquet chevron"><span>✦ Salon</span></div>
+      <div class="g-item reveal" data-cat="salon"><img loading="lazy" src="demo-centrico-assets/DSpymrjjEJn-s3.jpg" alt="Salon : canapé d'angle gris, table basse en bois, parquet chevron"><span>✦ Salon</span></div>
+      <div class="g-item reveal" data-cat="salon"><img loading="lazy" src="demo-centrico-assets/DTV9fHaDhpH-s2.jpg" alt="Salon le soir : canapé d'angle terracotta, table basse"><span>✦ Salon</span></div>
+      <div class="g-item reveal" data-cat="salon"><img loading="lazy" src="demo-centrico-assets/DTEXS4cjNRn-s5.jpg" alt="Salon : canapé gris, table basse, rideaux"><span>✦ Salon</span></div>
+      <div class="g-item reveal" data-cat="salon"><img loading="lazy" src="demo-centrico-assets/DTV9fHaDhpH-s10.jpg" alt="Salon la nuit : canapé terracotta et mur TV"><span>✦ Salon, la nuit</span></div>
+      <div class="g-item reveal" data-cat="salon"><img loading="lazy" src="demo-centrico-assets/DTV9fHaDhpH-s4.jpg" alt="Salon : télévision murale sur panneau bois, console blanche"><span>✦ Salon · TV</span></div>
+      <div class="g-item reveal" data-cat="salon"><img loading="lazy" src="demo-centrico-assets/DTV9fHaDhpH-s3.jpg" alt="Salon : canapé terracotta face aux grandes fenêtres"><span>✦ Salon</span></div>
+      <div class="g-item reveal" data-cat="salon"><img loading="lazy" src="demo-centrico-assets/DTEXS4cjNRn-s2.jpg" alt="Salon et bar : canapé gris, tabourets turquoise, télévision"><span>✦ Salon &amp; bar</span></div>
+      <div class="g-item reveal" data-cat="chambre"><img loading="lazy" src="demo-centrico-assets/DSpymrjjEJn-s1.jpg" alt="Chambre : lit double, draps blancs, serviettes roulées"><span>✦ Chambre</span></div>
+      <div class="g-item reveal" data-cat="chambre"><img loading="lazy" src="demo-centrico-assets/DSpymrjjEJn-s6.jpg" alt="Chambre : lit double, portes vitrées vers la terrasse"><span>✦ Chambre</span></div>
+      <div class="g-item reveal" data-cat="chambre"><img loading="lazy" src="demo-centrico-assets/DTV9fHaDhpH-s1.jpg" alt="Chambre : lit double, armoire et porte vitrée"><span>✦ Chambre</span></div>
+      <div class="g-item reveal" data-cat="chambre"><img loading="lazy" src="demo-centrico-assets/DTV9fHaDhpH-s8.jpg" alt="Chambre : lit double, tête de lit capitonnée, armoire"><span>✦ Chambre</span></div>
+      <div class="g-item reveal" data-cat="chambre"><img loading="lazy" src="demo-centrico-assets/DTEXS4cjNRn-s8.jpg" alt="Chambre : lit double, serviettes roulées, armoire en bois et miroir arqué"><span>✦ Chambre</span></div>
+      <div class="g-item reveal" data-cat="chambre"><img loading="lazy" src="demo-centrico-assets/poster-bedroom.jpg" alt="Chambre : deux lits simples, armoire en bois"><span>✦ Chambre · 2 lits</span></div>
+      <div class="g-item reveal" data-cat="cuisine"><img loading="lazy" src="demo-centrico-assets/DSpymrjjEJn-s8.jpg" alt="Cuisine : meubles bois, plan noir, tabourets rouges, suspensions"><span>✦ Cuisine</span></div>
+      <div class="g-item reveal" data-cat="cuisine"><img loading="lazy" src="demo-centrico-assets/ig-p1-s1-kitchen.jpg" alt="Cuisine et salon : îlot, tabourets rouges, plafond bordeaux"><span>✦ Cuisine &amp; salon</span></div>
+      <div class="g-item reveal" data-cat="cuisine"><img loading="lazy" src="demo-centrico-assets/DSpymrjjEJn-s5.jpg" alt="Cuisine ouverte sur le salon : îlot, machine à laver, plafond bordeaux"><span>✦ Cuisine ouverte</span></div>
+      <div class="g-item reveal" data-cat="cuisine"><img loading="lazy" src="demo-centrico-assets/DTV9fHaDhpH-s5.jpg" alt="Cuisine : meubles bois et gris, dosseret marbre, machine à laver"><span>✦ Cuisine</span></div>
+      <div class="g-item reveal" data-cat="cuisine"><img loading="lazy" src="demo-centrico-assets/DTEXS4cjNRn-s3.jpg" alt="Cuisine : tabourets turquoise, machine à laver, meubles bois"><span>✦ Cuisine</span></div>
+      <div class="g-item reveal" data-cat="cuisine"><img loading="lazy" src="demo-centrico-assets/DTEXS4cjNRn-s7.jpg" alt="Cuisine vue du salon : télévision murale, îlot, tabourets turquoise"><span>✦ Cuisine</span></div>
+      <div class="g-item reveal" data-cat="cuisine"><img loading="lazy" src="demo-centrico-assets/DTV9fHaDhpH-s6.jpg" alt="Coin repas : comptoir noir, trois tabourets, suspensions"><span>✦ Coin repas</span></div>
+      <div class="g-item reveal" data-cat="cuisine"><img loading="lazy" src="demo-centrico-assets/booking-507937677-dining.jpg" alt="Salle à manger : table dressée pour quatre, salon en arrière-plan"><span>✦ Salle à manger</span></div>
+      <div class="g-item reveal" data-cat="sdb"><img loading="lazy" src="demo-centrico-assets/DSpymrjjEJn-s2.jpg" alt="Salle de bain : carrelage pierre, douche à l'italienne, vasque suspendue, miroir rond"><span>✦ Salle de bain</span></div>
+      <div class="g-item reveal" data-cat="sdb"><img loading="lazy" src="demo-centrico-assets/DSpymrjjEJn-s4.jpg" alt="Salle de bain : miroir rond, vasque en pierre, sèche-cheveux"><span>✦ Salle de bain</span></div>
+      <div class="g-item reveal" data-cat="sdb"><img loading="lazy" src="demo-centrico-assets/DTV9fHaDhpH-s7.jpg" alt="Salle de bain : douche vitrée, vasque suspendue, miroir rond"><span>✦ Salle de bain</span></div>
+      <div class="g-item reveal" data-cat="sdb"><img loading="lazy" src="demo-centrico-assets/DTEXS4cjNRn-s4.jpg" alt="Salle de bain : carrelage pierre, douche, vasque"><span>✦ Salle de bain</span></div>
+      <div class="g-item reveal" data-cat="terrasse"><img loading="lazy" src="demo-centrico-assets/DSpymrjjEJn-s7.jpg" alt="Terrasse au crépuscule : deux fauteuils, table, vue sur la ville"><span>✦ Terrasse</span></div>
+      <div class="g-item reveal" data-cat="terrasse"><img loading="lazy" src="demo-centrico-assets/DTV9fHaDhpH-s9.jpg" alt="Terrasse : deux fauteuils et table, porte vitrée vers la chambre"><span>✦ Terrasse</span></div>
+      <div class="g-item reveal" data-cat="terrasse"><img loading="lazy" src="demo-centrico-assets/DTEXS4cjNRn-s1.jpg" alt="Terrasse la nuit : fauteuils, table, palmier et lumières de la rue"><span>✦ Terrasse, la nuit</span></div>
+      <div class="g-item reveal" data-cat="surprise"><img loading="lazy" src="demo-centrico-assets/DGWd4mpsM5U-s1.jpg" alt="Surprise romantique : « I LOVE YOU » en pétales de roses, ballons rouges et blancs"><span>✦ Surprise « I LOVE YOU »</span></div>
+      <div class="g-item reveal" data-cat="surprise"><img loading="lazy" src="demo-centrico-assets/DGWd4mpsM5U-s3.jpg" alt="Surprise : ballons rouges et blancs au plafond, pétales de roses au salon"><span>✦ Surprise romantique</span></div>
+      <div class="g-item reveal" data-cat="surprise"><img loading="lazy" src="demo-centrico-assets/poster-romantic.jpg" alt="Table romantique : nappe rouge, bougies, écran « Happy Birthday »"><span>✦ Anniversaire</span></div>
+    </div>
+    <p class="note">Photos réelles des appartements Centrico Hospitality Tanger — © Centrico (Instagram). Aucune photo d'illustration.</p>
+  </div>
+</section>
+
+<section id="surprises" class="surprises">
+  <div class="wrap">
+    <div class="eyebrow reveal">Surprises &amp; moments</div>
+    <h2 class="title reveal">On transforme votre séjour en souvenir</h2>
+    <p class="lede reveal">C'est la signature Centrico sur Instagram : des attentions qui font la différence. Dites-nous l'occasion — on s'occupe du reste.</p>
+    <div class="grid tilt-zone">
+      <div class="card tilt reveal">
+        <div class="ph"><img src="demo-centrico-assets/DGWd4mpsM5U-s1.jpg" alt="Salon décoré : « I LOVE YOU » en pétales de roses et ballons"></div>
+        <div class="tx"><h3>Séjour romantique</h3><p>Pétales de roses, bougies et ambiance tamisée pour une soirée à deux inoubliable — comme sur la photo, chez nous.</p></div>
+      </div>
+      <div class="card tilt reveal d1">
+        <div class="ph"><img src="demo-centrico-assets/poster-romantic.jpg" alt="Table d'anniversaire : nappe rouge, bougies, écran Happy Birthday"></div>
+        <div class="tx"><h3>Anniversaire</h3><p>Ballons, « Happy Birthday » à l'écran et table dressée — la surprise est prête à votre arrivée.</p></div>
+      </div>
+      <div class="card tilt reveal d2">
+        <div class="ph"><img src="demo-centrico-assets/DGWd4mpsM5U-s2.jpg" alt="Chambre surprise : ballon rouge et pétales de roses vers le salon décoré"></div>
+        <div class="tx"><h3>Surprise en chambre</h3><p>Un chemin de pétales jusqu'à la chambre, des ballons au plafond : l'arrivée dont on se souvient.</p></div>
+      </div>
+    </div>
+    <p class="note" style="color:#8fa39e">Photos réelles des surprises préparées par Centrico — les décorations « Surprises » sont préparées sur demande, contactez-nous sur WhatsApp pour en parler.</p>
+  </div>
+</section>
+
 <section id="experience" style="padding-top:0">
   <div class="wrap">
     <div class="eyebrow reveal">L'expérience Centrico</div>
     <h2 class="title reveal">Comme à l'hôtel, avec l'espace d'un appartement</h2>
-    <div class="gallery">
-      <div class="g-item reveal"><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80" alt="Salon"><span>✦ Salon lumineux</span></div>
-      <div class="g-item reveal"><img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80" alt="Chambre"><span>✦ Chambre confortable</span></div>
-      <div class="g-item reveal"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" alt="Cuisine équipée"><span>✦ Cuisine équipée</span></div>
-      <div class="g-item reveal"><img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=80" alt="Salle de bain"><span>✦ Salle de bain</span></div>
-      <div class="g-item reveal"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80" alt="Terrasse"><span>✦ Terrasse &amp; détente</span></div>
-      <div class="g-item reveal"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Plage de Tanger"><span>✦ Plage à 2,5 km</span></div>
-    </div>
-    <p class="note">Photos d'illustration — le site final reprendra les vraies photos des appartements Centrico.</p>
-
-    <div class="services" style="margin-top:44px">
+    <div class="services" style="margin-top:28px">
       <div class="service reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></div><h3>WiFi gratuit</h3><p>Connexion rapide, notée 10/10 par les voyageurs.</p></div>
       <div class="service reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg></div><h3>Climatisation</h3><p>Un confort parfait, été comme hiver.</p></div>
       <div class="service reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11h18M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M5 11v9h14v-9"/><path d="M9 20v-4h6v4"/></svg></div><h3>Cuisine équipée</h3><p>Cuisine complète pour cuisiner comme chez vous.</p></div>
@@ -335,30 +461,8 @@ footer a{color:#e8cd7d}
   </div>
 </section>
 
-<section id="surprises" class="surprises">
-  <div class="wrap">
-    <div class="eyebrow reveal">Surprises &amp; moments</div>
-    <h2 class="title reveal">On transforme votre séjour en souvenir</h2>
-    <p class="lede reveal">C'est la signature Centrico sur Instagram : des attentions qui font la différence. Dites-nous l'occasion — on s'occupe du reste.</p>
-    <div class="grid">
-      <div class="card reveal">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80" alt="Dîner romantique"></div>
-        <div class="tx"><h3>Séjour romantique</h3><p>Pétales de roses, bougies et ambiance tamisée pour une soirée à deux inoubliable.</p></div>
-      </div>
-      <div class="card reveal">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80" alt="Anniversaire"></div>
-        <div class="tx"><h3>Anniversaire</h3><p>Ballons, néon « Happy Birthday » et décoration festive — la surprise est prête à votre arrivée.</p></div>
-      </div>
-      <div class="card reveal">
-        <div class="ph"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="Séjour en famille"></div>
-        <div class="tx"><h3>Séjour en famille</h3><p>Des appartements spacieux jusqu'à 5 personnes, avec tout ce qu'il faut pour les enfants.</p></div>
-      </div>
-    </div>
-    <p class="note" style="color:#8fa39e">Exemples d'ambiances — les décorations « Surprises » sont préparées sur demande, contactez-nous sur WhatsApp pour en parler.</p>
-  </div>
-</section>
-
 <section class="banner">
+  <div class="banner-bg" id="bannerBg"><img src="demo-centrico-assets/DSpymrjjEJn-s7.jpg" alt="Terrasse Centrico au crépuscule, vue sur Tanger"></div>
   <div class="wrap">
     <h2>« Luxury fit into your stay »</h2>
     <p>Réservez direct sur WhatsApp — pas de commission, pas de surprise, juste votre appartement qui vous attend.</p>
@@ -372,8 +476,8 @@ footer a{color:#e8cd7d}
     <h2 class="title reveal">Ce que disent nos voyageurs</h2>
     <div class="grid">
       <div class="review reveal"><div class="stars">★★★★★</div><p>« Appartement impeccable… propre, bien équipé et parfaitement situé. »</p><div class="who">Abderrahim Kh.<small>Google · 5/5</small></div></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><p>« Rooms were clean and comfortable, staff friendly… location perfect. »</p><div class="who">Ilyas El<small>Google · 5/5</small></div></div>
-      <div class="review reveal"><div class="stars">★★★★★</div><p>« Excellent » — la note globale de nos voyageurs sur Booking.com, avec un WiFi noté 10/10.</p><div class="who">Voyageurs Booking.com<small>9,1/10 · 43 avis</small></div></div>
+      <div class="review reveal d1"><div class="stars">★★★★★</div><p>« Rooms were clean and comfortable, staff friendly… location perfect. »</p><div class="who">Ilyas El<small>Google · 5/5</small></div></div>
+      <div class="review reveal d2"><div class="stars">★★★★★</div><p>« Excellent » — la note globale de nos voyageurs sur Booking.com, avec un WiFi noté 10/10.</p><div class="who">Voyageurs Booking.com<small>9,1/10 · 43 avis</small></div></div>
     </div>
     <p class="note">Avis réels, cités depuis Google et Booking.com — retrouvez tous les avis sur nos pages Booking.com et Google.</p>
   </div>
@@ -394,7 +498,7 @@ footer a{color:#e8cd7d}
         </div>
         <p style="margin-top:14px"><a href="https://www.google.com/maps/search/?api=1&amp;query=Av+Tariq+Ibn+Ziad+Tanger" target="_blank" rel="noopener" style="color:var(--acc2);font-weight:800">Ouvrir dans Google Maps →</a></p>
       </div>
-      <div class="loc-card reveal">
+      <div class="loc-card reveal d1">
         <h3>Bendiban — Centrico 2</h3>
         <p>54, Rue Florencia, Bendiban, Tanger</p>
         <div class="dist">
@@ -451,7 +555,7 @@ footer a{color:#e8cd7d}
   <div class="wrap">
     <b>CENTRICO HOSPITALITY TANGER</b> — « Luxury fit into your stay » · Idrissia &amp; Bendiban, Tanger.<br>
     Tél. <a href="tel:+212539434740">05 39 43 47 40</a> · WhatsApp <a href="https://wa.me/212660021117">+212 660 02 11 17</a> · Instagram <a href="https://www.instagram.com/centrico_hospitality_tanger" target="_blank" rel="noopener">@centrico_hospitality_tanger</a><br>
-    Démo gratuite réalisée par <b>VERTEX WEB</b>, Tanger. Les photos sont des images d'illustration — le site final reprendra les vraies photos des appartements Centrico, et les tarifs sont confirmés sur WhatsApp avant réservation.
+    Démo gratuite réalisée par <b>VERTEX WEB</b>, Tanger. Photos et vidéos réelles des appartements Centrico — © Centrico Hospitality Tanger. Les tarifs sont confirmés sur WhatsApp avant réservation.
   </div>
 </footer>
 
@@ -462,8 +566,8 @@ footer a{color:#e8cd7d}
 </div>
 
 <script>
-// Reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+// Reveal on scroll — 3D choreography
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 // FAQ accordion
 document.querySelectorAll('.faq-item button').forEach(btn=>{
@@ -474,6 +578,64 @@ document.querySelectorAll('.faq-item button').forEach(btn=>{
     if(!wasOpen){item.classList.add('open');btn.querySelector('.pm').textContent='−';}
   });
 });
+// Gallery filters
+document.querySelectorAll('#filters button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.f;
+    document.querySelectorAll('#gallery .g-item').forEach(it=>{
+      const show=(f==='all'||it.dataset.cat===f);
+      it.classList.toggle('hide',!show);
+    });
+  });
+});
+// 3D pointer tilt — property cards + surprises
+const fine=window.matchMedia('(pointer:fine)').matches;
+if(fine){
+  document.querySelectorAll('.card.tilt').forEach(card=>{
+    card.addEventListener('pointermove',e=>{
+      const r=card.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform='perspective(1000px) rotateY('+(x*9)+'deg) rotateX('+(-y*9)+'deg) translateY(-4px)';
+      card.classList.add('tilting');
+    });
+    card.addEventListener('pointerleave',()=>{card.style.transform='';card.classList.remove('tilting');});
+  });
+  // Hero headline 3D tilt
+  const hero=document.getElementById('hero'), inner=document.getElementById('heroInner');
+  hero.addEventListener('pointermove',e=>{
+    const r=hero.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    inner.style.transform='rotateY('+(x*5)+'deg) rotateX('+(-y*4)+'deg)';
+  });
+  hero.addEventListener('pointerleave',()=>{inner.style.transform='';});
+}
+// Scroll parallax — hero media + banner (rAF, only while visible)
+const heroMedia=document.getElementById('heroMedia'), bannerBg=document.getElementById('bannerBg');
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ticking=false;
+function parallax(){
+  ticking=false;
+  if(reduced) return;
+  const y=window.scrollY;
+  if(y<window.innerHeight*1.2){ heroMedia.style.transform='translateY('+(y*0.28)+'px) scale(1.04)'; }
+  const br=bannerBg.parentElement.getBoundingClientRect();
+  if(br.top<window.innerHeight && br.bottom>0){
+    const p=(br.top+br.height/2-window.innerHeight/2)/window.innerHeight;
+    bannerBg.style.transform='translateY('+(p*-70)+'px)';
+  }
+}
+window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(parallax);ticking=true;}},{passive:true});
+parallax();
+// Hero video controls — tap to play/pause (the reel is silent: no audio track in the original)
+const hv=document.getElementById('heroVideo'), playBtn=document.getElementById('playBtn');
+hv.addEventListener('click',()=>{ if(hv.paused){hv.play();}else{hv.pause();} });
+hv.addEventListener('play',()=>{playBtn.textContent='⏸ Pause';});
+hv.addEventListener('pause',()=>{playBtn.textContent='▶ Lecture';});
+playBtn.addEventListener('click',()=>{ if(hv.paused){hv.play();}else{hv.pause();} });
+// If the hero video cannot play, the Ken Burns poster behind it stays visible
+hv.addEventListener('error',()=>{ hv.style.display='none'; });
 // Booking bar defaults: check-in in 7 days, check-out in 9 days
 (function(){
   const fmt=d=>d.toISOString().slice(0,10);
