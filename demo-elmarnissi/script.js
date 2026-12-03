@@ -50,6 +50,11 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   $$('.rv').forEach(function (el) { io.observe(el); });
 
+  /* v6-blackfix: reveal safety net — if GSAP/IO never fires, nothing may
+     stay invisible. The inline <script> in the HTML does the same even if
+     this file fails to load. */
+  setTimeout(function () { document.body.classList.add('rv-safe'); }, 2000);
+
   /* ---------- animated counters ---------- */
   var cio = new IntersectionObserver(function (es) {
     es.forEach(function (en) {
@@ -265,10 +270,11 @@
         el.style.setProperty('--mx', (50 + y * 4) + '%');
         el.style.setProperty('--my', (42 + x * 4) + '%');
       }
+      /* v6: stronger photo-3D — sway ±6°/±4°, drag ±14°/±10°, gyro ±10°/±7° */
       function tiltFromEvent(e) {
         var r = el.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-        tY = px * 10; tX = -py * 7;
+        tY = px * 14; tX = -py * 10;
         applyRot(tY, tX);
       }
       el.addEventListener('pointermove', function (e) {
@@ -292,8 +298,8 @@
       function onOrient(e) {
         if (e.gamma == null || e.beta == null) return;
         gyroOn = true;
-        gY = Math.max(-8, Math.min(8, e.gamma * 0.35));
-        gX = Math.max(-5, Math.min(5, (e.beta - 45) * 0.25));
+        gY = Math.max(-10, Math.min(10, e.gamma * 0.5));
+        gX = Math.max(-7, Math.min(7, (e.beta - 45) * 0.35));
       }
       if ('DeviceOrientationEvent' in window) {
         if (typeof DeviceOrientationEvent.requestPermission === 'function') {
@@ -312,8 +318,8 @@
         var now = Date.now();
         if (!touching && now - lastInteract > 2500 && visible) {
           var t = (now - t0) / 1000;
-          var ty = gyroOn ? gY : Math.sin(t / 3.5) * 4;
-          var tx = gyroOn ? gX : Math.cos(t / 4.7) * 2.5;
+          var ty = gyroOn ? gY : Math.sin(t / 3.5) * 6;
+          var tx = gyroOn ? gX : Math.cos(t / 4.7) * 4;
           curY += (ty - curY) * 0.06; curX += (tx - curX) * 0.06;
           applyRot(curY, curX);
         } else if (touching) { curY = tY; curX = tX; }

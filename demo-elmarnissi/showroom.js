@@ -78,7 +78,14 @@ export async function initShowroom(canvas, opts = {}) {
   const wrap = canvas.parentElement;
   if (!window.WebGLRenderingContext) throw new Error('no-webgl');
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  /* v6-blackfix: WebGL context creation can throw on machines where the GPU
+     is blocklisted — fail loudly here so the caller's catch shows the photo. */
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  } catch (e) {
+    throw new Error('webgl-unavailable');
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile() ? 1.6 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
@@ -300,11 +307,13 @@ export async function initShowroom(canvas, opts = {}) {
     const sway = mode === 'compact' ? 0 : Math.sin(t * 0.08) * 0.10;
     const pose = camPose(curP);
     const az = pose.az + dragYaw + sway;
-    // portrait phones: pull the car up above the headline + bring it closer
+    // v6 portrait framing: hero — car slightly bigger, still clear of the
+    // headline kick; compact — car centred big in its own stage (no text
+    // inside the stage any more, so lookY ~0 puts it dead-centre).
     const portrait = camera.aspect < 0.85;
-    const dist = portrait ? pose.d * 1.55 : pose.d;
-    const lookY = portrait ? -3.0 : 0.85;
-    const camH = portrait ? pose.h + 0.35 : pose.h;
+    const dist = portrait ? pose.d * (mode === 'compact' ? 1.30 : 1.45) : pose.d;
+    const lookY = portrait ? (mode === 'compact' ? -0.6 : -3.0) : 0.85;
+    const camH = portrait ? pose.h + (mode === 'compact' ? 0 : 0.35) : pose.h;
     camera.position.set(
       Math.sin(az) * dist,
       camH + Math.sin(t * 0.3) * 0.06,
