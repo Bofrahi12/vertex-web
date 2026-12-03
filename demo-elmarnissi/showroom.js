@@ -11,6 +11,8 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 const isMobile = () => window.innerWidth < 768;
 const clamp01 = v => Math.max(0, Math.min(1, v));
 const lerp = (a, b, t) => a + (b - a) * t;
+/* v7: reduced motion — idle sway, dolly, breathing, particles + pulses off */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Procedural studio environment (no HDR file needed) */
 function makeEnvironment(renderer, mode) {
@@ -302,46 +304,56 @@ export async function initShowroom(canvas, opts = {}) {
     if (!dragging) {
       dragYaw += dragVel; dragVel *= 0.94;
       idleT += dt;
-      if (idleT > 1.2 && mode === 'compact') dragYaw += dt * 0.16;
+      if (!reducedMotion && idleT > 1.2 && mode === 'compact') dragYaw += dt * 0.16;
     }
-    const sway = mode === 'compact' ? 0 : Math.sin(t * 0.08) * 0.10;
+    const sway = (reducedMotion || mode === 'compact') ? 0 : Math.sin(t * 0.08) * 0.10;
     const pose = camPose(curP);
     const az = pose.az + dragYaw + sway;
     // v6 portrait framing: hero — car slightly bigger, still clear of the
     // headline kick; compact — car centred big in its own stage (no text
     // inside the stage any more, so lookY ~0 puts it dead-centre).
     const portrait = camera.aspect < 0.85;
-    const dist = portrait ? pose.d * (mode === 'compact' ? 1.30 : 1.45) : pose.d;
+    /* v7: cinematic dolly — the camera breathes ±1.5% in/out, scroll still drives the pose */
+    const dolly = reducedMotion ? 1 : 1 + Math.sin(t * 0.12) * 0.015;
+    /* v7: desktop hero chapters — text is left-aligned, so the car moves to
+       the right of the frame (and slightly smaller) instead of sitting
+       behind the headline. Compact stage has no text: keep it centred. */
+    const deskHero = (mode !== 'compact' && !portrait);
+    const dist = (portrait ? pose.d * (mode === 'compact' ? 1.30 : 1.45) : pose.d * (deskHero ? 1.12 : 1)) * dolly;
     const lookY = portrait ? (mode === 'compact' ? -0.6 : -3.0) : 0.85;
     const camH = portrait ? pose.h + (mode === 'compact' ? 0 : 0.35) : pose.h;
     camera.position.set(
       Math.sin(az) * dist,
-      camH + Math.sin(t * 0.3) * 0.06,
+      camH + (reducedMotion ? 0 : Math.sin(t * 0.3) * 0.06),
       Math.cos(az) * dist
     );
-    camera.lookAt(0, lookY, 0);
-    // particles drift
-    const arr = pGeo.attributes.position.array;
-    for (let i = 0; i < P_COUNT; i++) {
-      arr[i * 3 + 1] += spd[i] * dt;
-      arr[i * 3] += Math.sin(t * 0.4 + i) * 0.0009;
-      if (arr[i * 3 + 1] > 5.5) arr[i * 3 + 1] = 0;
+    camera.lookAt(deskHero ? -3.6 : 0, lookY, 0);
+    // particles drift (frozen when reduced motion is requested)
+    if (!reducedMotion) {
+      const arr = pGeo.attributes.position.array;
+      for (let i = 0; i < P_COUNT; i++) {
+        arr[i * 3 + 1] += spd[i] * dt;
+        arr[i * 3] += Math.sin(t * 0.4 + i) * 0.0009;
+        if (arr[i * 3 + 1] > 5.5) arr[i * 3 + 1] = 0;
+      }
+      pGeo.attributes.position.needsUpdate = true;
     }
-    pGeo.attributes.position.needsUpdate = true;
-    // beams breathe + ring pulse
-    beamMat.opacity = 0.035 + Math.sin(t * 0.7) * 0.012;
-    ring.material.opacity = 0.65 + Math.sin(t * 1.4) * 0.2;
+    // beams breathe + ring pulse (static when reduced motion is requested)
+    if (!reducedMotion) {
+      beamMat.opacity = 0.035 + Math.sin(t * 0.7) * 0.012;
+      ring.material.opacity = 0.65 + Math.sin(t * 1.4) * 0.2;
+    }
     // REV: car vibrates + exhaust glows (visual only, no audio)
     if (revLevel > 0.02) {
       const j = revLevel;
       carGroup.position.x = (Math.random() - 0.5) * 0.035 * j;
       carGroup.position.y = Math.abs(Math.sin(t * 47)) * 0.02 * j;
       carGroup.rotation.z = (Math.random() - 0.5) * 0.012 * j;
-      under.intensity = baseUnder + Math.sin(t * 1.8) * 2 + 34 * j;
+      under.intensity = baseUnder + (reducedMotion ? 0 : Math.sin(t * 1.8) * 2) + 34 * j;
       exhaust.intensity = 55 * j * (0.75 + Math.random() * 0.5);
     } else {
       carGroup.position.x = 0; carGroup.position.y = 0; carGroup.rotation.z = 0;
-      under.intensity = baseUnder + Math.sin(t * 1.8) * 2;
+      under.intensity = baseUnder + (reducedMotion ? 0 : Math.sin(t * 1.8) * 2);
       exhaust.intensity = 0;
     }
     renderer.render(scene, camera);

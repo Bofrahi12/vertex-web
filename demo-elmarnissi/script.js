@@ -22,11 +22,20 @@
   /* ---------- mobile menu ---------- */
   var burger = $('#burger'), mnav = $('#mnav');
   if (burger && mnav) {
-    burger.addEventListener('click', function () { mnav.classList.add('open'); document.body.style.overflow = 'hidden'; });
+    burger.addEventListener('click', function () { mnav.classList.add('open'); document.body.style.overflow = 'hidden'; burger.setAttribute('aria-expanded', 'true'); });
     $$('a,button', mnav).forEach(function (el) {
-      el.addEventListener('click', function () { mnav.classList.remove('open'); document.body.style.overflow = ''; });
+      el.addEventListener('click', function () { mnav.classList.remove('open'); document.body.style.overflow = ''; burger.setAttribute('aria-expanded', 'false'); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mnav.classList.contains('open')) { mnav.classList.remove('open'); document.body.style.overflow = ''; burger.setAttribute('aria-expanded', 'false'); burger.focus(); }
     });
   }
+
+  /* v7: broken images — hide the broken icon, keep the dark tile */
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG') t.classList.add('img-err');
+  }, true);
 
   /* ---------- Lenis smooth scroll (local lib, fallback = native) ---------- */
   var lenis = null;
@@ -48,7 +57,7 @@
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  $$('.rv').forEach(function (el) { io.observe(el); });
+  $$('.rv, .srv').forEach(function (el) { io.observe(el); });
 
   /* v6-blackfix: reveal safety net — if GSAP/IO never fires, nothing may
      stay invisible. The inline <script> in the HTML does the same even if
@@ -61,6 +70,8 @@
       if (!en.isIntersecting) return;
       cio.unobserve(en.target);
       var el = en.target, end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10);
+      /* v7: reduced motion — final value at once, no count-up */
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = end.toFixed(dec).replace('.', ','); return; }
       var t0 = null, dur = 1400;
       var step = function (ts) {
         if (!t0) t0 = ts;
@@ -100,8 +111,9 @@
   /* ---------- catalogue filters ---------- */
   $$('.chip[data-filter]').forEach(function (chip) {
     chip.addEventListener('click', function () {
-      $$('.chip[data-filter]').forEach(function (c) { c.classList.remove('on'); });
+      $$('.chip[data-filter]').forEach(function (c) { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
       chip.classList.add('on');
+      chip.setAttribute('aria-pressed', 'true');
       var f = chip.dataset.filter;
       $$('.cat[data-cat]').forEach(function (cat) {
         var show = f === 'all' || cat.dataset.cat === f;
@@ -109,7 +121,7 @@
       });
       var n = $$('.cat[data-cat]').filter(function (c) { return c.style.display !== 'none'; }).length;
       var empty = $('#noResult');
-      if (empty) empty.style.display = n ? 'none' : '';
+      if (empty) empty.hidden = n > 0;
     });
   });
 

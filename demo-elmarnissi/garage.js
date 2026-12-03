@@ -13,6 +13,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const clamp01 = v => Math.max(0, Math.min(1, v));
 const lerp = (a, b, t) => a + (b - a) * t;
+/* v7: reduced motion — idle turntable + ring pulse off */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Same procedural studio environment as the hero showroom */
 function makeEnvironment(renderer, mode) {
@@ -212,14 +214,14 @@ export async function initGarage(canvas, opts = {}) {
     if (!dragging) {
       dragYaw += dragVel; dragVel *= 0.94;
       idleT += dt;
-      if (idleT > 1.0) dragYaw += dt * 0.14;
+      if (!reducedMotion && idleT > 1.0) dragYaw += dt * 0.14;
     }
     const portrait = camera.aspect < 0.85;
     const dist = portrait ? 13.5 : 9.4;
     const az = -0.6 + dragYaw;
     camera.position.set(Math.sin(az) * dist, portrait ? 2.6 : 1.9, Math.cos(az) * dist);
     camera.lookAt(0, portrait ? -1.3 : 0.6, 0);
-    ring.material.opacity = 0.65 + Math.sin(t * 1.4) * 0.2;
+    if (!reducedMotion) ring.material.opacity = 0.65 + Math.sin(t * 1.4) * 0.2;
     renderer.render(scene, camera);
     if (!wrap.classList.contains('gl-live')) wrap.classList.add('gl-live');
   }

@@ -714,6 +714,147 @@ body[data-theme="day"] .vrow-fav.on{color:#e10600}
 body[data-theme="day"] .trust{background:#fffdf8}
 body[data-theme="day"] .trust-item span{color:#5b6068}
 
+/* ================= v7 — POLISH ================= */
+/* v7 = premium polish pass on v6 (same brand, content, structure):
+   cinematic hero light sweep + camera dolly (showroom.js), refined type
+   scale + spacing, redesigned cards (price/CTA hierarchy), subtle
+   transform/opacity-only motion with full reduced-motion support,
+   nav/filter/button + mobile fixes, focus-visible + states, showcase
+   story redesign (brief 3: image-led, full-screen hero, Extérieur /
+   Intérieur / Détails / Fiche technique / Galerie, prev/next). */
+
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+body[data-theme="day"] :focus-visible{outline-color:#8a6d1f}
+img.img-err{opacity:0}
+
+/* ---------- typography + spacing ---------- */
+.sub{line-height:1.65}
+h2.big{letter-spacing:-.03em}
+.eyebrow{letter-spacing:.3em}
+.sec{padding:clamp(68px,9vw,116px) 0}
+
+/* ---------- cinematic hero light sweep (index stage) ---------- */
+.gl-beam{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(58% 42% at 50% 28%,rgba(255,240,214,.12),transparent 70%);will-change:transform}
+.stage .gl-beam{z-index:3}
+
+/* ---------- softer neon (signature kept, less flood) ---------- */
+.neon-ring{box-shadow:0 0 14px 3px rgba(255,0,40,.5),0 0 30px 9px rgba(255,0,40,.24)}
+.neon-glow{background:radial-gradient(ellipse at center,rgba(255,0,40,.38),transparent 70%)}
+
+/* ---------- header: no overflow on phones; burger from tablet up ---------- */
+.hwrap{min-width:0}
+.logo{min-width:0}
+#burger{flex-shrink:0}
+@media(max-width:940px){
+  nav.main,.hcta{display:none}
+  #burger{display:block}
+}
+@media(max-width:420px){
+  .logo{font-size:15px}
+  .logo small{font-size:8px;letter-spacing:.32em}
+  .hwrap{gap:10px;padding:12px 14px}
+}
+
+/* ---------- machines hero: clear path to the inventory ---------- */
+.mhero-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.mhero-ctas .btn{min-height:48px}
+@media(max-width:760px){
+  /* v7: the new hero CTAs sit at the very bottom of the hero — shrink the
+     photo to 16/9 on phones so both CTAs clear the fixed sticky
+     WhatsApp/Instagram bar at load */
+  .mhero-photo{aspect-ratio:16/9}
+  .mhero{padding-bottom:32px}
+}
+@media(max-width:420px){
+  .mhero-stats{gap:8px 16px}
+  .mhero-ctas .btn{flex:1 1 100%;justify-content:center}
+}
+
+/* ---------- vehicle rows: scannability ---------- */
+.vrow{padding:34px 10px}
+.vrow-photo-tag{position:absolute;top:10px;left:10px;z-index:4;font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(5,6,10,.66);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:6px 11px;pointer-events:none}
+.vrow-specs b{font-size:14.5px}
+.vrow-price{border-top:1px solid var(--line);padding-top:12px}
+.vrow-price b{font-size:clamp(26px,2.8vw,32px)}
+@media(min-width:861px){.vrow{gap:36px}}
+@media(max-width:760px){
+  .vrow{padding:24px 2px}
+  .vrow-r .btn{min-height:48px}
+  .vrow-view{width:100%}
+}
+
+/* ---------- catalogue cards: price + CTA hierarchy ---------- */
+.pcard:hover{box-shadow:0 26px 54px rgba(0,0,0,.5)}
+.pcard .pprice{font-size:18px}
+.pcard .pwa{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.pcard .pfoot{gap:12px}
+@media(max-width:760px){
+  .pcard .pwa{flex:1;justify-content:center}
+}
+
+/* ---------- filters: scrollable on phones, pressed state ---------- */
+@media(max-width:760px){
+  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;scroll-snap-align:start}
+}
+.no-result{margin-top:26px;padding:20px;border:1px dashed var(--line2);border-radius:16px;color:var(--mut);font-size:14.5px;line-height:1.6}
+.no-result[hidden]{display:none}
+
+/* ---------- stage UI: two rows on phones, chapter clears it ---------- */
+@media(max-width:760px){
+  .stage-ui{flex-wrap:wrap;gap:6px 12px}
+  .stage-ui .ui-group{flex-basis:100%;order:3}
+  .chapter{padding-bottom:212px}
+}
+
+/* ---------- performance: skip off-screen category rendering ---------- */
+.cat{content-visibility:auto;contain-intrinsic-size:auto 900px}
+
+/* ---------- motion: subtle, transform/opacity only, full reduced-motion ---------- */
+.marquee:hover .track{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .rv{opacity:1 !important;transform:none !important}
+  .srv{opacity:1 !important;transform:none !important}
+  #grain{animation:none}
+  .marquee .track{animation:none}
+  .kb,.mhero-img.kb,.sc-hero-img.kb{animation:none}
+  .drag-hint{animation:none}
+  .sc-scroll-cue{animation:none}
+  .scroll-cue i{animation:none}
+  .card3d:hover .bg img,.pcard:hover .ph img{transform:none}
+  .cursor-glow{display:none}
+  .sc-shine,.shine{opacity:0 !important}
+  .gl-beam{display:none}
+  .tilt{transition:none}
+  .vrow:hover{background:none}
+}
+
+/* ---------- showcase v7: story-led, image-based (brief 3) ---------- */
+.sc-hero-wrap{max-height:min(82svh,860px)}
+.sc-hero-txt .sc-price{font-family:'Noto Serif Display',Georgia,serif;font-size:clamp(24px,3vw,32px);line-height:1.1;color:var(--gold);font-weight:700;margin:0 0 12px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.sc-scroll-cue{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mut);animation:cueFloat 2.4s ease-in-out infinite}
+@keyframes cueFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.sc-specs{margin:56px 0}
+.sc-specs .sc-stats{margin:18px 0 0}
+.sc-interior{margin:56px 0}
+.sc-interior-photo img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);display:block}
+.sc-interior p{margin-top:16px;color:var(--mut);font-size:15px;line-height:1.7}
+.srv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.srv.in{opacity:1;transform:none}
+.showcase.srv-safe .srv{opacity:1 !important;transform:none !important}
+.sc-prevnext{display:flex;gap:10px;justify-content:space-between;margin:64px 0 10px;flex-wrap:wrap}
+.sc-prevnext .btn{flex:1;min-width:160px;min-height:52px;justify-content:center;text-align:center}
+.sc-close-b{display:block;width:100%;margin:14px 0 8px;padding:16px;border:1px solid var(--line2);border-radius:16px;background:none;color:var(--txt);font-weight:800;font-size:14.5px;cursor:pointer}
+.sc-garage-link{margin-top:22px;font-size:13.5px;color:var(--mut);line-height:1.7}
+.sc-garage-link a{color:var(--gold);font-weight:700}
+@media(max-width:760px){
+  .sc-hero-wrap{max-height:78svh}
+  .sc-prevnext .btn{min-width:calc(50% - 5px)}
+}
+
 /* ---------- garage model switcher ---------- */
 .garage-ui .models{display:flex;gap:8px;pointer-events:auto}
 .model{padding:9px 14px;border-radius:99px;border:1px solid var(--line2);background:rgba(5,6,10,.6);backdrop-filter:blur(8px);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em}
