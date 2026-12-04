@@ -985,3 +985,49 @@ body[data-theme="day"] .model.on{background:rgba(23,20,15,.85);color:#fff}
   .sc-lights.on{animation:none}
   .sc-replay{display:none}
 }
+/* ================= v7.3 — REAL VIDEO + NEVER-BLACK ================= */
+/* v7.3 (user order 2026-12-04 — voice call): (1) REAL VIDEO stage — the
+   car's own reel trimmed to its moving core: portrait reel column, muted
+   autoplay loop, tap for sound, source link to the exact reel.
+   (2) NEVER-BLACK — every photo area gets a visible non-black gradient
+   while its image loads, plus a shimmer + MM watermark on the main
+   wrappers, so a slow connection reads as «loading», never as a black
+   screen. Decor unchanged (his screenshot reference). */
+.sc-vstage{position:relative;width:min(100%,340px);height:min(62svh,604px);aspect-ratio:9/16;margin:2px auto 20px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#1b1d22,#0a0b0e)}
+.sc-v{width:100%;height:100%;object-fit:cover;display:block;background:#0a0b0e}
+.sc-vstage.v-off{display:none}
+.sc-v-play{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(5,6,10,.55);backdrop-filter:blur(4px);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:3;display:grid;place-items:center;transition:opacity .3s ease}
+.sc-vstage.playing .sc-v-play{opacity:0;pointer-events:none}
+.sc-v-sound{position:absolute;top:10px;right:10px;z-index:3;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:rgba(5,6,10,.66);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:7px 11px;cursor:pointer}
+.sc-v-src{position:absolute;left:0;right:0;bottom:0;z-index:3;display:block;padding:26px 14px 12px;font-size:12px;font-weight:700;line-height:1.45;color:#fff;text-decoration:none;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+/* never-black: gradient under every photo area (no pure-black hole while
+   the image downloads); shimmer + MM watermark on the positioned
+   wrappers (.sc-hero-wrap keeps its own ::after gradient, so it gets
+   the watermark via ::before only). JS adds .img-loaded to the wrapper
+   when its image arrives, which hides the watermark/shimmer. */
+.neon-photo,.ph,.sc-hero-wrap,.pg-imgwrap,.gl-fallback,.bg,.sc-thumb,.pg-thumb{background:linear-gradient(135deg,#26292f 0%,#14161a 55%,#1e2127 100%)}
+.neon-photo::before,.pg-imgwrap::before,.gl-fallback::before,.sc-hero-wrap::before{content:"MM";position:absolute;inset:0;display:grid;place-items:center;font-family:'Noto Serif Display',Georgia,serif;font-weight:900;font-size:64px;letter-spacing:.08em;color:rgba(255,255,255,.07);z-index:1;pointer-events:none}
+.neon-photo::after,.pg-imgwrap::after,.gl-fallback::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:14px;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.09) 50%,transparent 60%);background-size:250% 100%;animation:v73shim 2.2s linear infinite}
+@keyframes v73shim{from{background-position:150% 0}to{background-position:-100% 0}}
+.img-loaded::before,.img-loaded::after{display:none}
+.neon-photo img,.ph img,.sc-hero-wrap img,.pg-imgwrap img,.gl-fallback img,.bg img,.sc-thumb img,.pg-thumb img{background:#23262d}
+@media (prefers-reduced-motion:reduce){
+  .neon-photo::after,.pg-imgwrap::after,.gl-fallback::after{animation:none}
+}
+
+/* ================= v7.4 — CENTERED LAST ROW ================= */
+/* v7.4 (user order 2026-12-04): the 3-column .pcards grid left BLACK
+   empty cells in every partial last row — Tout-Terrain 4 (1+2),
+   Bateaux 1 (1+2), Autocycle 1 (1+2), Jetskis 26 (2+1). The grid
+   becomes flex with wrapping + centered justification, so a partial
+   row's cards sit centered instead of leaving black holes. Card width
+   stays exactly 1/3 (desktop), 1/2 (<=960px), full (<=760px) — full
+   rows look identical. No new content, no invented product. */
+.pcards{display:flex;flex-wrap:wrap;justify-content:center}
+.pcard{flex:1 1 300px;max-width:calc((100% - 32px)/3)}
+@media (max-width:960px){
+  .pcard{max-width:calc((100% - 16px)/2)}
+}
+@media (max-width:760px){
+  .pcard{flex-basis:100%;max-width:100%}
+}

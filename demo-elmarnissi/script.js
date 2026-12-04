@@ -340,3 +340,45 @@
     });
   }
 })();
+
+/* ---------- v7.3 — never-black placeholders + safe anchor jump ---------- */
+(function () {
+  'use strict';
+  /* image-loaded states: the CSS placeholder (gradient + shimmer + MM)
+     hides as soon as the wrapper's image arrives. */
+  var SEL = '.neon-photo,.ph,.sc-hero-wrap,.pg-imgwrap,.gl-fallback,.bg,.sc-thumb,.pg-thumb';
+  function mark(img) {
+    var w = img.closest ? img.closest(SEL) : null;
+    if (w) w.classList.add('img-loaded');
+  }
+  function watch() {
+    Array.prototype.slice.call(document.querySelectorAll(SEL + ' img')).forEach(function (img) {
+      if (img.complete && img.naturalWidth > 0) { mark(img); return; }
+      img.addEventListener('load', function () { mark(img); }, { once: true });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+  else watch();
+  /* safe anchor jump: the browser's native jump happens before Lenis
+     starts and before images load (layout shifts move the target). If
+     the URL carries a #row- / #cat- / #stage3d anchor, re-settle onto it
+     after reveal + images — unless the user has already scrolled. */
+  var userScrolled = false;
+  function armUser() { userScrolled = true; }
+  window.addEventListener('wheel', armUser, { once: true, passive: true });
+  window.addEventListener('touchmove', armUser, { once: true, passive: true });
+  function settleAnchor() {
+    if (userScrolled) return;
+    var h = location.hash;
+    if (!h || (h.indexOf('#row-') !== 0 && h.indexOf('#cat-') !== 0 && h.indexOf('#stage3d') !== 0)) return;
+    var el = document.getElementById(h.slice(1));
+    if (!el) return;
+    try {
+      if (window.__lenis) window.__lenis.scrollTo(el, { immediate: true, offset: -90 });
+      else el.scrollIntoView();
+    } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+  }
+  window.addEventListener('load', function () { setTimeout(settleAnchor, 1400); setTimeout(settleAnchor, 2800); });
+  setTimeout(settleAnchor, 1400);
+  setTimeout(settleAnchor, 2800);
+})();
