@@ -91,7 +91,7 @@
       card.addEventListener('pointermove', function (e) {
         var r = card.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        card.style.transform = 'perspective(900px) rotateY(' + ((x - 0.5) * 10).toFixed(2) + 'deg) rotateX(' + ((0.5 - y) * 8).toFixed(2) + 'deg) translateY(-4px)';
+        card.style.transform = 'translateY(-4px)';
         card.style.setProperty('--mx', (x * 100) + '%');
         card.style.setProperty('--my', (y * 100) + '%');
       });
@@ -290,7 +290,7 @@
         applyRot(tY, tX);
       }
       el.addEventListener('pointermove', function (e) {
-        if (e.pointerType === 'mouse') { lastInteract = Date.now(); tiltFromEvent(e); return; }
+        if (e.pointerType === 'mouse') { lastInteract = Date.now(); return; }
         if (!touching) return;
         lastInteract = Date.now(); tiltFromEvent(e);
       }, { passive: true });
@@ -330,8 +330,8 @@
         var now = Date.now();
         if (!touching && now - lastInteract > 2500 && visible) {
           var t = (now - t0) / 1000;
-          var ty = gyroOn ? gY : Math.sin(t / 3.5) * 6;
-          var tx = gyroOn ? gX : Math.cos(t / 4.7) * 4;
+          var ty = gyroOn ? gY : 0;
+          var tx = gyroOn ? gX : 0;
           curY += (ty - curY) * 0.06; curX += (tx - curX) * 0.06;
           applyRot(curY, curX);
         } else if (touching) { curY = tY; curX = tX; }
