@@ -1229,3 +1229,35 @@ html.js .img-rev.in{clip-path:inset(0 0 0 0)}
 .td-form input[readonly]{color:var(--gold)}
 .td-err{color:#ff7a6e !important;font-weight:700}
 .td-note{font-size:12.5px !important}
+/* ================= v7.8 — MASTER (audit-driven gaps only) ============== */
+/* (4a) Editorial rows: wider photo on desktop, photo hover zoom (scale only) */
+@media(min-width:861px){.vrow{grid-template-columns:.92fr 1.38fr .78fr;gap:34px}}
+.neon-photo img{transition:transform .8s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover) and (pointer:fine){.vrow:hover .neon-photo img{transform:scale(1.045)}}
+.vrow-mini{display:flex;gap:10px;margin-top:10px}
+.vrow-mini .btn{flex:1;justify-content:center;padding:12px 8px;min-height:44px;font-size:12.5px}
+/* (5a) Detail hero: full-bleed cinematic. NOTE: no max-height here — with
+   aspect-ratio set, a max-height shrinks the WIDTH (measured 998px instead of
+   full-bleed); 16/10 at full width crops 3:2 photos ~6% and 4:3 ~17% vertically. */
+.d-hero{margin-inline:calc(50% - 50vw);border-radius:0;border-left:0;border-right:0;aspect-ratio:16/10}
+.d-hero img{animation:v78kb 9s cubic-bezier(.22,1,.36,1) both}
+@keyframes v78kb{from{transform:scale(1.07)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.d-hero img{animation:none}}
+/* (5b) Lightbox crossfade on swap (keeps the zoom transform transition) */
+.lb img{transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .25s ease}
+.lb img.lb-swap{opacity:0}
+/* (3b/6a) Nav underline grow (desktop hover only) */
+@media(hover:hover) and (pointer:fine){nav.main a{position:relative}nav.main a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;background:var(--red);transition:right .3s ease}nav.main a:hover::after,nav.main a.on::after{right:0}}
+/* (7a) 3D stage taller on desktop */
+@media(min-width:861px){.stage3d{height:76svh;min-height:520px}}
+/* (8c/10a) Sticky-CTA clearance so footer/last content is never hidden (mobile) */
+@media(max-width:760px){footer .fwrap{padding-bottom:96px}}
+/* (9a/9b) Owner placeholders — clearly marked, never presented as fact */
+.own-todo{margin-top:14px;border:1px dashed rgba(255,255,255,.28);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--mut)}
+.own-tag{align-self:flex-start;font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#c8a24a;border:1px solid rgba(200,162,74,.5);border-radius:99px;padding:4px 10px}
+.own-note{margin-top:14px;font-size:13px;color:var(--mut);border-top:1px dashed rgba(255,255,255,.18);padding-top:12px}
+.sc-int-cap{margin-top:10px;font-size:13.5px;color:var(--mut)}
+/* (3a) Page-transition overlay (element is created by JS; no-JS never sees it) */
+#pt{position:fixed;inset:0;z-index:400;background:#05060a;opacity:0;pointer-events:none;transition:opacity .22s ease}
+#pt.on{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){#pt{transition:none}}
