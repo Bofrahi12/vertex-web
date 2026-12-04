@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TCHOCO | طريقة جديدة للأكل — طنجة</title>
+<meta name="description" content="تشوكو طنجة — طاكوس تندوري، طاكوس بسطيلة، Cheesy Volcano، قنابل، برغر، بيتزا وشاورما. مشوي على النار، معمول باش يقطر. طلب عبر واتساب. عرض خاص من 30 نونبر حتى 6 دجنبر 2026.">
+<meta property="og:title" content="TCHOCO — طنجة | طريقة جديدة للأكل">
+<meta property="og:description" content="مشوي على النار. معمول باش يقطر. طلب عبر واتساب — التوصيل متوفر.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="tchoco/stills/sig.jpg">
+<meta property="og:locale" content="ar_MA">
+<meta name="theme-color" content="#0b0603">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff6b00'/%3E%3Ctext x='50' y='74' font-size='60' text-anchor='middle'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0603; --bg2:#140a05; --card:#1c1008; --line:#3a2110;
+  --fire:#ff6b00; --orange:#ff7a1a; --amber:#ffb020; --gold:#f5c04a; --red:#e6392b;
+  --text:#fff6ea; --muted:#d8c3ab; --muted2:#a68d74;
+  --wa:#25d366; --radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overscroll-behavior-x:none}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;overflow-x:hidden;padding-bottom:76px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.3}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;background:rgba(11,6,3,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;max-width:1080px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.4rem;letter-spacing:1px}
+.logo .flame{font-size:1.7rem;line-height:1;filter:drop-shadow(0 0 12px rgba(255,107,0,.7))}
+.logo small{display:block;font-size:.66rem;font-weight:700;color:var(--muted);letter-spacing:.5px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.cart-btn{position:relative;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:1.25rem;display:grid;place-items:center;font-family:inherit}
+.cart-badge{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;border-radius:99px;background:var(--fire);color:#fff;font-size:.75rem;font-weight:900;display:grid;place-items:center;padding:0 5px}
+.cart-badge.hide{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;border-radius:99px;font-family:inherit;font-weight:800;padding:12px 22px;font-size:1rem;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-fire{background:linear-gradient(135deg,var(--fire),var(--orange));color:#fff;box-shadow:0 6px 22px rgba(255,107,0,.45)}
+.btn-wa{background:var(--wa);color:#06280f}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.btn-sm{padding:10px 18px;font-size:.95rem}
+
+/* ---------- promo strip ---------- */
+.promo-strip{background:linear-gradient(90deg,#3a1408,#7a2400,#3a1408);border-bottom:1px solid #5a2c10;text-align:center;padding:10px 16px;font-weight:800;font-size:.95rem}
+.promo-strip b{color:var(--amber)}
+.promo-strip .cd-inline{color:#ffd98a;font-variant-numeric:tabular-nums}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(640px 420px at 50% 78%,rgba(255,107,0,.28),transparent 65%),radial-gradient(500px 300px at 50% 0%,rgba(255,176,32,.08),transparent 60%),var(--bg);text-align:center;padding:34px 0 40px}
+.hero-grid{display:grid;gap:4px}
+.hero-copy{display:flex;flex-direction:column;align-items:center}
+.hero-visual{display:flex;flex-direction:column;align-items:center}
+@media(min-width:900px){
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  .hero-copy{align-items:flex-start;text-align:right}
+  .hero .sub{margin:0}
+  .hero-ctas{justify-content:flex-start}
+  .hero h1{font-size:clamp(2.4rem,4.5vw,3.6rem)}
+  .hero-visual .hero-cap{text-align:center}
+}
+.hero-eyebrow{color:var(--amber);font-weight:800;letter-spacing:1px;font-size:.9rem}
+.hero h1{font-size:clamp(2.2rem,9vw,4.2rem);font-weight:900;line-height:1.25;margin:12px 0 8px}
+.hero h1 .fire-word{color:var(--fire);text-shadow:0 0 34px rgba(255,107,0,.55)}
+.hero .sub{font-size:clamp(1.05rem,3.6vw,1.3rem);color:#ffe9c9;font-weight:700;max-width:560px;margin:0 auto}
+.hero .sub b{color:var(--amber)}
+
+/* hero stage: layer-by-layer burger build from sig.jpg bands */
+.stage{position:relative;width:min(430px,88vw);aspect-ratio:3/4;margin:26px auto 0}
+.stage-glow{position:absolute;inset:8% -6% 0;background:radial-gradient(50% 46% at 50% 62%,rgba(255,107,0,.55),rgba(255,60,0,.18) 55%,transparent 72%);filter:blur(6px);pointer-events:none}
+.stage-base{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);width:78%;height:26px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.75),transparent 70%);pointer-events:none}
+.slice{position:absolute;left:0;right:0;height:12%;top:calc(40% + var(--i) * 12%);overflow:hidden;border-radius:8px;opacity:0;transform:translateY(-56px) rotate(var(--rot,0deg));transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .45s ease;transition-delay:calc(var(--i) * 150ms);box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.slice::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,150,40,.85),transparent);pointer-events:none}
+.slice img{position:absolute;left:-20%;width:133.333%;max-width:none;top:calc((-3.5925 - var(--i)) * 100%)}
+.stage.assembled .slice{opacity:1;transform:translateY(0) rotate(var(--rot,0deg))}
+.stage.resetting .slice{transition:none!important;opacity:0;transform:translateY(-56px) rotate(var(--rot,0deg))}
+.slice.s0{--rot:-.6deg}.slice.s1{--rot:.5deg}.slice.s2{--rot:-.4deg}.slice.s3{--rot:.6deg}.slice.s4{--rot:-.5deg}
+.float-chip{position:absolute;z-index:2;background:rgba(20,10,5,.72);border:1px solid rgba(255,176,32,.55);color:#ffd98a;border-radius:99px;padding:5px 13px;font-weight:800;font-size:.82rem;pointer-events:none;backdrop-filter:blur(3px);animation:chipFloat 4.5s ease-in-out infinite}
+.float-chip.c1{top:5%;right:2%}
+.float-chip.c2{top:17%;left:0;animation-delay:1.2s}
+.float-chip.c3{top:29%;right:8%;animation-delay:2.3s}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.stage.assembled.idle{animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+/* smoke + embers */
+.smoke{position:absolute;bottom:6%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);filter:blur(10px);pointer-events:none;animation:smokeUp 6s ease-in-out infinite}
+.smoke.s1{left:6%}.smoke.s2{right:6%;animation-delay:3s}
+@keyframes smokeUp{0%{transform:translateY(30px) scale(.8);opacity:0}35%{opacity:.7}100%{transform:translateY(-190px) scale(1.5);opacity:0}}
+.ember{position:absolute;bottom:0;width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px 2px rgba(255,150,40,.8);pointer-events:none;animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-340px);opacity:0}}
+.hero-cap{margin-top:14px;color:var(--muted);font-weight:700;font-size:.95rem}
+.replay-btn{margin-top:10px;background:transparent;border:1.5px solid var(--line);color:var(--amber);border-radius:99px;padding:8px 18px;font-family:inherit;font-weight:800;cursor:pointer;font-size:.92rem}
+.replay-btn:active{transform:scale(.96)}
+.hero-ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);padding:12px 0;direction:ltr}
+.mq-track{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq-track span{font-weight:900;font-size:1.05rem;color:var(--amber);padding:0 18px;white-space:nowrap}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section.block{padding:52px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 26px}
+.sec-head h2{font-size:clamp(1.6rem,5.5vw,2.3rem);font-weight:900}
+.sec-head h2 span{color:var(--fire)}
+.sec-head p{color:var(--muted);margin-top:8px}
+.kicker{color:var(--amber);font-weight:800;letter-spacing:1px;font-size:.85rem}
+
+/* ---------- menu: horizontal scroll cards ---------- */
+.menu-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 20px;scrollbar-width:thin;scrollbar-color:var(--fire) transparent}
+.menu-track::-webkit-scrollbar{height:6px}
+.menu-track::-webkit-scrollbar-thumb{background:var(--fire);border-radius:99px}
+.mcard{flex:0 0 252px;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transform-style:preserve-3d;will-change:transform;touch-action:pan-y;transition:border-color .2s}
+.mcard:hover{border-color:#6b3a14}
+.mcard .num{position:absolute;top:10px;right:12px;z-index:2;background:rgba(11,6,3,.75);border:1px solid rgba(255,176,32,.6);color:var(--amber);border-radius:99px;padding:2px 10px;font-weight:900;font-size:.85rem;backdrop-filter:blur(3px)}
+.mcard .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#241407}
+.mcard .ph img{width:100%;height:100%;object-fit:cover}
+.mcard .ph.typo{display:grid;place-items:center;background:linear-gradient(135deg,#2b1c0e,#140a05)}
+.mcard .ph.typo b{font-size:4rem;color:var(--amber);font-weight:900}
+.mcard .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,224,150,.28),transparent 62%);opacity:0;transition:opacity .25s;pointer-events:none}
+.mcard.tilting{box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.mcard.tilting .ph::after{opacity:1}
+.mcard-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mcard-body h3{font-size:1.18rem;font-weight:800}
+.mcard-body p{color:var(--muted);font-size:.95rem;flex:1}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.price{font-weight:800;color:var(--amber);font-size:.98rem}
+.add-btn{background:linear-gradient(135deg,var(--fire),var(--orange));color:#fff;border:0;border-radius:99px;padding:9px 16px;font-family:inherit;font-weight:800;cursor:pointer;font-size:.92rem;white-space:nowrap}
+.add-btn:active{transform:scale(.96)}
+.menu-nav{display:flex;gap:10px;justify-content:center;margin-top:4px}
+.menu-arrow{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--amber);font-size:1.4rem;cursor:pointer;font-family:inherit;line-height:1}
+.menu-note{margin:18px 16px 0;background:#241407;border:1px dashed #6b4a1e;border-radius:14px;padding:14px 18px;color:var(--muted);font-size:.95rem;text-align:center}
+.menu-note b{color:var(--amber)}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;overflow:hidden;min-height:70svh;display:flex;align-items:flex-end;text-align:center}
+.cta-bg{position:absolute;inset:0}
+.cta-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+.cta-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,6,3,.55) 0%,rgba(11,6,3,.25) 40%,rgba(11,6,3,.95) 92%)}
+.cta-core{position:relative;z-index:2;width:100%;max-width:720px;margin:0 auto;padding:0 20px 84px}
+.cta-core h2{font-size:clamp(2rem,8vw,3.2rem);font-weight:900;line-height:1.25;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.cta-core h2 span{color:var(--fire)}
+.cta-core p{color:#ffe9c9;font-weight:700;margin-top:10px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.cta-core .btn{margin-top:20px;font-size:1.08rem;padding:15px 32px}
+
+/* ---------- order panel ---------- */
+.order-grid{display:grid;grid-template-columns:1fr;gap:18px;align-items:start;max-width:720px;margin:0 auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.panel h3{font-size:1.2rem;font-weight:800;margin-bottom:14px}
+.cart-line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cart-line:last-child{border-bottom:0}
+.cart-line .nm{flex:1;font-weight:700}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--text);font-size:1.1rem;cursor:pointer;font-family:inherit}
+.qty b{min-width:20px;text-align:center}
+.cart-empty{color:var(--muted);text-align:center;padding:26px 0}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px;color:var(--muted)}
+.field input,.field textarea{width:100%;background:#0f0803;border:1.5px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px;font-family:inherit;font-size:1rem}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--fire)}
+.wa-note{font-size:.88rem;color:var(--muted);margin-top:10px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:34px 0 30px;background:#070302}
+.foot-grid{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between}
+.foot-grid h4{margin-bottom:10px;font-size:1.05rem}
+.foot-grid a{display:block;color:var(--muted);padding:3px 0}
+.foot-grid a:hover{color:var(--amber)}
+.credit{text-align:center;color:var(--muted2);font-size:.85rem;margin-top:28px}
+
+/* ---------- sticky bar ---------- */
+.sticky-bar{position:fixed;bottom:0;right:0;left:0;z-index:70;background:rgba(11,6,3,.96);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+.sticky-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center}
+.sticky-in .sum{flex:1;font-weight:800;min-width:0}
+.sticky-in .sum small{display:block;color:var(--muted);font-weight:600;font-size:.82rem}
+@media(max-width:520px){.sticky-in .btn{padding:11px 14px;font-size:.92rem}}
+
+/* ---------- pro layer ---------- */
+#progress{position:fixed;top:0;right:0;left:0;height:3px;z-index:96;background:linear-gradient(90deg,var(--amber),var(--fire));transform:scaleX(0);transform-origin:right center}
+.grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+#preloader{position:fixed;inset:0;z-index:100;background:#0b0603;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;transition:opacity .5s}
+#preloader.done{opacity:0;pointer-events:none}
+#preloader .pl-mark{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--fire),var(--orange));display:grid;place-items:center;font-size:2.2rem}
+#preloader .pl-name{font-weight:900;font-size:1.3rem;letter-spacing:4px}
+#preloader .pl-bar{width:160px;height:3px;background:#2b2015;border-radius:99px;overflow:hidden}
+#preloader .pl-bar i{display:block;height:100%;width:40%;background:var(--fire);border-radius:99px;animation:plslide 1s ease-in-out infinite alternate}
+@keyframes plslide{from{transform:translateX(160%)}to{transform:translateX(-160%)}}
+.cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(circle,rgba(255,107,0,.16),rgba(255,122,26,.05) 42%,transparent 68%);mix-blend-mode:screen}
+@media(pointer:coarse){.cursor-glow{display:none}}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .slice{transition:none;opacity:1;transform:none}
+  .ember,.smoke,.mq-track,.float-chip,.stage.assembled.idle{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="preloader" aria-hidden="true"><div class="pl-mark">🔥</div><div class="pl-name">TCHOCO</div><div class="pl-bar"><i></i></div></div>
+<div id="progress" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" aria-hidden="true"></div>
+<noscript><style>#preloader{display:none}</style></noscript>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top"><span class="flame">🔥</span><span>TCHOCO<small>طنجة — فاست فود</small></span></a>
+    <div class="nav-right">
+      <button class="cart-btn" id="navCart" type="button" aria-label="السلة">🛒<span class="cart-badge hide" id="cartBadge">0</span></button>
+      <a class="btn btn-fire btn-sm" href="#order">اطلب</a>
+    </div>
+  </div>
+</header>
+
+<div class="promo-strip" id="promoStrip">🔥 عرض خاص: من <b>30 نونبر</b> حتى <b>6 دجنبر 2026</b> <span class="cd-inline" id="promoCd"></span></div>
+
+<main id="top">
+
+<!-- ============ HERO: layer-by-layer build ============ -->
+<section class="hero" id="hero">
+  <div class="wrap">
+   <div class="hero-grid">
+    <div class="hero-copy">
+    <p class="hero-eyebrow">تشوكو — طنجة · مشوي على النار</p>
+    <h1>طريقة <span class="fire-word">جديدة</span><br>للأكل</h1>
+    <p class="sub">طري. <b>جريء.</b> وما يتنساش. البرغر كيتبنى طبقة بطبقة — الخبز، الصوص، الخس، الجبن، والباتي.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-fire" href="#menu">شوف المنيو</a>
+      <a class="btn btn-ghost" href="#order">اطلب دابا</a>
+    </div>
+    </div>
+    <div class="hero-visual">
+    <div class="stage" id="stage" aria-label="برغر تشوكو كيتبنى طبقة بطبقة">
+      <div class="stage-glow" aria-hidden="true"></div>
+      <div class="smoke s1" aria-hidden="true"></div>
+      <div class="smoke s2" aria-hidden="true"></div>
+      <span class="float-chip c1" aria-hidden="true">🔥 خبز طري</span>
+      <span class="float-chip c2" aria-hidden="true">صوص بيضاء</span>
+      <span class="float-chip c3" aria-hidden="true">باتي مشوي</span>
+      <div id="embers" aria-hidden="true"></div>
+      <div class="slice s0" style="--i:0"><img src="tchoco/stills/sig.jpg" alt="" decoding="async"></div>
+      <div class="slice s1" style="--i:1"><img src="tchoco/stills/sig.jpg" alt="" decoding="async"></div>
+      <div class="slice s2" style="--i:2"><img src="tchoco/stills/sig.jpg" alt="" decoding="async"></div>
+      <div class="slice s3" style="--i:3"><img src="tchoco/stills/sig.jpg" alt="" decoding="async"></div>
+      <div class="slice s4" style="--i:4"><img src="tchoco/stills/sig.jpg" alt="برغر تشوكو — الخبز، الصوص البيضاء، الخس والجبن" decoding="async"></div>
+      <div class="stage-base" aria-hidden="true"></div>
+    </div>
+    <p class="hero-cap">البرغر كيتبنى طبقة بطبقة — من فوق لتحت: خبز + صوص · خس وجبن · باتي · خبز سفلي</p>
+    <button class="replay-btn" id="replayBuild" type="button">↻ عاود البناء</button>
+    </div>
+   </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track"><span>طاكوس تندوري ✦</span><span>طاكوس بسطيلة ✦</span><span>Cheesy Volcano ✦</span><span>قنبلة دجاج 50 درهم ✦</span><span>قنبلة كفتة 55 درهم ✦</span><span>برغر ✦</span><span>بيتزا ✦</span><span>شاورما ✦</span><span>طاكوس تندوري ✦</span><span>طاكوس بسطيلة ✦</span><span>Cheesy Volcano ✦</span><span>قنبلة دجاج 50 درهم ✦</span><span>قنبلة كفتة 55 درهم ✦</span><span>برغر ✦</span><span>بيتزا ✦</span><span>شاورما ✦</span></div></div>
+
+<!-- ============ MENU ============ -->
+<section class="block" id="menu" style="padding-bottom:20px">
+  <div class="sec-head reveal">
+    <span class="kicker">المنيو</span>
+    <h2>مشوي على النار. <span>معمول باش يقطر.</span></h2>
+    <p>9 أطباق — زيد اللي عجبك فالسلة، وصيفط الطلب فـ واتساب.</p>
+  </div>
+  <div class="menu-track" id="menuTrack"></div>
+  <div class="menu-nav">
+    <button class="menu-arrow" id="menuPrev" type="button" aria-label="الأطباق اللي قبل">›</button>
+    <button class="menu-arrow" id="menuNext" type="button" aria-label="الأطباق الجاية">‹</button>
+  </div>
+  <p class="menu-note reveal">✅ <b>ثمنان مؤكدان:</b> قنبلة دجاج <b>50 درهم</b> وقنبلة كفتة <b>55 درهم</b>. باقي الأطباق مكتوبة <b>«الثمن فـ واتساب»</b> — الثمن كيتأكد معاك قبل ما يتصيفط الطلب.</p>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="cta">
+  <div class="cta-bg"><img src="tchoco/stills/grill.jpg" alt="الدجاج التندوري كيتحمّر على الغريل — النار شاعلة فكوزينة تشوكو" loading="lazy"></div>
+  <div class="cta-shade"></div>
+  <div class="cta-core reveal">
+    <h2>جيعان؟<br><span>حنا بعاد 25 دقيقة.</span></h2>
+    <p>الدجاج على الغريل دابا — طلبك كيوصل سخون حتى لباب الدار.</p>
+    <a class="btn btn-fire" href="#order">اطلب دابا ←</a>
+  </div>
+</section>
+
+<!-- ============ ORDER ============ -->
+<section class="block" id="order" style="padding-top:52px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">اطلب</span>
+      <h2>طلبك فـ <span>واتساب</span></h2>
+      <p>عمر السلة، زيد سميتك، وصيفط — الطلب كيوصل مباشرة لواتساب تشوكو على الرقم 0633847625.</p>
+    </div>
+    <div class="order-grid">
+      <div class="panel reveal">
+        <h3>السلة ديالك</h3>
+        <div id="cartBox"><p class="cart-empty">السلة خاوية — زيد شي طبق من المنيو.</p></div>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" id="clearCart" type="button">فرّغ السلة</button>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <h3>معلومات الطلب</h3>
+        <div class="field"><label for="custName">السمية (اختياري)</label><input id="custName" type="text" placeholder="مثال: محمد" autocomplete="name"></div>
+        <div class="field"><label for="custPhone">التيليفون (اختياري)</label><input id="custPhone" type="tel" placeholder="06 XX XX XX XX" autocomplete="tel" dir="ltr" style="text-align:right"></div>
+        <div class="field"><label for="custNote">ملاحظة (اختياري)</label><textarea id="custNote" rows="2" placeholder="مثال: بلا فريت، صوص زيادة…"></textarea></div>
+        <button class="btn btn-wa" id="orderBtn" type="button" style="width:100%">صيفط الطلب فـ واتساب</button>
+        <p class="wa-note">الطلب ما كيتصيفطش من الموقع مباشرة — كيتحول لواتساب، وكتأكد الثمن والتوصيل مع تشوكو قبل ما تخلص والو. الدفع عند الاستلام.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>🔥 TCHOCO — طنجة</h4>
+        <p class="muted small">طاكوس، برغر، بيتزا، شاورما.<br>طلب عبر واتساب والتوصيل متوفر.</p>
+      </div>
+      <div>
+        <h4>اطلب</h4>
+        <a href="https://wa.me/212633847625" target="_blank" rel="noopener">واتساب: 0633847625</a>
+        <a href="tel:+212633847625">تيليفون: 0633847625</a>
+      </div>
+      <div>
+        <h4>المحل</h4>
+        <a href="https://share.google/Ytwexzh5U3cTPiWxP" target="_blank" rel="noopener">الموقع على Google Maps</a>
+        <a href="#promoStrip">العرض: 30 نونبر — 6 دجنبر 2026</a>
+      </div>
+    </div>
+    <p class="credit">© 2026 TCHOCO — طنجة</p>
+  </div>
+</footer>
+
+<div class="sticky-bar">
+  <div class="sticky-in">
+    <div class="sum"><span id="barCount">السلة خاوية</span><small id="barTotal">الثمن كيتأكد فـ واتساب</small></div>
+    <a class="btn btn-ghost btn-sm" href="#menu">زيد طبق</a>
+    <button class="btn btn-wa btn-sm" id="barOrder" type="button">صيفط الطلب</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+/* ===== Tchoco Fire — menu data (verified dishes; only the two bomba prices are published) ===== */
+var WA_NUMBER = "212633847625";
+var MENU = [
+  {id:"tacos-tandoori", num:"01", name:"طاكوس تندوري", img:"tchoco/tacos-tandoori.jpg", alt:"طاكوس تندوري — دجاج تندوري وصوص الجبن", desc:"دجاج تندوري، صوص الجبن، فريت وصوص بيضاء — محمّص على الغريل."},
+  {id:"tacos-bastilla", num:"02", name:"طاكوس بسطيلة", img:"tchoco/tacos-bastilla.jpg", alt:"طاكوس بسطيلة — نودلز ثمار البحر والجبن الذايب", desc:"نودلز ثمار البحر، جبن ذايب وصوص الجبن."},
+  {id:"cheesy-volcano", num:"03", name:"Cheesy Volcano", img:"tchoco/cheesy-volcano.jpg", alt:"Cheesy Volcano — راب مغطي بالجبن الذايب", desc:"راب محشي مغطي بالجبن الذايب والبصل المقرمش."},
+  {id:"bomba-djaj", num:"04", name:"قنبلة ديال دجاج", img:"tchoco/bomba-djaj.jpg", alt:"قنبلة ديال دجاج — 50 درهم", price:50, desc:"قنبلة الدجاج الشهيرة ديال تشوكو."},
+  {id:"bomba-kefta", num:"05", name:"قنبلة كفتة", img:"tchoco/bomba-kefta.jpg", alt:"قنبلة كفتة — 55 درهم", price:55, desc:"قنبلة الكفتة — نفس الوصفة، بالكفتة."},
+  {id:"burger", num:"06", name:"برغر الدجاج المقرمش", img:null, initial:"ب", desc:"برغر دجاج مقرمش، خس، طماطم، جبن وبصل مقرمش."},
+  {id:"pizza", num:"07", name:"بيتزا", img:"tchoco/stills/menu-pizza.jpg", alt:"بيتزا — صلصة، جبن، كفتة وزيتون", desc:"بيتزا بالصلصة، الجبن، الكفتة والزيتون."},
+  {id:"shawarma", num:"08", name:"شاورما", img:null, initial:"ش", desc:"شاورما — من تخصصات تشوكو."},
+  {id:"wrap-frites", num:"09", name:"راب محمّل بالفريت", img:"tchoco/stills/menu-wrap.jpg", alt:"راب محمّل بالفريت — دجاج وفريت وصوصات", desc:"راب كبير محشي بالدجاج، الفريت والصوصات."}
+];
+
+/* ===== render menu (horizontal scroll cards) ===== */
+var track = document.getElementById("menuTrack");
+MENU.forEach(function(m){
+  var card = document.createElement("article");
+  card.className = "mcard";
+  var media = m.img
+    ? '<div class="ph"><img src="'+m.img+'" alt="'+m.alt+'" loading="lazy"></div>'
+    : '<div class="ph typo"><b>'+m.initial+'</b></div>';
+  card.innerHTML = '<span class="num">'+m.num+'</span>' + media +
+    '<div class="mcard-body"><h3>'+m.name+'</h3><p>'+m.desc+'</p>' +
+    '<div class="price-row"><span class="price">' + (m.price ? m.price + ' درهم' : 'الثمن فـ واتساب') + '</span>' +
+    '<button class="add-btn" type="button" data-add="'+m.id+'">زيد فـ الطلب +</button></div></div>';
+  track.appendChild(card);
+});
+track.addEventListener("click", function(e){
+  var b = e.target.closest("[data-add]"); if(!b) return;
+  addToCart(b.dataset.add);
+});
+document.getElementById("menuPrev").addEventListener("click", function(){ track.scrollBy({left: 280, behavior:"smooth"}); });
+document.getElementById("menuNext").addEventListener("click", function(){ track.scrollBy({left: -280, behavior:"smooth"}); });
+
+/* ===== cart (localStorage: tchoco-fire-cart) ===== */
+var KEY = "tchoco-fire-cart";
+function loadCart(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function saveCart(c){ try { localStorage.setItem(KEY, JSON.stringify(c)); } catch(e){} }
+var cart = loadCart();
+function cartCount(){ var n = 0; for (var k in cart) n += cart[k]; return n; }
+function cartSubtotal(){ var s = 0; for (var k in cart){ var m = dishById(k); if (m && m.price) s += m.price * cart[k]; } return s; }
+function addToCart(id){ cart[id] = (cart[id] || 0) + 1; saveCart(cart); renderCart(); }
+function setQty(id, q){ if (q <= 0) delete cart[id]; else cart[id] = q; saveCart(cart); renderCart(); }
+function dishById(id){ for (var i=0;i<MENU.length;i++) if (MENU[i].id === id) return MENU[i]; return null; }
+function renderCart(){
+  var box = document.getElementById("cartBox");
+  var ids = Object.keys(cart);
+  var n = cartCount(), sub = cartSubtotal();
+  document.getElementById("barCount").textContent = n === 0 ? "السلة خاوية" : "السلة: " + n + (n === 1 ? " طبق" : " أطباق");
+  document.getElementById("barTotal").textContent = sub > 0 ? "المجموع: " + sub + " درهم" : "الثمن كيتأكد فـ واتساب";
+  var badge = document.getElementById("cartBadge");
+  badge.textContent = n;
+  badge.classList.toggle("hide", n === 0);
+  if (ids.length === 0){
+    box.innerHTML = '<p class="cart-empty">السلة خاوية — زيد شي طبق من المنيو.</p>';
+    return;
+  }
+  box.innerHTML = "";
+  ids.forEach(function(id){
+    var m = dishById(id); if(!m) return;
+    var row = document.createElement("div");
+    row.className = "cart-line";
+    var linePrice = m.price ? (m.price * cart[id]) + ' درهم' : 'الثمن فـ واتساب';
+    row.innerHTML = '<span class="nm">'+m.name+'</span>' +
+      '<span class="qty"><button type="button" data-dec="'+id+'" aria-label="نقص">−</button><b>'+cart[id]+'</b><button type="button" data-inc="'+id+'" aria-label="زيد">+</button></span>' +
+      '<span class="price">' + linePrice + '</span>';
+    box.appendChild(row);
+  });
+  var hasUnpriced = ids.some(function(id){ var m = dishById(id); return !(m && m.price); });
+  var info = document.createElement("p");
+  info.className = "wa-note";
+  info.textContent = sub > 0
+    ? "المجموع المؤكد: " + sub + " درهم" + (hasUnpriced ? " — وباقي الأطباق الثمن كيتأكد فـ واتساب." : ".")
+    : "المجموع غادي يتأكد معاك فـ واتساب — ما كاين حتى ثمن مخترع.";
+  box.appendChild(info);
+}
+document.getElementById("cartBox").addEventListener("click", function(e){
+  var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
+  if (inc) setQty(inc.dataset.inc, (cart[inc.dataset.inc]||0) + 1);
+  if (dec) setQty(dec.dataset.dec, (cart[dec.dataset.dec]||0) - 1);
+});
+document.getElementById("clearCart").addEventListener("click", function(){ cart = {}; saveCart(cart); renderCart(); });
+renderCart();
+
+/* ===== WhatsApp order ===== */
+function buildOrderUrl(){
+  var ids = Object.keys(cart);
+  var lines = ["سلام Tchoco، بغيت نطلب:"];
+  if (ids.length === 0){
+    lines.push("— (ما ختاريت حتى طبق من الموقع، بغيت نعرف المنيو والأثمنة)");
+  } else {
+    ids.forEach(function(id){
+      var m = dishById(id);
+      lines.push("• " + m.name + " × " + cart[id] + (m.price ? " — " + (m.price * cart[id]) + " درهم" : " (الثمن فـ واتساب)"));
+    });
+  }
+  var name = document.getElementById("custName").value.trim();
+  var phone = document.getElementById("custPhone").value.trim();
+  var note = document.getElementById("custNote").value.trim();
+  if (name) lines.push("السمية: " + name);
+  if (phone) lines.push("التيليفون: " + phone);
+  if (note) lines.push("ملاحظة: " + note);
+  lines.push("الثمن والتوصيل: بغيت نتأكد معاكم.");
+  return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+}
+function sendOrder(){ window.open(buildOrderUrl(), "_blank"); }
+document.getElementById("orderBtn").addEventListener("click", sendOrder);
+document.getElementById("barOrder").addEventListener("click", function(){
+  if (cartCount() === 0){
+    document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+  } else {
+    sendOrder();
+  }
+});
+document.getElementById("navCart").addEventListener("click", function(){
+  document.getElementById("order").scrollIntoView({behavior:"smooth"});
+});
+
+/* ===== promo countdown → 6 Dec 2026 23:59:59 (Casablanca) ===== */
+var END = new Date("2026-12-06T23:59:59+01:00").getTime();
+function pad(n){ return String(n).padStart(2, "0"); }
+function tick(){
+  var el = document.getElementById("promoCd");
+  var diff = END - Date.now();
+  if (diff <= 0){ el.textContent = "— انتهى العرض، المنيو كامل باقي خدام"; return; }
+  var d = Math.floor(diff / 86400000);
+  var h = Math.floor(diff % 86400000 / 3600000);
+  var m = Math.floor(diff % 3600000 / 60000);
+  el.textContent = "— باقي " + d + " يوم و " + pad(h) + ":" + pad(m);
+}
+tick();
+setInterval(tick, 30000);
+
+/* ===== hero layer build: assemble on view + replay ===== */
+var stage = document.getElementById("stage");
+function assemble(){
+  stage.classList.remove("assembled", "idle");
+  stage.classList.add("resetting");
+  void stage.offsetWidth;
+  stage.classList.remove("resetting");
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ stage.classList.add("assembled"); });
+  });
+  clearTimeout(window.__idleT);
+  window.__idleT = setTimeout(function(){ stage.classList.add("idle"); }, 1400);
+}
+document.getElementById("replayBuild").addEventListener("click", assemble);
+if ("IntersectionObserver" in window) {
+  var ho = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if (en.isIntersecting){ assemble(); ho.disconnect(); } });
+  }, {threshold: .3});
+  ho.observe(stage);
+} else {
+  assemble();
+}
+/* embers: rising fire particles */
+(function(){
+  var box = document.getElementById("embers");
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !box) return;
+  for (var i = 0; i < 18; i++) {
+    var s = document.createElement("span");
+    s.className = "ember";
+    var size = 3 + Math.random() * 4;
+    s.style.left = (8 + Math.random() * 84) + "%";
+    s.style.width = size + "px";
+    s.style.height = size + "px";
+    s.style.animationDuration = (3.5 + Math.random() * 3.5) + "s";
+    s.style.animationDelay = (Math.random() * 5) + "s";
+    box.appendChild(s);
+  }
+})();
+
+/* ===== reveal on scroll (safety: everything shows after 2.5s) ===== */
+document.documentElement.classList.add("js");
+setTimeout(function(){ document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); }); }, 2500);
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+}, {threshold: 0.12});
+document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+/* ===== pro layer: preloader, Lenis, progress, card tilt, gyro, cursor glow ===== */
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var pre = document.getElementById("preloader");
+  function hidePre(){ if (pre) pre.classList.add("done"); }
+  window.addEventListener("load", hidePre);
+  setTimeout(hidePre, 2200);
+  /* Lenis smooth scroll */
+  var lenis = null;
+  try {
+    if (window.Lenis && !reduced) {
+      lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
+      window.__lenis = lenis;
+      if (window.gsap && window.ScrollTrigger) {
+        try { gsap.registerPlugin(ScrollTrigger); lenis.on("scroll", ScrollTrigger.update); } catch(e){}
+      }
+      if (window.gsap) {
+        gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        var rafLoop = function(t){ lenis.raf(t); requestAnimationFrame(rafLoop); };
+        requestAnimationFrame(rafLoop);
+      }
+    }
+  } catch(e){ lenis = null; }
+  /* anchor scrolling via Lenis when available */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var id = a.getAttribute("href");
+      if (id && id.length > 1) {
+        var el = document.querySelector(id);
+        if (el) { e.preventDefault(); if (lenis) lenis.scrollTo(el, {duration: 1.4}); else el.scrollIntoView({behavior:"smooth"}); }
+      }
+    });
+  });
+  /* progress bar */
+  var prog = document.getElementById("progress");
+  function setProg(p){ if (prog) prog.style.transform = "scaleX(" + p + ")"; }
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to("#progress", { scaleX: 1, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: .3 } });
+  } else {
+    var onScrollProg = function(){ var h = document.documentElement; var max = h.scrollHeight - h.clientHeight; setProg(max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0); };
+    window.addEventListener("scroll", onScrollProg, {passive:true}); onScrollProg();
+  }
+  /* card tilt + gold shine — fine-pointer hover, touch tap/drag, demo tilt on first view */
+  (function(){
+    if (reduced) return;
+    var trackEl = document.getElementById("menuTrack");
+    function tiltAt(card, x, y){
+      var r = card.getBoundingClientRect();
+      var px = Math.max(0, Math.min(1, (x - r.left) / r.width));
+      var py = Math.max(0, Math.min(1, (y - r.top) / r.height));
+      card.style.transform = "perspective(900px) rotateX(" + ((.5 - py) * 7).toFixed(1) + "deg) rotateY(" + ((px - .5) * 9).toFixed(1) + "deg) translateY(-3px)";
+      card.style.setProperty("--gx", (px * 100).toFixed(0) + "%");
+      card.style.setProperty("--gy", (py * 100).toFixed(0) + "%");
+      card.classList.add("tilting");
+    }
+    function resetCard(card){ if (card){ card.style.transform = ""; card.classList.remove("tilting"); } }
+    if (window.matchMedia("(pointer: fine)").matches) {
+      trackEl.addEventListener("pointermove", function(e){
+        if (e.pointerType !== "mouse") return;
+        var card = e.target.closest(".mcard"); if (!card) return;
+        tiltAt(card, e.clientX, e.clientY);
+      });
+      trackEl.addEventListener("pointerout", function(e){
+        var card = e.target.closest(".mcard");
+        if (card && !card.contains(e.relatedTarget)) resetCard(card);
+      });
+    }
+    var tCard = null, tPid = null;
+    trackEl.addEventListener("pointerdown", function(e){
+      if (e.pointerType === "mouse") return;
+      var card = e.target.closest(".mcard"); if (!card) return;
+      tCard = card; tPid = e.pointerId; window.__cardTouched = true;
+      tiltAt(card, e.clientX, e.clientY);
+    });
+    trackEl.addEventListener("pointermove", function(e){
+      if (!tCard || e.pointerId !== tPid) return;
+      tiltAt(tCard, e.clientX, e.clientY);
+    });
+    function endCardTouch(e){
+      if (e && e.pointerId !== tPid) return;
+      var c = tCard; tCard = null; tPid = null;
+      setTimeout(function(){ resetCard(c); }, 250);
+    }
+    trackEl.addEventListener("pointerup", endCardTouch);
+    trackEl.addEventListener("pointercancel", endCardTouch);
+    /* one-time demo tilt when a card first scrolls into view (coarse pointers only) */
+    if (window.matchMedia("(pointer: coarse)").matches && "IntersectionObserver" in window) {
+      var shown = [];
+      var cio = new IntersectionObserver(function(es){
+        es.forEach(function(en){
+          if (!en.isIntersecting || shown.indexOf(en.target) !== -1 || window.__cardTouched) return;
+          shown.push(en.target);
+          var card = en.target;
+          card.classList.add("tilting");
+          card.style.transform = "perspective(900px) rotateX(-4deg) rotateY(6deg)";
+          card.style.setProperty("--gx", "65%"); card.style.setProperty("--gy", "35%");
+          setTimeout(function(){ card.style.transform = ""; card.classList.remove("tilting"); }, 700);
+        });
+      }, {threshold: .5});
+      document.querySelectorAll("#menuTrack .mcard").forEach(function(c){ cio.observe(c); });
+    }
+  })();
+  /* gyroscope: phone tilt moves the hero stage */
+  (function(){
+    if (reduced || !("DeviceOrientationEvent" in window)) return;
+    var stageEl = document.getElementById("stage");
+    function onOrient(e){
+      if (e.gamma == null || e.beta == null) return;
+      var y = Math.max(-6, Math.min(6, e.gamma * 0.3));
+      var x = Math.max(-4, Math.min(4, (e.beta - 45) * 0.2));
+      stageEl.style.transform = "perspective(1000px) rotateY(" + y.toFixed(2) + "deg) rotateX(" + x.toFixed(2) + "deg)";
+    }
+    if (typeof DeviceOrientationEvent.requestPermission === "function") {
+      window.addEventListener("pointerdown", function askGyro(){
+        try { DeviceOrientationEvent.requestPermission().then(function(s){ if (s === "granted") addEventListener("deviceorientation", onOrient); }).catch(function(){}); } catch(_){}
+      }, {once:true});
+    } else {
+      addEventListener("deviceorientation", onOrient);
+    }
+  })();
+  /* gold cursor glow (fine pointers only) */
+  if (window.matchMedia("(pointer: fine)").matches && !reduced) {
+    var glow = document.querySelector(".cursor-glow");
+    if (glow) {
+      if (window.gsap) {
+        var cgx = gsap.quickTo(glow, "x", {duration:.9, ease:"expo.out"});
+        var cgy = gsap.quickTo(glow, "y", {duration:.9, ease:"expo.out"});
+        window.addEventListener("mousemove", function(e){
+          gsap.to(glow, {opacity:1, duration:.5, overwrite:"auto"});
+          cgx(e.clientX); cgy(e.clientY);
+        });
+      } else {
+        var gtx = 0, gty = 0, gcx = 0, gcy = 0, gInit = false;
+        window.addEventListener("mousemove", function(e){
+          gtx = e.clientX; gty = e.clientY; glow.style.opacity = 1;
+          if (!gInit){ gInit = true; gcx = gtx; gcy = gty; }
+        });
+        (function glowLoop(){
+          gcx += (gtx - gcx) * .08; gcy += (gty - gcy) * .08;
+          glow.style.transform = "translate(" + gcx + "px," + gcy + "px)";
+          requestAnimationFrame(glowLoop);
+        })();
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>
