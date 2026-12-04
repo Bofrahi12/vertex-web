@@ -566,8 +566,8 @@ body[data-theme="day"] #grain{opacity:.035}
 .vdot:hover{border-color:#e10600}
 .vrow-fav{position:absolute;top:16px;right:6px;z-index:4;background:transparent;border:0;color:rgba(255,255,255,.45);font-size:22px;line-height:1;padding:8px;cursor:pointer}
 .vrow-fav.on{color:#e10600}
-.neon-photo{position:relative}
-.neon-photo img{width:100%;display:block;border-radius:14px;position:relative;z-index:2}
+.neon-photo{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:14px}
+.neon-photo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:14px;position:relative;z-index:2}
 .neon-ring{position:absolute;left:7%;right:7%;bottom:3%;height:20px;z-index:3;pointer-events:none;border-radius:50%;border:2px solid rgba(255,30,55,.9);filter:blur(1px);box-shadow:0 0 18px 4px rgba(255,0,40,.55),0 0 46px 12px rgba(255,0,40,.28)}
 .neon-glow{position:absolute;left:12%;right:12%;bottom:0;height:46px;z-index:3;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,0,40,.5),transparent 70%);filter:blur(8px)}
 .vrow-r{display:flex;flex-direction:column;gap:14px}
@@ -641,7 +641,7 @@ body.sc-open{overflow:hidden}
 .sc-model-photo{margin-top:22px;background:radial-gradient(120% 90% at 50% 0%,rgba(225,6,0,.30),rgba(20,2,4,.92) 62%),repeating-linear-gradient(90deg,rgba(225,6,0,.13) 0 2px,transparent 2px 26px);border:1px solid rgba(225,6,0,.38);border-radius:20px;padding:26px 14px 0;overflow:hidden}
 .sc-model-photo .neon-photo img{border-radius:12px}
 .sc-reflect{transform:scaleY(-1);opacity:.26;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 70%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 70%);margin-top:-2px;max-height:120px;overflow:hidden}
-.sc-reflect img{width:100%;display:block;border-radius:12px}
+.sc-reflect img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px}
 .sc-model-more{margin-top:18px}
 .sc-video{margin-top:40px}
 .sc-video a{display:flex;gap:16px;align-items:center;background:#0d0e12;border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:14px;text-decoration:none;color:#f2f3f5}
@@ -703,6 +703,11 @@ body.sc-open{overflow:hidden}
   .sc-hero-ctas .btn,.sc-cta-btns .btn{flex:1 1 100%;justify-content:center}
   .sc-thumb{width:96px}
   .var-c .sc-thumb{width:132px}
+  /* v7.6: mobile showcase hero — landscape 16/10 photo, text below (no giant tall photo) */
+  .sc-hero-wrap{aspect-ratio:16/10}
+  .var-a .sc-hero-wrap,.var-b .sc-hero-wrap,.var-c .sc-hero-wrap,.var-d .sc-hero-wrap{aspect-ratio:16/10}
+  .sc-hero-wrap::after{display:none}
+  .sc-hero-txt{position:static;padding:18px 18px 6px}
 }
 
 /* ---------- DAY THEME — rows/trust stay light, showcase stays cinematic dark ---------- */body[data-theme="day"] .vrow{background:transparent}
