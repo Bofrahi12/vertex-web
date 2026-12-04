@@ -361,6 +361,7 @@ footer a{color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 .pack-pick select{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line2);border-radius:12px;padding:14px 34px 14px 12px;font:inherit;font-weight:700;font-size:14px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a7adb8' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 .pack-pick select:focus{outline:2px solid var(--red);outline-offset:1px}
 .pack-prev{margin-top:14px;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#0d0e12;position:relative}
+.pack-prev:empty{display:none} /* v7.9.1: empty Pack preview must not leave a giant black void */
 .pack-prev img{width:100%;height:100%;object-fit:cover}
 .pack-prev .pp-none{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:16px}
 .pack-name{margin-top:12px;font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:-.01em}
@@ -544,7 +545,8 @@ body[data-theme="day"] #grain{opacity:.035}
 .rv-safe .rv{opacity:1 !important;transform:none !important}
 .stage3d-tag{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px 18px;pointer-events:none}
 .stage3d-tag>span:first-child{font-weight:900;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.8)}
-@media(min-width:861px){.mhero-photo{aspect-ratio:16/10;max-height:62svh}.mhero-txt{padding:34px 0 8px;max-width:1240px;margin:0 auto}}
+@media(min-width:861px){.mhero-photo{aspect-ratio:16/10}/* v7.9.1: NO max-height here — with aspect-ratio set it shrinks the
+   WIDTH (62svh at 1280x800 = 794px photo + black void on the right) */.mhero-txt{padding:34px 0 8px;max-width:1240px;margin:0 auto}}
 
 /* ---------- Moon rows : featured vehicles ---------- */
 .vrows{display:flex;flex-direction:column;border-top:1px solid var(--line)}

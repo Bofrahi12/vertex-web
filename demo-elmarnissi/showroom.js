@@ -214,6 +214,15 @@ export async function initShowroom(canvas, opts = {}) {
       }, reject);
     });
     glProgress(100, 'Modèle prêt');
+    /* v7.9.1: hard fallback — the loading overlay must never stick
+       at 100%: if the first frame has not painted within 6s of the
+       model loading (slow decode, visibility gate, or a render
+       error on this machine), hide the overlay and show the real
+       fallback photo. A later first frame still wins via gl-live. */
+    setTimeout(function () {
+      if (disposed || wrap.classList.contains('gl-live')) return;
+      wrap.classList.add('gl-photo'); glDone();
+    }, 6000);
   } catch (e) {
     glDone();
     throw e;
@@ -416,7 +425,12 @@ export async function initShowroom(canvas, opts = {}) {
       under.intensity = baseUnder + (reducedMotion ? 0 : Math.sin(t * 1.8) * 2);
       exhaust.intensity = 0;
     }
-    renderer.render(scene, camera);
+    try { renderer.render(scene, camera); } catch (err) {
+      /* v7.9.1: a render error on this machine must not freeze the
+         overlay at 100% — fall back to the real photo and stop. */
+      if (!wrap.classList.contains('gl-live')) { wrap.classList.add('gl-photo'); glDone(); }
+      disposed = true; return;
+    }
     // first painted frame: hide the poster photo underneath + loading overlay
     if (!wrap.classList.contains('gl-live')) { wrap.classList.add('gl-live'); glDone(); }
   }
