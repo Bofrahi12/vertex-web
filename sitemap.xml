@@ -106,4 +106,34 @@
   <url><loc>https://vertex-web-tanger.onrender.com/terms.html</loc></url>
 <url><loc>https://vertex-web-tanger.onrender.com/audit-site-gratuit.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://vertex-web-tanger.onrender.com/modeles.html</loc></url>
+  <url>
+    <loc>https://bofrahi12.github.io/vertex-web/lamine-yamal/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bofrahi12.github.io/vertex-web/lamine-yamal/en/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bofrahi12.github.io/vertex-web/lamine-yamal/fr/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bofrahi12.github.io/vertex-web/lamine-yamal/es/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bofrahi12.github.io/vertex-web/lamine-yamal/pt/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

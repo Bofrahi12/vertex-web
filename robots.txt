@@ -30,4 +30,5 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://vertex-web-tanger.onrender.com/sitemap.xml
+Sitemap: https://bofrahi12.github.io/vertex-web/lamine-yamal/sitemap.xml
 # AI-readable summary: https://vertex-web-tanger.onrender.com/llms.txt
