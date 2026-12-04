@@ -189,11 +189,35 @@ export async function initShowroom(canvas, opts = {}) {
   /* ---------- the car ---------- */
   const carGroup = new THREE.Group();
   scene.add(carGroup);
-  const loader = new GLTFLoader();
-  const draco = new DRACOLoader();
+  /* v7.7: REAL load % — LoadingManager + byte progress on the GLB (never a
+     fake timer). Drives the [data-gl-loading] overlay inside the stage. */
+  const glLoading = wrap.querySelector('[data-gl-loading]');
+  const glPct = glLoading ? glLoading.querySelector('b') : null;
+  function glProgress(p, label) {
+    if (!glLoading) return;
+    p = Math.max(0, Math.min(100, Math.round(p)));
+    if (glPct) glPct.textContent = p + '%';
+    glLoading.style.setProperty('--lp', p + '%');
+    if (label) { const s = glLoading.querySelector('span'); if (s) s.textContent = label; }
+  }
+  function glDone() { if (glLoading) glLoading.style.display = 'none'; }
+  const manager = new THREE.LoadingManager();
+  const loader = new GLTFLoader(manager);
+  const draco = new DRACOLoader(manager);
   draco.setDecoderPath('gl/draco/');
   loader.setDRACOLoader(draco);
-  const gltf = await loader.loadAsync(opts.glb || 'gl/ferrari.glb');
+  let gltf;
+  try {
+    gltf = await new Promise(function (resolve, reject) {
+      loader.load(opts.glb || 'gl/ferrari.glb', resolve, function (xhr) {
+        if (xhr && xhr.total > 0) glProgress(xhr.loaded / xhr.total * 100);
+      }, reject);
+    });
+    glProgress(100, 'Modèle prêt');
+  } catch (e) {
+    glDone();
+    throw e;
+  }
   const car = gltf.scene;
   // normalize: center + scale to ~4.6 units long
   const box = new THREE.Box3().setFromObject(car);
@@ -217,6 +241,7 @@ export async function initShowroom(canvas, opts = {}) {
   const D2R = Math.PI / 180;
   let targetP = 0, curP = 0;
   let dragYaw = 0, dragVel = 0, dragging = false, lastX = 0, idleT = 0;
+  let zoomF = 1; // v7.7 zoom (0.6..1.7) — ctrl+wheel, pinch, +/- buttons
   let visible = true, disposed = false;
 
   function camPose(p) {
@@ -243,6 +268,40 @@ export async function initShowroom(canvas, opts = {}) {
   const endDrag = () => { dragging = false; };
   el.addEventListener('pointerup', endDrag);
   el.addEventListener('pointercancel', endDrag);
+
+  /* v7.7: zoom — ctrl+wheel (trackpad pinch), two-finger pinch, +/- buttons.
+     Plain wheel keeps scrolling the page (never hijacked). */
+  function zoomStep(f) { zoomF = Math.max(0.6, Math.min(1.7, zoomF * f)); }
+  wrap.querySelectorAll('[data-gl-zoom]').forEach(function (b) {
+    b.addEventListener('click', function () { zoomStep(b.dataset.glZoom === 'in' ? 0.87 : 1.15); });
+  });
+  el.addEventListener('wheel', function (e) {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    zoomStep(e.deltaY > 0 ? 1.07 : 0.93);
+  }, { passive: false });
+  const pinchPts = new Map();
+  let pinchD = 0, pinchZ = 1;
+  el.addEventListener('pointerdown', function (e) {
+    pinchPts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinchPts.size === 2) {
+      const pts = Array.from(pinchPts.values());
+      pinchD = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      pinchZ = zoomF;
+    }
+  });
+  el.addEventListener('pointermove', function (e) {
+    if (!pinchPts.has(e.pointerId)) return;
+    pinchPts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinchPts.size === 2 && pinchD > 0) {
+      const pts = Array.from(pinchPts.values());
+      const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      zoomF = Math.max(0.6, Math.min(1.7, pinchZ * (d / pinchD)));
+    }
+  });
+  const endPinch = function (e) { pinchPts.delete(e.pointerId); };
+  el.addEventListener('pointerup', endPinch);
+  el.addEventListener('pointercancel', endPinch);
 
   const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.02 });
   io.observe(canvas);
@@ -319,7 +378,7 @@ export async function initShowroom(canvas, opts = {}) {
        the right of the frame (and slightly smaller) instead of sitting
        behind the headline. Compact stage has no text: keep it centred. */
     const deskHero = (mode !== 'compact' && !portrait);
-    const dist = (portrait ? pose.d * (mode === 'compact' ? 1.30 : 1.45) : pose.d * (deskHero ? 1.12 : 1)) * dolly;
+    const dist = (portrait ? pose.d * (mode === 'compact' ? 1.30 : 1.45) : pose.d * (deskHero ? 1.12 : 1)) * dolly * zoomF;
     const lookY = portrait ? (mode === 'compact' ? -0.6 : -3.0) : 0.85;
     const camH = portrait ? pose.h + (mode === 'compact' ? 0 : 0.35) : pose.h;
     camera.position.set(
@@ -357,8 +416,8 @@ export async function initShowroom(canvas, opts = {}) {
       exhaust.intensity = 0;
     }
     renderer.render(scene, camera);
-    // first painted frame: hide the poster photo underneath
-    if (!wrap.classList.contains('gl-live')) wrap.classList.add('gl-live');
+    // first painted frame: hide the poster photo underneath + loading overlay
+    if (!wrap.classList.contains('gl-live')) { wrap.classList.add('gl-live'); glDone(); }
   }
   frame();
 
