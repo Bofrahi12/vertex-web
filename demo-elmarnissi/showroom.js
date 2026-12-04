@@ -356,8 +356,9 @@ export async function initShowroom(canvas, opts = {}) {
     if (!visible || document.hidden) return;
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
-    // smooth scroll progress
-    curP += (targetP - curP) * 0.08;
+    // smooth scroll progress (v7.9: 0.16 — camera tracks the wheel ~2x faster;
+    // the old 0.08 stacked a second lag on top of Lenis)
+    curP += (targetP - curP) * 0.16;
     // idle motion: compact mode turntables slowly; hero sways gently
     // (±7°) so the heroic angle never drifts away — scroll + drag do the orbiting
     if (!dragging) {

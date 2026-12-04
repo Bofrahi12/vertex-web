@@ -74,9 +74,9 @@ h2.big .stroke{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85)
 h2.big .rd{color:var(--red2)}
 .sub{color:var(--mut);font-size:clamp(15px,2.6vw,17.5px);max-width:640px}
 .sec{padding:clamp(64px,9vw,110px) 0}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .rv.in{opacity:1;transform:none}
-.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+.rv.d1{transition-delay:.05s}.rv.d2{transition-delay:.10s}.rv.d3{transition-delay:.15s}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#grain{animation:none}}
 
 /* ---------- 3D stage ---------- */
@@ -117,7 +117,7 @@ h2.big .rd{color:var(--red2)}
   border:1.5px solid rgba(255,255,255,.45);border-radius:99px;display:flex;justify-content:center;padding-top:7px}
 .scroll-cue i{width:3px;height:9px;border-radius:99px;background:#fff;animation:cue 1.8s infinite}
 @keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
-.stage-tall{height:520vh}
+.stage-tall{height:400vh}
 .stage-tall.compact{height:auto}
 .stage-tall.compact .stage-pin{position:relative;height:72svh;min-height:520px}
 /* v4 fix (parent QA): the compact hero headline overlapped the 3D car at 390px —
@@ -847,7 +847,7 @@ h2.big{letter-spacing:-.03em}
 .sc-interior{margin:56px 0}
 .sc-interior-photo img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);display:block}
 .sc-interior p{margin-top:16px;color:var(--mut);font-size:15px;line-height:1.7}
-.srv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.srv{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease}
 .srv.in{opacity:1;transform:none}
 .showcase.srv-safe .srv{opacity:1 !important;transform:none !important}
 .sc-prevnext{display:flex;gap:10px;justify-content:space-between;margin:64px 0 10px;flex-wrap:wrap}
@@ -1066,9 +1066,9 @@ header.scrolled .hwrap{padding:9px 18px}
 #mnav.open a:nth-child(7){transition-delay:.3s}
 
 /* --- word-split text reveal + image reveal (JS-only: html.js gate) --- */
-html.js .wrev .w{display:inline-block;opacity:0;transform:translateY(.55em);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+html.js .wrev .w{display:inline-block;opacity:0;transform:translateY(.55em);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
 html.js .wrev.in .w{opacity:1;transform:none}
-html.js .img-rev{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.22,1,.36,1)}
+html.js .img-rev{clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.22,1,.36,1)}
 html.js .img-rev.in{clip-path:inset(0 0 0 0)}
 .srv{transition-delay:var(--sd,0s)}
 [data-plx]{will-change:transform}

@@ -41,7 +41,10 @@
   var lenis = null;
   try {
     if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+      /* v7.9 scroll-feel: snappier wheel (lerp .14, wheel x1.15); touch stays
+         native (syncTouch false — Lenis 1.1.14 has no smoothTouch; native
+         momentum wins on phones). Reduced motion = no Lenis at all. */
+      lenis = new Lenis({ lerp: 0.14, smoothWheel: true, wheelMultiplier: 1.15, syncTouch: false });
       window.__lenis = lenis; /* exposed for QA / deep-links */
       var rafL = function (t) { lenis.raf(t); requestAnimationFrame(rafL); };
       requestAnimationFrame(rafL);
@@ -413,7 +416,7 @@
               if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
               var sp = document.createElement('span');
               sp.className = 'w'; sp.textContent = part;
-              sp.style.transitionDelay = (idx++ * 55) + 'ms';
+              sp.style.transitionDelay = (idx++ * 35) + 'ms';
               frag.appendChild(sp);
             });
             node.replaceChild(frag, ch);
@@ -431,7 +434,7 @@
 
   /* staggered groups: children get --sd delays */
   $$('[data-stagger]').forEach(function (c) {
-    Array.prototype.forEach.call(c.children, function (ch, i) { ch.style.setProperty('--sd', (i * 70) + 'ms'); });
+    Array.prototype.forEach.call(c.children, function (ch, i) { ch.style.setProperty('--sd', (i * 45) + 'ms'); });
   });
 
   /* light parallax on main photos (desktop, no reduced motion) */
