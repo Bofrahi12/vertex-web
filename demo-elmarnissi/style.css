@@ -929,3 +929,59 @@ body[data-theme="day"] .sc-cta{background:#fffdf8}
 body[data-theme="day"] .var-d{background:#f1ede6}
 body[data-theme="day"] .model{background:rgba(241,237,230,.75);color:#17140f}
 body[data-theme="day"] .model.on{background:rgba(23,20,15,.85);color:#fff}
+
+/* ================= v7.2 — DECOR RE-ANCHOR ================= */
+/* v7.2 (user order 2026-12-04 — voice call + phone screenshot): click a car
+   -> the showcase hero plays a CINEMATIC PRESENTATION built ONLY from that
+   car's 5 real photos (no 3D model, no AI): slow Ken Burns camera moves,
+   crossfade orbit through the real angles, warm lights sweep, door-style
+   wipe into the real interior photo. Same 5-beat structure for all 12 cars.
+   Transform/opacity/clip-path only; reduced-motion skips it entirely;
+   the sequence never blocks the page (v6-blackfix + showcase 2.5s net
+   intact). COLOUR: unchanged — the v7.1 palette as the user confirmed on
+   his screenshot (dark + red Collection cards stay exactly as-is). */
+.sc-hero-wrap .sc-rv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;z-index:1}
+.sc-hero-wrap .sc-rv-img.on{opacity:1;animation:rvkb 8s ease forwards}
+.sc-hero-wrap .sc-rv-img.on.alt{animation-name:rvkb-alt}
+@keyframes rvkb{from{transform:scale(1.03) translateX(0)}to{transform:scale(1.1) translateX(-1.6%)}}
+@keyframes rvkb-alt{from{transform:scale(1.03) translateX(0)}to{transform:scale(1.1) translateX(1.6%)}}
+.sc-hero-wrap .sc-rv-img.door{opacity:1;clip-path:inset(0 100% 0 0);transition:clip-path 1.15s cubic-bezier(.22,1,.36,1)}
+.sc-hero-wrap .sc-rv-img.door.open{clip-path:inset(0 0 0 0)}
+.sc-lights{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(58% 42% at 32% 58%,rgba(255,216,140,.55),rgba(255,190,90,.20) 46%,transparent 72%)}
+.sc-lights.on{animation:lightsweep 1.7s ease forwards}
+@keyframes lightsweep{0%{opacity:0;transform:translateX(-14%)}30%{opacity:1}100%{opacity:0;transform:translateX(14%)}}
+.sc-replay{margin-top:12px;align-self:flex-start}
+@media (prefers-reduced-motion:reduce){
+  .sc-hero-wrap .sc-rv-img,.sc-hero-wrap .sc-rv-img.on{animation:none;transition:none}
+  .sc-hero-wrap .sc-rv-img.door{transition:none}
+  .sc-lights.on{animation:none}
+  .sc-replay{display:none}
+}
+
+/* ================= v7.2 — CINEMATIC PRESENTATION ================= */
+/* v7.2 (user order 2026-12-04 — voice call + phone screenshot): click a car
+   -> the showcase hero plays a CINEMATIC PRESENTATION built ONLY from that
+   car's 5 real photos (no 3D model, no AI): slow Ken Burns camera moves,
+   crossfade orbit through the real angles, warm lights sweep, door-style
+   wipe into the real interior photo. Same 5-beat structure for all 12 cars.
+   Transform/opacity/clip-path only; reduced-motion skips it entirely;
+   the sequence never blocks the page (v6-blackfix + showcase 2.5s net
+   intact). COLOUR: unchanged — the v7.1 palette as the user confirmed on
+   his screenshot (dark + red Collection cards stay exactly as-is). */
+.sc-hero-wrap .sc-rv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease;z-index:1}
+.sc-hero-wrap .sc-rv-img.on{opacity:1;animation:rvkb 8s ease forwards}
+.sc-hero-wrap .sc-rv-img.on.alt{animation-name:rvkb-alt}
+@keyframes rvkb{from{transform:scale(1.03) translateX(0)}to{transform:scale(1.1) translateX(-1.6%)}}
+@keyframes rvkb-alt{from{transform:scale(1.03) translateX(0)}to{transform:scale(1.1) translateX(1.6%)}}
+.sc-hero-wrap .sc-rv-img.door{opacity:1;clip-path:inset(0 100% 0 0);transition:clip-path 1.15s cubic-bezier(.22,1,.36,1)}
+.sc-hero-wrap .sc-rv-img.door.open{clip-path:inset(0 0 0 0)}
+.sc-lights{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(58% 42% at 32% 58%,rgba(255,216,140,.55),rgba(255,190,90,.20) 46%,transparent 72%)}
+.sc-lights.on{animation:lightsweep 1.7s ease forwards}
+@keyframes lightsweep{0%{opacity:0;transform:translateX(-14%)}30%{opacity:1}100%{opacity:0;transform:translateX(14%)}}
+.sc-replay{margin-top:12px;align-self:flex-start}
+@media (prefers-reduced-motion:reduce){
+  .sc-hero-wrap .sc-rv-img,.sc-hero-wrap .sc-rv-img.on{animation:none;transition:none}
+  .sc-hero-wrap .sc-rv-img.door{transition:none}
+  .sc-lights.on{animation:none}
+  .sc-replay{display:none}
+}
