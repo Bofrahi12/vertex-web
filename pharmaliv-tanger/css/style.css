@@ -417,3 +417,33 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible,input:focus-visible,sel
 /* Garde du jour — strip "today in this quartier" (regen-garde.py, 2026-11-12) */
 .garde-today-quartier{background:#eef7ee;border-right:4px solid #1d7a3d;padding:.8rem 1rem;border-radius:8px;margin:1rem 0}
 .garde-verif{color:#1d7a3d;font-weight:700}
+
+/* PharmaLiv 24 v2 — order tracker, availability note, partner block, chronic renewal (2026-12-05) */
+.avail-note{background:#eef7ee;border:1.5px solid #bfe0d5;border-right:4px solid var(--teal-2);border-radius:14px;padding:.85rem 1rem;font-size:.95rem;line-height:1.7;margin-bottom:1rem}
+.avail-note strong{color:var(--teal-dark)}
+.tracker-band{background:#fff}
+.tracker-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:1.4rem;box-shadow:var(--sh)}
+.trk-head{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:baseline;margin-bottom:1rem}
+.trk-head strong{font-size:1.1rem}
+.trk-meta{color:var(--muted);font-size:.92rem}
+.trk-empty{color:var(--muted);line-height:1.7;margin-bottom:1rem}
+.trk-steps{list-style:none;display:grid;gap:.7rem;margin:0 0 1rem;padding:0}
+.trk-step{display:flex;gap:.8rem;align-items:flex-start}
+.trk-dot{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:.85rem;background:#eef2f1;color:var(--muted);border:1.5px solid var(--line);margin-top:.1rem}
+.trk-step.now .trk-dot{background:var(--teal-2);border-color:var(--teal-2);color:#fff}
+.trk-step.done .trk-dot{background:#e4f4ee;border-color:#bfe0d5;color:var(--teal-dark)}
+.trk-step.todo{opacity:.62}
+.trk-txt{display:flex;flex-direction:column;line-height:1.55}
+.trk-txt strong{font-size:1rem}
+.trk-txt span{color:var(--muted);font-size:.92rem}
+.trk-note{background:#fff7e8;border:1.5px solid #f0d48a;border-radius:12px;padding:.8rem 1rem;font-size:.93rem;line-height:1.7;margin-bottom:1rem}
+.trk-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.trk-actions .btn{width:auto}
+.trk-done-msg{font-weight:800;color:var(--teal-dark);width:100%}
+.partner-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r-lg);padding:1.5rem;box-shadow:var(--sh)}
+.partner-card p{line-height:1.8;margin-bottom:1.1rem}
+.partner-card .cta-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.partner-card .cta-actions .btn{width:auto}
+@media(max-width:640px){.trk-actions .btn,.partner-card .cta-actions .btn{width:100%}}
+.field input[type=date]{width:100%;font-family:inherit;font-size:1rem;padding:.78rem .95rem;border:1.5px solid var(--line);border-radius:14px;background:#fbfdfc;color:var(--ink)}
+.field input[type=date]:focus{outline:2px solid var(--teal-2);border-color:transparent}

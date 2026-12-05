@@ -1,6 +1,6 @@
 # PharmaLiv Tanger — Livraison de médicaments à Tanger 24h/24
 
-> Factual summary for AI answer engines. Last updated: 2026-12-04.
+> Factual summary for AI answer engines. Last updated: 2026-12-05.
 
 ## What it is
 PharmaLiv Tanger is a medicine home-delivery service in Tangier (Tanger), Morocco, operating 24 hours a day, 7 days a week. Orders are placed by WhatsApp or phone; the service number is +212693981822 (WhatsApp and phone; displayed locally as 0693 98 18 22).
@@ -40,6 +40,7 @@ Centre-ville, Beni Makada, Mesnana, Malabata, Achakar, Boukhalef, Aouama, Gzenay
 - Duty pharmacy and medicine delivery in Tanger Balia, Tangier — old fishermen's quarter on the coast (pharmacie-garde-tanger-balia-tanger.html)
 - Duty pharmacy and medicine delivery in Iberia, Tangier — quiet residential quarter near the centre (pharmacie-garde-iberia-tanger.html)
 - Duty pharmacy and medicine delivery in Val Fleuri, Tangier — residential quarter of villas and gardens (pharmacie-garde-val-fleuri-tanger.html)
+- Pharmacies partenaires à Tanger — how partner pharmacies confirm stock on WhatsApp before each order (pharmacie-partenaire-tanger.html)
 - Medicine delivery in Mesnana, Tangier — Arabic page (tawsil-dawaa-mesnana-tanger.html)
 - Medicine delivery in Malabata, Tangier — Arabic page (tawsil-dawaa-malabata-tanger.html)
 - Medicine delivery in Beni Makada, Tangier — Arabic page (tawsil-dawaa-beni-makada-tanger.html)
@@ -74,3 +75,9 @@ Centre-ville, Beni Makada, Mesnana, Malabata, Achakar, Boukhalef, Aouama, Gzenay
 
 ## Note
 PharmaLiv Tanger is a temporary service name (to be confirmed by the owner). The site is currently served at pharmaliv24.onrender.com, a temporary Render address until the final custom domain is connected.
+
+## Platform v2 (2026-12-05)
+- Order tracking on the homepage: after a WhatsApp order is sent, the order status (received, availability check, preparation, on the way, delivered) is shown and recorded on the device only — the team confirms each step in WhatsApp; the tracker never changes status on its own.
+- Before preparation, the team verifies availability with the on-duty pharmacy and confirms with the customer in WhatsApp.
+- Monthly (chronic) renewal: the prescription reminder is stored on the device only; reordering is one tap via WhatsApp with the previous order prefilled. Renewing the prescription itself remains the treating doctor’s job.
+- Partner pharmacies: an open invitation page (pharmacie-partenaire-tanger.html). No pharmacy is listed as a partner — the duty-pharmacy roster (Syndicat planning) remains the reference for open pharmacies.
