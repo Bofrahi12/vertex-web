@@ -1280,8 +1280,21 @@ html.js .img-rev.in{clip-path:inset(0 0 0 0)}
 /* v7.9.7: stages show the real Brabus 900 showroom video — the 3D canvas is gone.
    Vertical video, object-fit:contain (never cropped, never stretched): on wide
    stages it sits centered with black sides; on tall phones it fills the height. */
-.gl-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity .6s ease}
+.gl-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;opacity:0;transition:opacity .6s ease}
 .gl-video.on{opacity:1}
 .gl-sound{position:absolute;top:76px;right:12px;z-index:7;font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:rgba(5,6,10,.66);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:9px 13px;cursor:pointer}
 .glwrap{cursor:default}
 .glwrap:active{cursor:default}
+
+/* v7.9.8: blurred background fill — DESKTOP ONLY. The vertical Brabus video
+   cannot fill a wide 16:9 stage, so a second copy of the SAME clip (one
+   download: same URL, browser cache) plays behind it, heavily blurred and
+   darkened, filling the black voids with Brabus tones. First child of
+   .glwrap, NO z-index — DOM order alone keeps it below the sharp video and
+   below every overlay (headline, chapters, buttons). pointer-events:none
+   for good measure. Hidden under 761px and under reduced motion: phones
+   already look full-bleed and pay no second decode. */
+.gl-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(40px) brightness(.55) saturate(1.2);transform:scale(1.1);background:#05060a;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.gl-blur.on{opacity:1}
+@media (max-width:760px){.gl-blur{display:none}}
+@media (prefers-reduced-motion:reduce){.gl-blur{display:none}}
