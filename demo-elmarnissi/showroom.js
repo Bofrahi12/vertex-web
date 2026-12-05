@@ -205,7 +205,23 @@ export async function initShowroom(canvas, opts = {}) {
   const loader = new GLTFLoader(manager);
   const draco = new DRACOLoader(manager);
   draco.setDecoderPath('gl/draco/');
+  /* v7.9.2: force the pure-JS Draco decoder. Render's default CSP
+     (script-src 'self' 'unsafe-inline' https:) has no
+     'wasm-unsafe-eval', so Chrome BLOCKS WebAssembly.compile() and
+     the WASM decoder hangs loader.load() at 100% forever on live
+     (local has no CSP, which hid this). draco_decoder.js is already
+     in gl/draco/ and allowed by the CSP. */
+  draco.setDecoderConfig({ type: 'js' });
   loader.setDRACOLoader(draco);
+  /* v7.9.2: hard fallback, scheduled at INIT — v7.9.1 scheduled it
+     after the load resolved, so a stalled load (e.g. the WASM/CSP
+     hang) never armed it. 10s after stage init, if the first frame
+     has not painted for ANY reason, hide the overlay and show the
+     real fallback photo. A later first frame still wins via gl-live. */
+  setTimeout(function () {
+    if (wrap.classList.contains('gl-live')) return;
+    wrap.classList.add('gl-photo'); glDone();
+  }, 10000);
   let gltf;
   try {
     gltf = await new Promise(function (resolve, reject) {
@@ -214,15 +230,6 @@ export async function initShowroom(canvas, opts = {}) {
       }, reject);
     });
     glProgress(100, 'Modèle prêt');
-    /* v7.9.1: hard fallback — the loading overlay must never stick
-       at 100%: if the first frame has not painted within 6s of the
-       model loading (slow decode, visibility gate, or a render
-       error on this machine), hide the overlay and show the real
-       fallback photo. A later first frame still wins via gl-live. */
-    setTimeout(function () {
-      if (disposed || wrap.classList.contains('gl-live')) return;
-      wrap.classList.add('gl-photo'); glDone();
-    }, 6000);
   } catch (e) {
     glDone();
     throw e;
