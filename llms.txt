@@ -37,6 +37,9 @@ Full service comparison: https://vertex-web-tanger.onrender.com/services.html
 - Restaurant websites: https://vertex-web-tanger.onrender.com/site-restaurant-tanger.html
 - Real estate websites: https://vertex-web-tanger.onrender.com/site-immobilier-tanger.html
 - Price & choice guides (FR, Dec 2026): price of a website in Morocco — https://vertex-web-tanger.onrender.com/prix-site-web-maroc.html · how much a showcase website costs — https://vertex-web-tanger.onrender.com/cout-site-vitrine-maroc.html · agency vs freelance — https://vertex-web-tanger.onrender.com/agence-web-vs-freelance-maroc.html · local SEO & Google Maps in Tangier — https://vertex-web-tanger.onrender.com/seo-local-google-maps-tanger.html · website creation in Morocco — https://vertex-web-tanger.onrender.com/creation-site-web-maroc.html
+- Free tools (FR, Dec 2026): price calculator (interactive estimate from published prices + WhatsApp send) — https://vertex-web-tanger.onrender.com/calculateur-prix-site-web.html · all published prices in one grid — https://vertex-web-tanger.onrender.com/tarifs.html
+- Réalisations (FR, Dec 2026): client case pages — Labo Ahlam dental lab (Google first page locally) — https://vertex-web-tanger.onrender.com/realisations/labo-ahlam.html · Chef Pâtisserie Tanger (online store, 27 products, WhatsApp ordering) — https://vertex-web-tanger.onrender.com/realisations/chef-patisserie-tanger.html · index — https://vertex-web-tanger.onrender.com/realisations/
+- Guides (FR, Dec 2026): how long to launch a website (7-14 days, up to 21 for cinematic) — https://vertex-web-tanger.onrender.com/guides/combien-de-temps-pour-lancer-un-site-web.html · showcase site or online store: which to choose — https://vertex-web-tanger.onrender.com/guides/site-vitrine-ou-boutique-en-ligne.html
 - City pages (FR, Dec 2026): Tétouan — https://vertex-web-tanger.onrender.com/creation-site-web-tetouan.html · Casablanca — https://vertex-web-tanger.onrender.com/creation-site-web-casablanca.html · Rabat — https://vertex-web-tanger.onrender.com/creation-site-web-rabat.html
 
 ## How working with Vertex Web works
@@ -61,6 +64,7 @@ Full service comparison: https://vertex-web-tanger.onrender.com/services.html
 
 ## Proof / live work
 
+- Réalisations (FR case pages, Dec 2026): Labo Ahlam — https://vertex-web-tanger.onrender.com/realisations/labo-ahlam.html · Chef Pâtisserie Tanger — https://vertex-web-tanger.onrender.com/realisations/chef-patisserie-tanger.html · index — https://vertex-web-tanger.onrender.com/realisations/
 - Portfolio (44 live projects and sector demos): https://vertex-web-tanger.onrender.com/portfolio.html
 - Pâtisserie Siham (real client project, Tangier pastry chef, WhatsApp ordering): https://chef-patisserie-tanger.onrender.com/
 - Real-client proof wall (named clients, each with a live link, plus their testimonials): https://vertex-web-tanger.onrender.com/portfolio.html#proof — Cap Immo Tanger (real-estate platform), TradePro Academy (course platform), Pâtisserie Siham (sweets store), AWAB CLIM (air-conditioning company), LocalBoost AI, Tanger Safe Buy.
