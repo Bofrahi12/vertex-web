@@ -496,7 +496,7 @@
         if (cat.dataset.cat === 'voitures') { cat.style.display = ''; return; }
         cat.style.display = filtering ? 'none' : '';
       });
-      if (countEl) countEl.innerHTML = '<b>' + visible.length + '</b> / 12 voitures';
+      if (countEl) countEl.innerHTML = '<b>' + visible.length + '</b> / 20 voitures';
       var empty = $('#noResult');
       if (empty) empty.hidden = visible.length > 0;
     }
@@ -515,7 +515,7 @@
       });
     });
     if (sortSel) sortSel.addEventListener('change', applyInv);
-    applyInv(); /* v7.7: show the count ("12 / 12 voitures") on load, not only after a filter */
+    applyInv(); /* v7.7: show the count ("20 / 20 voitures") on load, not only after a filter */
     /* category chips already hide/show .cat sections; when a category is
        picked, clear brand/year filters so the two systems never fight. */
     $$('.chip[data-filter]').forEach(function (chip) {
