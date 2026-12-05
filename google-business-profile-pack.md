@@ -108,18 +108,11 @@
 
 ---
 
-## 8. Clutch — إكمال البروفايل (إلا كان ديالك)
+## 8. Clutch — ⚠️ ما تقربوش
 
-- البروفايل: https://clutch.co/profile/vertex-web-studio — "Vertex web studio"، تأسس 2026، **فارغ** (بلا خدمات، بلا صناعات، بلا كليان، بلا تقييمات).
-- ⚠️ **انتبه:** المعلومات اللي كاينة دابا فClutch **ما كتطابقش** أثمنتك المنشورة: Min project size `$1,000+`، Hourly rate `< $25/hr`، Employees `2–9`. أثمنتك الحقيقية كتبدا من 900 درهم (~$90). **إلا كان البروفايل ديالك، صحح هاد الأرقام. إلا ما كانش ديالك، تجاهلو.**
-- **Services (إلا كملتو):** Web Design · E-Commerce Development · SEO · Web Development
-- **Industries (الحقيقي فقط):** Dental · Food & Beverage / Bakery — (كليان حقيقيين: مختبر أسنان + باتيسري). قطاعات أخرى غير عبر ديموهات مكتوب عليها "démo".
-- **Portfolio — كليان حقيقيين فقط:**
-  - **Labo Ahlam** — `laboahlam.com` — موقع مختبر تركيبات أسنان فطنجة، متعدد اللغات، مهيأ لـGoogle.
-  - **Chef Pâtisserie Tanger** — `chef-patisserie-tanger.onrender.com` — متجر حلويات إلكتروني بطلب عبر واتساب.
-  - الديموهات (Marnissi / Tchoco / Chorouk-Prestige / Regragui / Cabinet dentaire / Pure Dental) — **غير إلا مكتوب عليها "démo"**، ما تقدمهومش ككليان.
-- **Description (EN) للصق:**
-  > Vertex Web is a Tangier-based web studio creating fast, modern websites for Moroccan businesses — showcase sites, online stores and cinematic ordering sites from 900 MAD, delivered in 7–14 days, with SEO/GEO so clients are found on Google and cited by AI.
+- كاين بروفايل بنفس الاسم: https://clutch.co/profile/vertex-web-studio — "Vertex web studio"، تأسس 2026، فارغ.
+- **هاد البروفايل ماشي ديالك — ديال شركة أخرى بنفس الاسم. ما تكملوش، ما تدعيوش، ما تقربوش ليه.**
+- إلا بغيتي فالمستقبل تصايب **بروفايل Clutch خاص بيك** (منفصل، باسم Vertex Web Tanger)، هادي خطوة اختيارية لاحقة — خاصها قرار منك أولاً، ومن بعد نوجدو المحتوى ديالو (خدمات + كليان حقيقيين فقط: Labo Ahlam و Chef Pâtisserie Tanger).
 
 ---
 
@@ -128,7 +121,7 @@
 | الدليل | حالة VERTEX | الأولوية |
 |---|---|---|
 | **Google Business Profile** | ❌ ما كاين حتى بروفايل | **#1 — ديرها دابا** |
-| **Clutch** | ⚠️ بروفايل فارغ موجود — خاص تأكيد الملكية | #2 |
+| **Clutch** | ⚠️ بروفايل بنفس الاسم موجود لكن **ماشي ديالك** — ما تقربوش؛ بروفايل خاص بيك خطوة اختيارية لاحقة بقرارك | لاحقاً |
 | **Sortlist** | ❌ ما كاين حتى بروفايل | #3 |
 | **Bing Places** | ❌ ما كاين حتى إدراج | #4 |
 
