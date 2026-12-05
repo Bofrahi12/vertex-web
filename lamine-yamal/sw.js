@@ -1,4 +1,4 @@
-var C = 'yamal-v92';
+var C = 'yamal-v93';
 self.addEventListener('install', function(e){ self.skipWaiting(); });
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(ks){
