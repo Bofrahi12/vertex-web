@@ -265,6 +265,7 @@ footer a{color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- page hero (inner pages) ---------- */
 .page-hero{padding:calc(96px + 2vw) 0 34px}
+.sec .page-hero{padding-top:calc(24px + 1vw)} /* v7.9.3 polish A: detail pages stack .sec + .page-hero top padding (~233px dead black above the title at 1366); this selector hits ONLY the 12 detail pages (their .page-hero sits inside .sec; mm-motorsport/contact/videos use a top-level <section class="page-hero">) */
 .page-hero h1{font-size:clamp(40px,9vw,76px);font-weight:900;line-height:.96;letter-spacing:-.03em;text-transform:uppercase;margin-top:12px}
 .page-hero h1 .stroke{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
 .page-hero h1 .rd{color:var(--red2)}
@@ -377,7 +378,7 @@ footer a{color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- Jour / Nuit + REV (stage UI) ---------- */
 .stage-ui .ui-group{display:flex;align-items:center;gap:8px}
-.theme-btn,.rev-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;border-radius:99px;font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:11px 16px;border:1px solid var(--line2);background:rgba(5,6,10,.55);backdrop-filter:blur(8px);color:#fff;transition:.25s;user-select:none;-webkit-user-select:none;touch-action:none}
+.theme-btn,.rev-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;border-radius:99px;font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:11px 16px;border:1px solid var(--line2);background:rgba(5,6,10,.55);backdrop-filter:blur(8px);color:#fff;transition:.25s;user-select:none;-webkit-user-select:none;touch-action:none;white-space:nowrap} /* v7.9.3 polish C: "REV — MAINTENIR" wrapped to two lines at 390px */
 .theme-btn:hover{border-color:#fff}
 .rev-btn{border-color:rgba(225,6,0,.6);background:rgba(225,6,0,.16)}
 .rev-btn.holding{background:var(--red);border-color:var(--red);transform:scale(.97)}
