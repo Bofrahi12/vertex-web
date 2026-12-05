@@ -396,7 +396,12 @@ export async function initShowroom(canvas, opts = {}) {
        behind the headline. Compact stage has no text: keep it centred. */
     const deskHero = (mode !== 'compact' && !portrait);
     const frameK = mode === 'compact' ? Math.min(1.35, Math.max(0.5, 0.9 / camera.aspect)) : 1; /* v7.9.5: frame the car by WIDTH — a wide stage widens the horizontal FOV and shrinks the car (first attempt measured 47%); compensate distance by aspect so it fills ~72% on any screen */
-    const dist = (portrait ? pose.d * (mode === 'compact' ? 1.02 : 1.45) : pose.d * (deskHero ? 1.12 : 1)) * dolly * zoomF * frameK;
+    const base = (portrait ? pose.d * (mode === 'compact' ? 1.02 : 1.45) : pose.d * (deskHero ? 1.12 : 1)) * dolly * frameK;
+    /* v7.9.6: zoom must never crop the car — floor the effective zoom so the full side view stays inside 90% of the horizontal FOV at this aspect (two "+" taps cropped the car to half on phones). zoomMin is capped at 1 so the default framing never moves. */
+    const hfov2 = Math.atan(Math.tan(19 * Math.PI / 180) * camera.aspect);
+    const distMin = 2.3 / Math.tan(0.9 * hfov2);
+    const zoomMin = Math.min(1, distMin / base);
+    const dist = base * Math.max(zoomF, zoomMin);
     const lookY = portrait ? (mode === 'compact' ? -0.6 : -3.0) : 0.85;
     const camH = portrait ? pose.h + (mode === 'compact' ? 0 : 0.35) : pose.h;
     camera.position.set(
