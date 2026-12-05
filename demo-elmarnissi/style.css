@@ -1246,6 +1246,17 @@ html.js .img-rev.in{clip-path:inset(0 0 0 0)}
 .d-hero img{animation:v78kb 9s cubic-bezier(.22,1,.36,1) both}
 @keyframes v78kb{from{transform:scale(1.07)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.d-hero img{animation:none}}
+/* v7.9.4: Brabus 900 star spotlight — cinematic photo presentation, real photos only */
+.star-hero{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/10;border:1px solid var(--line);background:#0d0e12;margin-top:10px}
+.star-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;animation:starxf 25s linear infinite}
+.star-hero img:nth-child(1){animation-delay:0s}
+.star-hero img:nth-child(2){animation-delay:5s}
+.star-hero img:nth-child(3){animation-delay:10s}
+.star-hero img:nth-child(4){animation-delay:15s}
+.star-hero img:nth-child(5){animation-delay:20s}
+@keyframes starxf{0%{opacity:0;transform:scale(1.08)}3%{opacity:1}20%{opacity:1;transform:scale(1)}24%{opacity:0;transform:scale(1)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.star-hero img{animation:none;opacity:1}.star-hero img:not(:first-child){display:none}}
+
 /* (5b) Lightbox crossfade on swap (keeps the zoom transform transition) */
 .lb img{transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .25s ease}
 .lb img.lb-swap{opacity:0}
