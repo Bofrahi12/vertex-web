@@ -1264,6 +1264,7 @@ html.js .img-rev.in{clip-path:inset(0 0 0 0)}
 @media(hover:hover) and (pointer:fine){nav.main a{position:relative}nav.main a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;background:var(--red);transition:right .3s ease}nav.main a:hover::after,nav.main a.on::after{right:0}}
 /* (7a) 3D stage taller on desktop */
 @media(min-width:861px){.stage3d{height:76svh;min-height:520px}}
+@media(max-width:760px){.stage3d{height:min(52svh,500px);min-height:400px}} /* v7.9.5: 62svh is ~880px on a tall phone for a ~140px car — cap the stage */
 /* (8c/10a) Sticky-CTA clearance so footer/last content is never hidden (mobile) */
 @media(max-width:760px){footer .fwrap{padding-bottom:96px}}
 /* (9a/9b) Owner placeholders — clearly marked, never presented as fact */

@@ -395,7 +395,8 @@ export async function initShowroom(canvas, opts = {}) {
        the right of the frame (and slightly smaller) instead of sitting
        behind the headline. Compact stage has no text: keep it centred. */
     const deskHero = (mode !== 'compact' && !portrait);
-    const dist = (portrait ? pose.d * (mode === 'compact' ? 1.30 : 1.45) : pose.d * (deskHero ? 1.12 : 1)) * dolly * zoomF;
+    const frameK = mode === 'compact' ? Math.min(1.35, Math.max(0.5, 0.9 / camera.aspect)) : 1; /* v7.9.5: frame the car by WIDTH — a wide stage widens the horizontal FOV and shrinks the car (first attempt measured 47%); compensate distance by aspect so it fills ~72% on any screen */
+    const dist = (portrait ? pose.d * (mode === 'compact' ? 1.02 : 1.45) : pose.d * (deskHero ? 1.12 : 1)) * dolly * zoomF * frameK;
     const lookY = portrait ? (mode === 'compact' ? -0.6 : -3.0) : 0.85;
     const camH = portrait ? pose.h + (mode === 'compact' ? 0 : 0.35) : pose.h;
     camera.position.set(
