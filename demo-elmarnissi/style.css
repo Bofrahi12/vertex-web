@@ -1285,7 +1285,8 @@ html.js .img-rev.in{clip-path:inset(0 0 0 0)}
    below every overlay (headline, chapters, buttons). pointer-events:none
    for good measure. Hidden under 761px and under reduced motion: phones
    already look full-bleed and pay no second decode. */
-.gl-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(40px) brightness(.55) saturate(1.2);transform:scale(1.1);background:#05060a;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.gl-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(60px) brightness(.9) saturate(1.5);transform:scale(1.25); /* v7.9.11: stronger blur fill — the old .55 brightness crushed the
+   sides to near-black on PC; the user ordered the blur stronger */background:#05060a;opacity:0;transition:opacity .8s ease;pointer-events:none}
 .gl-blur.on{opacity:1}
 @media (max-width:760px){.gl-blur{display:none}}
 @media (prefers-reduced-motion:reduce){.gl-blur{display:none}}
