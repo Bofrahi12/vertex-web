@@ -18,7 +18,7 @@
 <!-- Archivo loads non-blocking: a hanging font host must never stall the page -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&display=swap"></noscript>
-<link rel="stylesheet" href="style.css?v=7.9.9">
+<link rel="stylesheet" href="style.css?v=7.9.10">
 <noscript><style>.rv{opacity:1 !important;transform:none !important}</style></noscript>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-H0KHMTQZJ0"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-H0KHMTQZJ0');document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="wa.me"]'):null;if(a)gtag('event','whatsapp_click',{link_url:a.href,page_path:location.pathname})});</script>
@@ -50,19 +50,7 @@
 
 </head>
 <body>
-<div id="pre"><div class="plogo">MM Motorsport — Tanger</div><div class="pnum">0%</div><div class="pbar"><i></i></div><div class="plab">Chargement du showroom</div></div>
 <div id="progress"></div><div id="grain"></div><div class="cursor-glow" aria-hidden="true"></div>
-<script>/* v7.7: REAL load % — measured from actual eager-image loads + window load (never a fake timer). The 2.5s hard exit stays (v6-blackfix). */
-(function(){var pre=document.getElementById('pre');if(!pre)return;var n=pre.querySelector('.pnum'),f=pre.querySelector('.pbar i'),doneFlag=false;
-function setP(p){p=Math.max(0,Math.min(100,Math.round(p)));n.textContent=p+'%';f.style.width=p+'%';}
-function finish(){if(doneFlag)return;doneFlag=true;setP(100);setTimeout(function(){pre.classList.add('done');setTimeout(function(){pre.remove()},700)},150);}
-function track(){var imgs=Array.prototype.slice.call(document.images).filter(function(im){return im.getAttribute('loading')!=='lazy';});var total=imgs.length+1,loaded=0;
-function one(){loaded++;setP(loaded/total*100);if(loaded>=total)finish();}
-if(!imgs.length){window.addEventListener('load',finish);setTimeout(finish,1200);return;}
-imgs.forEach(function(im){if(im.complete){one();}else{im.addEventListener('load',one,{once:true});im.addEventListener('error',one,{once:true});}});
-window.addEventListener('load',one);}
-if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',track);}else{track();}
-setTimeout(function(){if(document.body.contains(pre)){finish();}},2500);})();</script>
 <script>/* v6-blackfix: reveal safety net, no dependencies */setTimeout(function(){document.body.classList.add('rv-safe')},2000);</script>
 <script>/* v7.3 anchor fallback — no dependencies: if the URL carries a
 #row-/#cat-/#stage3d anchor and the page is still at the top (external
@@ -138,6 +126,6 @@ script.js settleAnchor re-settles precisely once Lenis runs. */
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="script.js?v=7.9.9"></script>
+<script src="script.js?v=7.9.10"></script>
 </body>
 </html>

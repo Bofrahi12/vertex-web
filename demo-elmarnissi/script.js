@@ -300,7 +300,11 @@
       el.addEventListener('pointerdown', function (e) {
         if (e.pointerType === 'mouse') return;
         touching = true; lastInteract = Date.now();
-        try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        /* v7.9.10: NO pointer capture here — capturing the touch
+           pointer kills the browser's native scroll gesture, so the
+           whole showcase hero was a dead zone (finger swipe did
+           nothing; only the "Découvrir ↓" arrow worked). Tilt still
+           follows pointermove while touching; pointercancel ends it. */
         tiltFromEvent(e);
       }, { passive: true });
       var endTouch = function () { if (!touching) return; touching = false; lastInteract = Date.now(); };
