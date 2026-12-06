@@ -902,10 +902,12 @@ function renderCart(){
   if(!state.cart.length){box.innerHTML='<div class="empty">Votre panier est vide.<br>Ajoutez une pièce du catalogue pour commander.</div>';}
   state.cart.forEach(function(it,i){
     var d=document.createElement('div'); d.className='item';
-    d.innerHTML='<img class="thumb" src="'+img(it.id)+'" alt=""><div><b>'+it.name+'</b><span>Taille '+it.size+' · '+fmt(it.price)+'</span></div>';
+    var th=document.createElement('img'); th.className='thumb'; th.alt=it.name+' — photo du produit'; th.width=54; th.height=64;
+    th.src=img(it.id);
+    var tx=document.createElement('div'); tx.innerHTML='<b>'+it.name+'</b><span>Taille '+it.size+' · '+fmt(it.price)+'</span>';
     var rm=document.createElement('button'); rm.className='rm'; rm.textContent='Retirer';
     rm.addEventListener('click',function(){state.cart.splice(i,1); renderCart();});
-    d.appendChild(rm); box.appendChild(d);
+    d.appendChild(th); d.appendChild(tx); d.appendChild(rm); box.appendChild(d);
   });
   var total=state.cart.reduce(function(a,i){return a+i.price},0);
   $('total').textContent=fmt(total); $('cartCount').textContent=state.cart.length;
