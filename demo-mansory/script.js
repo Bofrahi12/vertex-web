@@ -74,13 +74,13 @@
       cio.unobserve(en.target);
       var el = en.target, end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10);
       /* v7: reduced motion — final value at once, no count-up */
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = end.toFixed(dec); return; }
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = dec ? end.toFixed(dec) : Math.round(end).toLocaleString('en-US'); return; }
       var t0 = null, dur = 1400;
       var step = function (ts) {
         if (!t0) t0 = ts;
         var p = Math.min((ts - t0) / dur, 1);
         var e = 1 - Math.pow(1 - p, 3);
-        el.textContent = (end * e).toFixed(dec);
+        var v = end * e; el.textContent = dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
@@ -644,4 +644,15 @@
       setTimeout(function () { window.location.href = href; }, 200);
     });
   }
+})();
+
+/* ---------- MANSORY v2 — GSAP ScrollTrigger hero scroll-away ---------- */
+(function () {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var hp = document.querySelector('.hero-photo'), txt = hp && hp.querySelector('.hp-txt');
+  if (txt) { gsap.to(txt, { yPercent: -16, opacity: .2, ease: 'none', scrollTrigger: { trigger: hp, start: 'top top', end: 'bottom top', scrub: true } }); }
+  var mh = document.querySelector('.mhero'), mt = mh && mh.querySelector('.mhero-txt');
+  if (mt) { gsap.to(mt, { yPercent: -12, opacity: .25, ease: 'none', scrollTrigger: { trigger: mh, start: 'top top', end: 'bottom top', scrub: true } }); }
 })();
