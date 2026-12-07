@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vertex-web-tanger.onrender.com/demo-adil-design/sitemap.xml
