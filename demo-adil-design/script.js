@@ -1,4 +1,4 @@
-/* ADIL DESIGN — shared UI (v1, adapted from the MM Motorsport build)
+/* ADIL DESIGN v2 — shared UI (adapted from the VERTEX WEB showroom template)
  * Local libs: gl/lib/gsap.min.js, ScrollTrigger.min.js, lenis.min.js.
  * Everything degrades gracefully if a lib fails: native scroll + IO reveals.
  */
@@ -74,13 +74,13 @@
       cio.unobserve(en.target);
       var el = en.target, end = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec || '0', 10);
       /* v7: reduced motion — final value at once, no count-up */
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = dec ? end.toFixed(dec) : Math.round(end).toLocaleString('en-US'); return; }
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = dec ? end.toFixed(dec) : Math.round(end).toLocaleString('fr-FR'); return; }
       var t0 = null, dur = 1400;
       var step = function (ts) {
         if (!t0) t0 = ts;
         var p = Math.min((ts - t0) / dur, 1);
         var e = 1 - Math.pow(1 - p, 3);
-        var v = end * e; el.textContent = dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US');
+        var v = end * e; el.textContent = dec ? v.toFixed(dec) : Math.round(v).toLocaleString('fr-FR');
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
@@ -151,7 +151,7 @@
       if (lb) lb.textContent = t === 'day' ? 'Nuit' : 'Jour';
     });
     if (window.__showroomSetMode) { try { window.__showroomSetMode(t); } catch (e) {} }
-    if (window.__atelierSetMode) { try { window.__atelierSetMode(t); } catch (e) {} }
+    if (window.__garageSetMode) { try { window.__garageSetMode(t); } catch (e) {} }
     document.dispatchEvent(new CustomEvent('mm:theme', { detail: { theme: t } }));
     window.__theme = t;
   }
@@ -323,7 +323,7 @@
   function settleAnchor() {
     if (userScrolled) return;
     var h = location.hash;
-    if (!h || (h.indexOf('#job-') !== 0 && h.indexOf('#cat-') !== 0 && h.indexOf('#stage3d') !== 0)) return;
+    if (!h || (h.indexOf('#row-') !== 0 && h.indexOf('#cat-') !== 0 && h.indexOf('#stage3d') !== 0)) return;
     var el = document.getElementById(h.slice(1));
     if (!el) return;
     try {
@@ -419,43 +419,123 @@
     });
   }
 
-  /* ---------- jobs: treatment filter + sort (ADIL v1) ---------- */
-  var rows = $$('.jrow');
+  /* ---------- inventory: treatment / year / vehicle-type filters + sort ---------- */
+  var rows = $$('.vrow');
   if (rows.length) {
-    var treat = 'all';
+    var brand = 'all', year = 'all', cat = 'all';
     var sortSel = $('#invSort'), countEl = $('#invCount');
     rows.forEach(function (r, i) { r.dataset.idx = i; });
-    var container = $('.jrows');
+    var container = document.querySelector('.vrows');
     function applyInv() {
       var visible = [];
       rows.forEach(function (r) {
-        var ok = (treat === 'all' || r.dataset.treat === treat);
+        var ok = (brand === 'all' || r.dataset.brand === brand) &&
+                 (year === 'all' || r.dataset.year === year) &&
+                 (cat === 'all' || r.dataset.cat === cat);
         r.hidden = !ok;
         if (ok) visible.push(r);
       });
       var s = sortSel ? sortSel.value : 'default';
-      var key = s === 'likes-desc' ? function (r) { return -parseInt(r.dataset.likes, 10); }
-              : s === 'name-asc' ? function (r) { return (r.dataset.name || '').localeCompare('fr'); }
+      var key = s === 'year-desc' ? function (r) { return -(parseInt(r.dataset.year, 10) || 0); }
+              : s === 'likes-desc' ? function (r) { return -(parseInt(r.dataset.likes, 10) || 0); }
               : function (r) { return parseInt(r.dataset.idx, 10); };
-      visible.sort(function (a, b) {
-        var ka = key(a), kb = key(b);
-        return (ka < kb ? -1 : ka > kb ? 1 : 0);
-      });
+      visible.sort(function (a, b) { return key(a) - key(b); });
       if (container) visible.forEach(function (r) { container.appendChild(r); });
       if (countEl) countEl.innerHTML = '<b>' + visible.length + '</b> / 10 réalisations';
-      var empty = $('#noResult');
+      var empty = document.getElementById('noResult');
       if (empty) empty.hidden = visible.length > 0;
     }
-    $$('.chip[data-treatment]').forEach(function (c) {
+    $$('.fchip[data-brand]').forEach(function (c) {
       c.addEventListener('click', function () {
-        $$('.chip[data-treatment]').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+        $$('.fchip[data-brand]').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
         c.classList.add('on'); c.setAttribute('aria-pressed', 'true');
-        treat = c.dataset.treatment; applyInv();
+        brand = c.dataset.brand; applyInv();
+      });
+    });
+    $$('.fchip[data-year]').forEach(function (c) {
+      c.addEventListener('click', function () {
+        $$('.fchip[data-year]').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+        c.classList.add('on'); c.setAttribute('aria-pressed', 'true');
+        year = c.dataset.year; applyInv();
+      });
+    });
+    $$('.chip[data-filter]').forEach(function (c) {
+      c.addEventListener('click', function () {
+        $$('.chip[data-filter]').forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+        c.classList.add('on'); c.setAttribute('aria-pressed', 'true');
+        cat = c.dataset.filter; applyInv();
       });
     });
     if (sortSel) sortSel.addEventListener('change', applyInv);
     applyInv();
   }
+  /* ---------- compare two cars (real specs from the row DOM) ---------- */
+  var cmpTray = $('#cmpTray'), cmpNames = $('#cmpNames'), cmpOverlay = $('#cmpOverlay'), cmpTable = $('#cmpTable');
+  var cmpSel = [];
+  function carData(slug) {
+    var r = document.getElementById('row-' + slug);
+    if (!r) return null;
+    var spec = {};
+    $$('.vrow-specs li', r).forEach(function (li) {
+      var k = li.querySelector('span'), v = li.querySelector('b');
+      if (k && v) spec[k.textContent.trim()] = v.textContent.trim();
+    });
+    var img = r.querySelector('.neon-photo img');
+    var nm = r.querySelector('.vrow-l h3');
+    var brand = r.querySelector('.vrow-brand');
+    return { slug: slug, name: (brand ? brand.textContent.trim() + ' ' : '') + (nm ? nm.textContent.trim() : slug),
+             spec: spec, img: img ? img.getAttribute('src') : '' };
+  }
+  function cmpRender() {
+    if (!cmpTray) return;
+    cmpTray.classList.toggle('show', cmpSel.length > 0);
+    if (cmpNames) cmpNames.textContent = cmpSel.length
+      ? cmpSel.map(function (s) { var d = carData(s); return d ? d.name : s; }).join('  ×  ')
+      : '';
+    $$('.vrow-cmp').forEach(function (b) {
+      var on = cmpSel.indexOf(b.dataset.cmp) !== -1;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '✓ Comparée' : '+ Comparer';
+    });
+  }
+  function cmpOpen() {
+    if (!cmpOverlay || cmpSel.length < 2) return;
+    var a = carData(cmpSel[0]), b = carData(cmpSel[1]);
+    if (!a || !b) return;
+    var labels = ['Véhicule', 'Prestation', 'Réalisé', 'Photos', 'Année'];
+    var html = '<tr><th></th><td><img class="cmp-ph" src="' + a.img + '" alt="' + a.name + '"><br><b>' + a.name + '</b></td>' +
+               '<td><img class="cmp-ph" src="' + b.img + '" alt="' + b.name + '"><br><b>' + b.name + '</b></td></tr>';
+    labels.forEach(function (l) {
+      html += '<tr><th>' + l + '</th><td><b>' + (a.spec[l] || '—') + '</b></td><td><b>' + (b.spec[l] || '—') + '</b></td></tr>';
+    });
+    html += '<tr><th>Prix</th><td><b>Sur devis</b></td><td><b>Sur devis</b></td></tr>';
+    cmpTable.innerHTML = html;
+    cmpOverlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var back = $('#cmpClose'); if (back) back.focus();
+  }
+  function cmpClose() {
+    if (!cmpOverlay) return;
+    cmpOverlay.hidden = true; document.body.style.overflow = '';
+  }
+  $$('.vrow-cmp').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var s = b.dataset.cmp, i = cmpSel.indexOf(s);
+      if (i !== -1) { cmpSel.splice(i, 1); }
+      else {
+        if (cmpSel.length >= 2) cmpSel.shift();
+        cmpSel.push(s);
+      }
+      cmpRender();
+    });
+  });
+  var cmpGo = $('#cmpGo'); if (cmpGo) cmpGo.addEventListener('click', cmpOpen);
+  var cmpClear = $('#cmpClear'); if (cmpClear) cmpClear.addEventListener('click', function () { cmpSel = []; cmpRender(); });
+  var cmpCloseBtn = $('#cmpClose'); if (cmpCloseBtn) cmpCloseBtn.addEventListener('click', cmpClose);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && cmpOverlay && !cmpOverlay.hidden) { e.stopPropagation(); cmpClose(); }
+  }, true);
 
   /* ---------- fullscreen lightbox + zoom ---------- */
   var lb = $('#lightbox');
@@ -518,44 +598,54 @@
     }, true);
   }
 
-  /* ---------- devis form: no backend — composes a message to send
-     to ADIL DESIGN via Instagram DM (or by phone). (ADIL v1) ---------- */
-  $$('.td-form').forEach(function (f) {
-    f.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = (f.querySelector('input[name="name"]') || {}).value || '';
-      var phone = (f.querySelector('input[name="phone"]') || {}).value || '';
-      var car = (f.querySelector('input[name="car"]') || {}).value || '';
-      var tr = f.querySelector('select[name="treatment"]');
-      var treat = tr ? (tr.options[tr.selectedIndex] || {}).text || '' : '';
-      var msg = (f.querySelector('textarea[name="message"]') || {}).value || '';
-      var err = f.querySelector('.td-err');
-      var ok = name.trim().length >= 2;
-      if (err) err.hidden = ok;
-      if (!ok) return;
-      var lines = ['Bonjour ADIL DESIGN,', '',
-        'Je souhaite un devis pour : ' + (treat || 'une prestation') + '.',
-        'Véhicule : ' + (car.trim() || 'à préciser') + '.',
-        'Nom : ' + name.trim() + '.'];
-      if (phone.trim()) lines.push('Téléphone : ' + phone.trim() + '.');
-      if (msg.trim()) lines.push('', msg.trim());
-      lines.push('', '— Envoyé depuis la vitrine ADIL DESIGN (VERTEX WEB).');
-      var text = lines.join('\n');
-      var out = f.querySelector('.dv-out');
-      var pre = f.querySelector('.dv-out pre');
-      if (out && pre) { pre.textContent = text; out.classList.add('show'); }
-      var copy = f.querySelector('[data-dv-copy]');
-      if (copy) {
-        copy.onclick = function () {
-          var done = function () { copy.textContent = '✓ Copié'; setTimeout(function () { copy.textContent = 'Copier le message'; }, 2500); };
-          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, done); }
-          else { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done(); }
-        };
-      }
-      var dm = f.querySelector('[data-dv-dm]');
-      if (dm) dm.href = 'https://ig.me/m/adil.design.ma';
+  /* ---------- devis form: no backend, composes an Instagram DM to ADIL DESIGN ---------- */
+  document.querySelectorAll('.td-form').forEach(function (f) {
+    var out = f.querySelector('.dv-out');
+    var dvText = f.querySelector('.dv-text');
+    var copyB = f.querySelector('.dv-copy');
+    var dmB = f.querySelector('.dv-dm');
+    var carEl = f.querySelector('[name="car"]');
+    var treatEl = f.querySelector('[name="treatment"]');
+    var nameEl = f.querySelector('[name="name"]');
+    var phoneEl = f.querySelector('[name="phone"]');
+    var msgEl = f.querySelector('[name="message"]');
+    function cur() {
+      var car = carEl ? (carEl.value || '') : '';
+      var treat = (treatEl && treatEl.value) ? ((treatEl.options[treatEl.selectedIndex] || {}).text || '') : '';
+      var name = nameEl ? nameEl.value.trim() : '';
+      var phone = phoneEl ? phoneEl.value.trim() : '';
+      var msg = msgEl ? msgEl.value.trim() : '';
+      var lines = ['Bonjour ADIL DESIGN,', ''];
+      if (car) lines.push('Réalisation : ' + car);
+      if (treat) lines.push('Prestation : ' + treat);
+      if (name) lines.push('Nom : ' + name);
+      if (phone) lines.push('Téléphone : ' + phone);
+      if (msg) lines.push('', msg);
+      lines.push('', '— envoyé depuis le site VERTEX WEB.');
+      return lines.join('\n');
+    }
+    function refresh() {
+      if (dvText) dvText.textContent = cur();
+      if (out) out.hidden = !f.checkValidity();
+    }
+    f.addEventListener('input', refresh);
+    f.addEventListener('change', refresh);
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (out) out.hidden = false;
+      refresh();
+      if (dvText) dvText.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
+    if (copyB) copyB.addEventListener('click', function () {
+      var txt = cur();
+      function done() { copyB.textContent = 'Copié ✓'; setTimeout(function () { copyB.textContent = 'Copier le message'; }, 2000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); }
+      else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); done(); }
+    });
+    if (dmB) dmB.addEventListener('click', function () { window.open('https://ig.me/m/adil.design.ma', '_blank', 'noopener'); });
+    refresh();
   });
+
 })();
 /* v7.8 — master layer: safe page transition + lightbox crossfade */
 (function () {
@@ -592,42 +682,35 @@
   if (mt) { gsap.to(mt, { yPercent: -12, opacity: .25, ease: 'none', scrollTrigger: { trigger: mh, start: 'top top', end: 'bottom top', scrub: true } }); }
 })();
 
-
-/* ---------- ADIL v1 — PENDANT -> APRES drag slider ----------
-   Honest comparison: two moments of the SAME PPF job (same G-Class),
-   pendant la pose / apres. Pointer + keyboard + click. No fake before. */
-(function () {
-  'use strict';
-  var wraps = document.querySelectorAll('.ba-wrap');
-  wraps.forEach(function (w) {
+  /* ---------- PENDANT -> APRES slider (PPF G-Class: two moments of the SAME job) ---------- */
+  document.querySelectorAll('.ba-wrap').forEach(function (wrap) {
+    var before = wrap.querySelector('.ba-before');
+    var after = wrap.querySelector('.ba-after');
+    if (!before || !after) return;
     var pos = 50;
-    function setPos(p, fromKey) {
-      pos = Math.max(4, Math.min(96, p));
-      w.style.setProperty('--pos', pos + '%');
-      var lab = w.querySelector('.ba-knob');
-      if (lab) lab.setAttribute('aria-valuenow', Math.round(pos));
+    function setPos(p) {
+      pos = Math.max(2, Math.min(98, p));
+      wrap.style.setProperty('--pos', pos + '%');
+      wrap.style.setProperty('--pos2', (100 - pos) + '%');
+      wrap.setAttribute('aria-valuenow', Math.round(pos));
+      var a = wrap.querySelector('.ba-pos');
+      if (a) a.textContent = 'Position ' + Math.round(pos) + ' %';
     }
-    function fromEvent(e) {
-      var r = w.getBoundingClientRect();
-      setPos(((e.clientX - r.left) / r.width) * 100);
+    function fromEvent(ev) {
+      var r = wrap.getBoundingClientRect();
+      setPos((ev.clientX - r.left) / r.width * 100);
     }
-    var dragging = false;
-    w.addEventListener('pointerdown', function (e) {
-      dragging = true;
-      try { w.setPointerCapture(e.pointerId); } catch (err) {}
-      fromEvent(e);
+    wrap.addEventListener('pointerdown', function (ev) {
+      wrap.setPointerCapture(ev.pointerId);
+      fromEvent(ev);
+      var mv = function (e2) { fromEvent(e2); };
+      var up = function () { wrap.removeEventListener('pointermove', mv); wrap.removeEventListener('pointerup', up); };
+      wrap.addEventListener('pointermove', mv);
+      wrap.addEventListener('pointerup', up);
     });
-    w.addEventListener('pointermove', function (e) { if (dragging) fromEvent(e); });
-    ['pointerup', 'pointercancel'].forEach(function (ev) {
-      w.addEventListener(ev, function () { dragging = false; });
-    });
-    w.addEventListener('click', function (e) { fromEvent(e); });
-    w.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); setPos(pos - 5, true); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); setPos(pos + 5, true); }
-      if (e.key === 'Home') { e.preventDefault(); setPos(4, true); }
-      if (e.key === 'End') { e.preventDefault(); setPos(96, true); }
+    wrap.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowLeft') { setPos(pos - 5); ev.preventDefault(); }
+      if (ev.key === 'ArrowRight') { setPos(pos + 5); ev.preventDefault(); }
     });
     setPos(50);
   });
-})();
