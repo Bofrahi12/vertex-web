@@ -1390,3 +1390,20 @@ nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
   .btn-red::after,.btn-mail::after{display:none}
   nav.main a::after{transform:none}
 }
+
+/* ================= MANSORY v2.1 — Venatus SE video hero (NO SOUND) ================= */
+/* The 9:16 user-generated Venatus SE clip replaces the photo hero background.
+   Served file has NO audio stream at all (-an). Desktop: sharp video contained
+   in the centre + a blurred copy of the SAME clip filling the wide hero
+   (Marnissi v7.9.8/v7.9.11 pattern — one download, browser cache). Phone:
+   sharp video full-bleed (object-fit:cover), no blur layer. The real photo
+   stays as the fallback layer: visible while the video loads, shown for good
+   if the video errors. */
+.hp-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:transparent;opacity:0;transition:opacity .6s ease;z-index:1}
+.hp-video.on{opacity:1}
+.hp-blur{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(60px) brightness(.9) saturate(1.5);transform:scale(1.25);background:#05060a;opacity:0;transition:opacity .8s ease;pointer-events:none;z-index:0}
+.hp-blur.on{opacity:1}
+.hero-photo.hero-live .hp-fallback{display:none}
+.hero-photo.hero-fallback .hp-video,.hero-photo.hero-fallback .hp-blur{display:none}
+@media (max-width:760px){.hp-video{object-fit:cover}.hp-blur{display:none}}
+@media (prefers-reduced-motion:reduce){.hp-blur{display:none}}
