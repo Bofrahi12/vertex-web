@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Nike Concept Flagship Store — VERTEX WEB Demo</title>
+<meta name="description" content="Independent VERTEX WEB concept demo: a full Nike-inspired flagship store. 18 real models, 360° turntable photography, quick add, bag and concept checkout. Not an official Nike store.">
+<link rel="canonical" href="https://vertex-web-tanger.onrender.com/demo-nike.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nike Concept Flagship Store — VERTEX WEB Demo">
+<meta property="og:description" content="A full working concept store: 18 Nike models, real multi-angle turntable photos, quick add, bag, search and filters. Independent concept — not an official Nike store.">
+<style>
+:root{--bg:#0b0b0c;--panel:#141416;--panel2:#1b1b1e;--line:#26262a;--txt:#f5f5f2;--mut:#a9a9ad;--volt:#c8ff00;--volt-d:#a8d600;--red:#ff3b30;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--volt);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.mut{color:var(--mut)}
+/* disclaimer bar */
+.disclaimer{background:var(--volt);color:#111;text-align:center;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px;line-height:1.5}
+.disclaimer b{font-weight:900}
+/* header */
+header.site{position:sticky;top:0;z-index:60;background:rgba(11,11,12,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;height:62px}
+.logo{font-weight:900;font-size:19px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--volt)}
+.logo small{display:block;font-size:9px;letter-spacing:.34em;color:var(--mut);font-weight:700}
+nav.main{display:flex;gap:2px;margin-left:8px}
+nav.main button{padding:8px 11px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--mut)}
+nav.main button:hover,nav.main button.on{color:var(--txt);background:var(--panel2)}
+.hd .sp{flex:1}
+.iconbtn{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel)}
+.iconbtn:hover{border-color:var(--volt)}
+.iconbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.count{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--volt);color:#111;font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px}
+.count[hidden]{display:none}
+.searchbox{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-width:0}
+.searchbox input{background:none;border:0;outline:0;width:150px;font-size:14px}
+.searchbox input::placeholder{color:var(--mut)}
+/* hero */
+.hero{position:relative;height:min(92vh,760px);min-height:520px;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide.on{opacity:1;pointer-events:auto}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.82)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 35%,transparent 55%,rgba(0,0,0,.82))}
+.hero-copy{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 18px 84px;max-width:1240px;margin:0 auto}
+.hero-kicker{color:var(--volt);font-weight:900;letter-spacing:.28em;font-size:12px;text-transform:uppercase}
+.hero-copy h1{font-size:clamp(44px,9vw,110px);line-height:.92;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;margin:12px 0 14px;text-wrap:balance}
+.hero-copy h1 em{font-style:normal;color:var(--volt)}
+.hero-copy p{max-width:560px;color:#e8e8e4;font-size:clamp(15px,2vw,18px)}
+.hero-cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--volt);color:#111;font-weight:900;padding:14px 26px;border-radius:999px;font-size:15px;text-decoration:none;letter-spacing:.02em;border:1px solid var(--volt)}
+.btn:hover{background:#dcff4d}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.45);backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+.btn.dark{background:#111;color:#fff;border-color:#111}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero-nav{position:absolute;z-index:4;right:18px;bottom:22px;display:flex;gap:8px;align-items:center}
+.hero-nav .dots{display:flex;gap:6px;margin-right:8px}
+.hero-nav .dots i{width:26px;height:4px;border-radius:2px;background:rgba(255,255,255,.35);cursor:pointer}
+.hero-nav .dots i.on{background:var(--volt)}
+.arrowbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);color:#fff;display:grid;place-items:center;background:rgba(0,0,0,.35);font-size:19px}
+.hero-prog{position:absolute;left:0;bottom:0;height:3px;background:var(--volt);z-index:5;width:0}
+/* sections */
+section{padding:64px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,4.5vw,46px);font-weight:900;letter-spacing:-.02em;text-transform:uppercase;line-height:1}
+.sec-head p{color:var(--mut);max-width:520px;font-size:15px}
+/* turntable stage */
+.stage{background:linear-gradient(180deg,#17171a,#0e0e10);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.stage-top{display:grid;grid-template-columns:1.15fr .85fr}
+.stage-view{position:relative;min-height:420px;display:grid;place-items:center;overflow:hidden;touch-action:pan-y;cursor:grab;background:radial-gradient(60% 60% at 50% 42%,#232327,#101012 75%)}
+.stage-view:active{cursor:grabbing}
+.stage-view img{width:min(88%,560px);aspect-ratio:1/1;object-fit:cover;border-radius:12px;user-select:none;-webkit-user-drag:none;transition:opacity .18s ease}
+.stage-view.dragging img{opacity:.85}
+.stage-badge{position:absolute;top:14px;left:14px;background:rgba(0,0,0,.6);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;letter-spacing:.12em}
+.stage-count{position:absolute;top:14px;right:14px;background:var(--volt);color:#111;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900}
+.stage-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12.5px;color:#ddd;white-space:nowrap}
+.stage-side{padding:28px 26px;display:flex;flex-direction:column;gap:14px}
+.stage-side h3{font-size:clamp(24px,3.4vw,34px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+.price{font-size:26px;font-weight:900}
+.price s{color:var(--mut);font-size:18px;font-weight:700;margin-right:8px}
+.price .sale{color:var(--volt);font-size:15px;font-weight:900}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
+.chip.on{background:var(--volt);color:#111;border-color:var(--volt)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs button{width:62px;height:62px;border-radius:10px;overflow:hidden;border:2px solid var(--line);padding:0;background:#fff}
+.thumbs button.on{border-color:var(--volt)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button span{display:block;font-size:9px;background:#111;color:#ddd;padding:2px 0;text-align:center}
+.stage-ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mini{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 16px;font-weight:800;font-size:13.5px}
+.mini:hover{border-color:var(--volt)}
+.mini.on{background:var(--volt);color:#111;border-color:var(--volt)}
+/* collections */
+.coll-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.coll{position:relative;border-radius:18px;overflow:hidden;min-height:190px;border:1px solid var(--line);cursor:pointer;text-align:left;padding:0;background:#111}
+.coll img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:brightness(.75);transition:transform .5s ease}
+.coll:hover img{transform:scale(1.06)}
+.coll span{position:absolute;left:14px;bottom:12px;z-index:2;font-weight:900;font-size:17px;text-transform:uppercase;letter-spacing:.02em}
+.coll i{position:absolute;right:12px;top:12px;z-index:2;background:rgba(0,0,0,.55);border-radius:999px;font-style:normal;font-size:12px;font-weight:800;padding:4px 10px}
+/* toolbar */
+.toolbar{position:sticky;top:62px;z-index:40;background:rgba(11,11,12,.94);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.toolbar .fchip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.toolbar .fchip.on{background:#fff;color:#111;border-color:#fff}
+.toolbar select{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13.5px;font-weight:700}
+.toolbar .res{margin-left:auto;color:var(--mut);font-size:13px;font-weight:700}
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:#3a3a40}
+.card .ph{position:relative;aspect-ratio:1/1;background:#f6f6f6;overflow:hidden;cursor:pointer}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.card:hover .ph img{transform:scale(1.05)}
+.badge{position:absolute;top:10px;left:10px;z-index:2;background:#111;color:#fff;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 10px}
+.badge.sale{background:var(--red)}
+.badge.new{background:var(--volt);color:#111}
+.heart{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;font-size:17px}
+.heart.on{color:#e11d48}
+.view360{position:absolute;bottom:10px;left:10px;z-index:2;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:5px 10px;letter-spacing:.08em}
+.card .bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:16px;font-weight:800;line-height:1.3}
+.card .col{color:var(--mut);font-size:13px}
+.card .pr{font-weight:900;font-size:17px;margin-top:auto}
+.card .pr s{color:var(--mut);font-size:14px;font-weight:700;margin-right:6px}
+.card .pr .off{color:var(--volt);font-size:13px}
+.quick{display:flex;gap:8px;margin-top:10px}
+.quick .btn{flex:1;padding:11px 10px;font-size:13.5px}
+.quick .mini{padding:11px 14px}
+/* campaign */
+.camp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.camp figure{border-radius:20px;overflow:hidden;position:relative;min-height:340px;border:1px solid var(--line)}
+.camp img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.camp figcaption{position:absolute;left:18px;bottom:16px;right:18px;z-index:2}
+.camp figcaption h3{font-size:26px;font-weight:900;text-transform:uppercase;line-height:1.05;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.camp figcaption p{color:#eee;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+/* recent */
+.recent-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px}
+.recent-row .rc{flex:0 0 150px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0}
+.recent-row img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f6f6f6}
+.recent-row b{display:block;font-size:12.5px;padding:8px 10px 2px;line-height:1.3}
+.recent-row span{display:block;font-size:12px;color:var(--mut);padding:0 10px 10px}
+/* newsletter + footer */
+.news{background:var(--volt);color:#111;border-radius:22px;padding:34px 26px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.news h2{font-size:clamp(24px,4vw,36px);font-weight:900;text-transform:uppercase;line-height:1.05}
+.news form{display:flex;gap:8px;flex-wrap:wrap}
+.news input{background:#fff;border:0;border-radius:999px;padding:13px 18px;min-width:240px;color:#111;outline:0}
+.news .btn{background:#111;color:#fff;border-color:#111}
+footer.site{border-top:1px solid var(--line);padding:44px 0 90px;margin-top:20px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px}
+footer h4{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+footer a{display:block;color:#d8d8d2;text-decoration:none;padding:4px 0;font-size:14.5px}
+footer a:hover{color:var(--volt)}
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);background:#121214;z-index:90;transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+.drawer header{padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.drawer header h3{font-size:19px;font-weight:900;text-transform:uppercase}
+.drawer .items{flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.citem{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+.citem img{width:78px;height:78px;object-fit:cover;border-radius:10px;background:#f6f6f6}
+.citem .ci-b{flex:1;min-width:0}
+.citem b{font-size:13.5px;line-height:1.3;display:block}
+.citem .sz{color:var(--mut);font-size:12.5px}
+.qty{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;margin-top:8px}
+.qty button{width:28px;height:28px;font-size:16px;font-weight:900}
+.qty span{min-width:24px;text-align:center;font-weight:800;font-size:13px}
+.drawer .foot{padding:16px 18px;border-top:1px solid var(--line)}
+.drawer .tot{display:flex;justify-content:space-between;font-weight:900;font-size:17px;margin-bottom:12px}
+.empty{color:var(--mut);text-align:center;padding:40px 10px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:95;display:none;align-items:flex-start;justify-content:center;padding:18px;overflow-y:auto;background:rgba(0,0,0,.72)}
+.modal.on{display:flex}
+.modal .box{background:#131315;border:1px solid var(--line);border-radius:20px;width:min(1020px,100%);margin:auto;position:relative;overflow:hidden}
+.modal .x{position:absolute;top:12px;right:12px;z-index:5;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid var(--line);font-size:18px;color:#fff}
+.detail{display:grid;grid-template-columns:1.1fr .9fr}
+.detail .stage-view{min-height:380px;border-radius:0}
+.detail .db{padding:26px 24px;display:flex;flex-direction:column;gap:13px}
+.sizegrid{display:flex;gap:8px;flex-wrap:wrap}
+.sizegrid button{min-width:52px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-weight:800;font-size:14px;background:var(--panel)}
+.sizegrid button.on{background:#fff;color:#111;border-color:#fff}
+.checkform{display:grid;gap:10px;padding:22px}
+.checkform input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;outline:0}
+.checkform input:focus{border-color:var(--volt)}
+.checkform label{font-size:13px;font-weight:800;color:var(--mut)}
+.confirm{padding:34px 26px;text-align:center}
+.confirm .big{font-size:52px}
+.confirm h3{font-size:26px;font-weight:900;margin:10px 0}
+.ref{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:12px;font-weight:900;letter-spacing:.08em;margin:14px 0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:#fff;color:#111;font-weight:800;padding:13px 20px;border-radius:999px;z-index:120;opacity:0;transition:all .3s ease;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:92vw;text-align:center;font-size:14px}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.stickbuy{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(11,11,12,.95);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;justify-content:space-between;align-items:center;gap:12px}
+.stickbuy b{font-size:14px}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}.coll-grid{grid-template-columns:repeat(3,1fr)}.stage-top{grid-template-columns:1fr}.camp{grid-template-columns:1fr}.foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){
+  nav.main{display:none}
+  .searchbox input{width:86px}
+  .hero{min-height:560px;height:88vh}
+  .hero-copy{padding-bottom:96px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card .bd{padding:12px}
+  .card h3{font-size:13.5px}
+  .quick .btn{padding:10px 6px;font-size:12px}
+  .coll-grid{grid-template-columns:repeat(2,1fr)}
+  .coll{min-height:150px}
+  section{padding:44px 0}
+  .detail{grid-template-columns:1fr}
+  .stage-view{min-height:340px}
+  .toolbar .res{display:none}
+  .stickbuy.on{display:flex}
+  footer.site{padding-bottom:150px}
+}
+@media(max-width:400px){.grid{grid-template-columns:1fr 1fr}.card h3{font-size:12.5px}.searchbox{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="disclaimer">Independent <b>VERTEX WEB</b> concept demo — <b>not an official Nike store</b> · Prices are a 8 Dec 2026 catalog snapshot (USD) · Checkout is a concept demo — no payment, no real order</div>
+<header class="site">
+  <div class="wrap hd">
+    <a class="logo" href="#top">CONCEPT<span>/</span>FLAGSHIP<small>VERTEX WEB · NIKE CONCEPT</small></a>
+    <nav class="main" aria-label="Collections">
+      <button data-nav="all" class="on">All</button>
+      <button data-nav="men">Men</button>
+      <button data-nav="women">Women</button>
+      <button data-nav="kids">Kids</button>
+      <button data-nav="jordan">Jordan</button>
+      <button data-nav="running">Running</button>
+    </nav>
+    <div class="sp"></div>
+    <label class="searchbox" aria-label="Search products">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#a9a9ad" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search shoes…" autocomplete="off">
+    </label>
+    <button class="iconbtn" id="wishBtn" aria-label="Wishlist">♥<span class="count" id="wishCount" hidden>0</span></button>
+    <button class="iconbtn" id="bagBtn" aria-label="Shopping bag">
+      <svg viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="count" id="bagCount" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero" style="padding:0" aria-label="Featured campaigns">
+    <div class="slide on"><img src="demo-nike-assets/hero-runners-city.jpg" alt="Nike runners in the city at night — real campaign photography"><div class="hero-copy"><div class="hero-kicker">New season · Running</div><h1>Run the<br>night<em>.</em></h1><p>Real campaign photography. Real shoes. A full concept store built by VERTEX WEB — drag the turntable, pick a size, fill the bag.</p><div class="hero-cta"><a class="btn" href="#shop">Explore collection</a><a class="btn ghost" href="#stage">Shop now — 360° view</a></div></div></div>
+    <div class="slide"><img src="demo-nike-assets/hero-runner-red.webp" alt="Nike runner in red — real campaign photography"><div class="hero-copy"><div class="hero-kicker">Speed · Vaporfly</div><h1>Built for<br>fast<em>.</em></h1><p>Race-day shoes from the catalog snapshot — Vaporfly 4, Pegasus Premium and more, with real multi-angle photos.</p><div class="hero-cta"><a class="btn" href="#shop">Shop running</a><a class="btn ghost" href="#stage">See the turntable</a></div></div></div>
+    <div class="slide"><img src="demo-nike-assets/hero-basketball.webp" alt="Nike basketball campaign — real photography"><div class="hero-copy"><div class="hero-kicker">Jordan · Icons</div><h1>Legends<br>never fade<em>.</em></h1><p>Air Jordan 1 High OG “Royal” and the AJ1 Low family — the icons, presented the way they deserve.</p><div class="hero-cta"><a class="btn" href="#shop">Shop Jordan</a><a class="btn ghost" href="#stage">360° view</a></div></div></div>
+    <div class="slide"><img src="demo-nike-assets/hero-training.jpg" alt="Nike women's training — real campaign photography"><div class="hero-copy"><div class="hero-kicker">Women · Training</div><h1>Move<br>your way<em>.</em></h1><p>Women's running and training — Pegasus Plus, Vomero Plus, Superfly and Revolution 8.</p><div class="hero-cta"><a class="btn" href="#shop">Shop women</a><a class="btn ghost" href="#stage">See the turntable</a></div></div></div>
+    <div class="hero-nav">
+      <div class="dots" id="heroDots" role="tablist" aria-label="Hero slides"></div>
+      <button class="arrowbtn" id="heroPrev" aria-label="Previous slide">‹</button>
+      <button class="arrowbtn" id="heroNext" aria-label="Next slide">›</button>
+    </div>
+    <div class="hero-prog" id="heroProg"></div>
+  </section>
+
+  <!-- TURNTABLE STAGE -->
+  <section id="stage">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>360° Turntable</h2><p style="margin-top:8px">Drag the shoe to turn it. Every frame is a real photograph — side, three-quarter, top, heel, sole.</p></div><div class="mut" style="font-size:13px;font-weight:700">4–6 REAL ANGLES PER SHOE · NO 3D RENDER</div></div>
+      <div class="stage">
+        <div class="stage-top">
+          <div class="stage-view" id="stageView">
+            <img id="stageImg" src="demo-nike-assets/pegasus-premium-men.jpg" alt="Nike Pegasus Premium — side view">
+            <span class="stage-badge">360° · DRAG TO TURN</span>
+            <span class="stage-count" id="stageCount">01 / 05 · SIDE</span>
+            <span class="stage-hint">← Drag left / right to rotate →</span>
+          </div>
+          <div class="stage-side">
+            <div class="chips" id="stageChips" role="tablist" aria-label="Featured products"></div>
+            <h3 id="stageName">Nike Pegasus Premium</h3>
+            <div class="mut" id="stageColor" style="font-size:14px">Men's Road Running Shoes · Smokey Blue</div>
+            <div class="price" id="stagePrice">$220</div>
+            <div class="thumbs" id="stageThumbs"></div>
+            <div class="stage-ctrl">
+              <button class="mini" id="stagePrev">‹ Prev view</button>
+              <button class="mini" id="stageNext">Next view ›</button>
+              <button class="mini on" id="stageAuto" aria-pressed="true">⟳ Auto-rotate</button>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn" id="stageAdd" style="flex:1">Quick add — pick size</button>
+              <button class="mini" id="stageDetail">Full details</button>
+            </div>
+            <p class="mut" style="font-size:13px">Photos: real Nike catalog photography (snapshot 8 Dec 2026). <a href="#" id="stageNike" target="_blank" rel="noopener" style="color:var(--volt)">View on Nike.com ↗</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS -->
+  <section id="collections" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head"><h2>Collections</h2><p>Five ways in. Tap a collection to filter the full catalog instantly.</p></div>
+      <div class="coll-grid" id="collGrid"></div>
+    </div>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head"><h2>Shop all shoes</h2><p>18 models from the 8 Dec 2026 catalog snapshot. Search, filter, sort — then quick-add your size.</p></div>
+      <div class="toolbar">
+        <button class="fchip on" data-f="all">All 18</button>
+        <button class="fchip" data-f="men">Men</button>
+        <button class="fchip" data-f="women">Women</button>
+        <button class="fchip" data-f="kids">Kids</button>
+        <button class="fchip" data-f="jordan">Jordan</button>
+        <button class="fchip" data-f="running">Running</button>
+        <button class="fchip" data-f="sneakers">Sneakers</button>
+        <button class="fchip" data-f="sale">On sale</button>
+        <select id="sort" aria-label="Sort products">
+          <option value="feat">Sort: Featured</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="disc">Biggest discount</option>
+        </select>
+        <span class="res" id="resCount"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="mut" id="noRes" style="display:none;text-align:center;padding:30px 0">No shoes match that search. Try another word or collection.</p>
+    </div>
+  </section>
+
+  <!-- CAMPAIGN -->
+  <section id="campaign" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head"><h2>Move in the real world</h2><p>Editorial campaign photography from Nike — the same images that open the store.</p></div>
+      <div class="camp">
+        <figure><img src="demo-nike-assets/campaign-athlete.jpg" alt="Athlete under stadium lights — Nike campaign photography" loading="lazy"><figcaption><h3>Under the lights</h3><p>Training, racing, showing up — every day.</p></figcaption></figure>
+        <figure><img src="demo-nike-assets/hero-volt-shoe.webp" alt="Nike Volt running shoe — real campaign photography" loading="lazy"><figcaption><h3>Volt energy</h3><p>One shoe, one statement. Shop the running collection.</p></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECENTLY VIEWED -->
+  <section id="recent" style="padding-top:10px;display:none">
+    <div class="wrap">
+      <div class="sec-head"><h2>Recently viewed</h2></div>
+      <div class="recent-row" id="recentRow"></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="news">
+        <div><h2>Get the next drop first</h2><p style="font-weight:600">Concept newsletter — demo only, nothing is sent anywhere.</p></div>
+        <form id="newsForm"><input type="email" required placeholder="Your email address" aria-label="Email address"><button class="btn" type="submit">Join — it's a demo</button></form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="logo" href="#top" style="font-size:22px">CONCEPT<span>/</span>FLAGSHIP</a>
+      <p class="mut" style="margin-top:10px;max-width:420px;font-size:14.5px">An independent <b style="color:#fff">VERTEX WEB</b> concept demo — a full working Nike-inspired flagship store. <b style="color:#fff">Not an official Nike store</b> and not affiliated with Nike, Inc. Product names, photos and prices are a catalog snapshot from 8 Dec 2026, shown for demonstration. Checkout is a concept flow: no payment is taken and no real order is placed.</p>
+      <p class="mut" style="margin-top:12px;font-size:13px">Full interactive store (with account &amp; saved orders) lives in Muse as the Nike Concept Flagship Store artifact.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="#shop" data-foot="men">Men</a><a href="#shop" data-foot="women">Women</a><a href="#shop" data-foot="kids">Kids</a><a href="#shop" data-foot="jordan">Jordan</a><a href="#shop" data-foot="running">Running</a>
+    </div>
+    <div>
+      <h4>VERTEX WEB — Tanger</h4>
+      <a href="https://vertex-web-tanger.onrender.com/" target="_blank" rel="noopener">vertex-web-tanger.onrender.com ↗</a>
+      <a href="https://wa.me/212693981822" target="_blank" rel="noopener">WhatsApp +212 693-981822</a>
+      <a href="https://www.instagram.com/vertex_web1" target="_blank" rel="noopener">Instagram @vertex_web1</a>
+      <p class="mut" style="margin-top:10px;font-size:13px">Sites from 900 DH · E-commerce from 4,900 DH · Delivery 7–14 days</p>
+    </div>
+  </div>
+</footer>
+
+<div class="stickbuy" id="stickBuy"><div><b id="stickName"></b><div class="mut" style="font-size:12.5px" id="stickPrice"></div></div><button class="btn" id="stickBtn" style="padding:11px 20px">Quick add</button></div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <header><h3>Your bag <span class="mut" id="drawerCount"></span></h3><button class="iconbtn" id="drawerClose" aria-label="Close bag">✕</button></header>
+  <div class="items" id="drawerItems"></div>
+  <div class="foot" id="drawerFoot" style="display:none">
+    <div class="tot"><span>Subtotal</span><span id="drawerTotal"></span></div>
+    <p class="mut" style="font-size:12.5px;margin-bottom:12px">Concept demo — no payment, no real order.</p>
+    <button class="btn block" id="checkoutBtn">Checkout (concept demo)</button>
+  </div>
+</aside>
+
+<div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-label="Product details">
+  <div class="box"><button class="x" data-close="detailModal" aria-label="Close">✕</button><div class="detail" id="detailBody"></div></div>
+</div>
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Concept checkout">
+  <div class="box" style="max-width:560px"><button class="x" data-close="checkoutModal" aria-label="Close">✕</button>
+    <div id="checkoutBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const PRODUCTS = [{"id": "pegasus-premium-men", "productId": "28421067167578707", "name": "Nike Pegasus Premium Men's Road Running Shoes (Smokey Blue)", "price": "$220", "salePrice": null, "color": "Blue", "url": "https://www.nike.com/t/pegasus-premium-mens-road-running-shoes-kWXqW9yR/HQ2592-023", "collections": ["men", "running"], "tag": "new", "image": "demo-nike-assets/pegasus-premium-men.jpg"}, {"id": "pegasus-42-men", "productId": "28951733941111368", "name": "Nike Pegasus 42 Men's Road Running Shoes (Football Grey)", "price": "$155", "salePrice": null, "color": "Grey", "url": "https://www.nike.com/t/pegasus-42-mens-road-running-shoes-S1bYkOza/IQ0454-001", "collections": ["men", "running"], "tag": "best", "image": "demo-nike-assets/pegasus-42-men.jpg"}, {"id": "af1-white", "productId": "3480912475324833", "name": "Nike Air Force 1 '07 Men's Shoes (White)", "price": "$115", "salePrice": null, "color": "White", "url": "https://www.nike.com/t/air-force-1-07-mens-shoes-DZejrQoC/CT2302-100", "collections": ["men", "sneakers"], "tag": "best", "image": "demo-nike-assets/af1-white.jpg"}, {"id": "af1-black", "productId": "4952788694788348", "name": "Nike Air Force 1 '07 Men's Shoes (Black)", "price": "$115", "salePrice": null, "color": "Black", "url": "https://www.nike.com/t/air-force-1-07-mens-shoes-DZejrQoC/CW2288-001", "collections": ["men", "sneakers"], "tag": "trending", "image": "demo-nike-assets/af1-black.jpg"}, {"id": "vaporfly-4-women", "productId": "25262502083378089", "name": "Nike Vaporfly 4 Women's Road Racing Shoes (Violet Mist)", "price": "$270", "salePrice": "$216.97", "color": "Purple", "url": "https://www.nike.com/t/vaporfly-4-womens-road-racing-shoes-hVz16nSu/HF6412-503", "collections": ["women", "running"], "tag": "trending", "image": "demo-nike-assets/vaporfly-4-women.jpg"}, {"id": "pegasus-plus-women", "productId": "28677983671868282", "name": "Nike Pegasus Plus 2 Women's Road Running Shoes (Silver Lilac)", "price": "$170", "salePrice": null, "color": "Purple", "url": "https://www.nike.com/t/pegasus-plus-2-womens-road-running-shoes-IApQlsjO/IM2543-001", "collections": ["women", "running"], "tag": "new", "image": "demo-nike-assets/pegasus-plus-women.jpg"}, {"id": "vomero-plus-women", "productId": "33364301966550438", "name": "Nike Vomero Plus Women's Road Running Shoes (Black)", "price": "$180", "salePrice": null, "color": "Black", "url": "https://www.nike.com/t/vomero-plus-womens-road-running-shoes-8AH6updi/HV8154-010", "collections": ["women", "running"], "tag": "best", "image": "demo-nike-assets/vomero-plus-women.jpg"}, {"id": "pegasus-premium-women", "productId": "28840453872280137", "name": "Nike Pegasus Premium Women's Road Running Shoes (Summit White)", "price": "$220", "salePrice": null, "color": "White", "url": "https://www.nike.com/t/pegasus-premium-womens-road-running-shoes-OHKEqA2b/IR0836-100", "collections": ["women", "running"], "tag": "new", "image": "demo-nike-assets/pegasus-premium-women.jpg"}, {"id": "superfly-women", "productId": "27534789616115976", "name": "Nike Air Superfly Women's Shoes (Pink Rise)", "price": "$105", "salePrice": "$71.97", "color": "Pink", "url": "https://www.nike.com/t/air-superfly-womens-shoes-QN4BTbYU/HQ7955-601", "collections": ["women", "sneakers"], "tag": "trending", "image": "demo-nike-assets/superfly-women.jpg"}, {"id": "revolution-8-women", "productId": "29126912286934988", "name": "Nike Revolution 8 Women's Road Running Shoes (Summit White)", "price": "$75", "salePrice": "$63.97", "color": "White", "url": "https://www.nike.com/t/revolution-8-womens-road-running-shoes-X7DyH5j4/HJ8485-115", "collections": ["women", "running"], "tag": "best", "image": "demo-nike-assets/revolution-8-women.jpg"}, {"id": "aj1-royal", "productId": "29074341578856592", "name": "Air Jordan 1 High OG \"Royal\"", "price": "$185", "salePrice": null, "color": "Black/White/Game Royal", "url": "https://www.nike.com/t/air-jordan-1-high-og-royal-mens-shoes-FO6hGtmD/IQ5495-005", "collections": ["men", "jordan", "sneakers"], "tag": "trending", "image": "demo-nike-assets/aj1-royal.jpg"}, {"id": "aj1-low-white", "productId": "5829390970439627", "name": "Air Jordan 1 Low", "price": "$120", "salePrice": null, "color": "White/White/White", "url": "https://www.nike.com/t/air-jordan-1-low-mens-shoes-w9HO9jOz/553558-136", "collections": ["men", "jordan", "sneakers"], "tag": "best", "image": "demo-nike-assets/aj1-low-white.jpg"}, {"id": "aj1-low-black", "productId": "38546448928332769", "name": "Air Jordan 1 Low SE Men's Shoes (Black)", "price": "$130", "salePrice": null, "color": "Black", "url": "https://www.nike.com/t/air-jordan-1-low-se-mens-shoes-r4hJb1/IQ5490-007", "collections": ["men", "jordan", "sneakers"], "tag": "new", "image": "demo-nike-assets/aj1-low-black.jpg"}, {"id": "aj1-low-lime", "productId": "29653058210962375", "name": "Air Jordan 1 Low SE", "price": "$130", "salePrice": "$110.97", "color": "Lime Blast/Lime Blast/Anthracite", "url": "https://www.nike.com/t/air-jordan-1-low-se-mens-shoes-r4hJb1/IV6501-337", "collections": ["men", "jordan", "sneakers"], "tag": "trending", "image": "demo-nike-assets/aj1-low-lime.jpg"}, {"id": "flex-runner-kids", "productId": "28365168869749982", "name": "Nike Flex Runner 4 Little Kids' Shoes (Black)", "price": "$45", "salePrice": "$29.97", "color": "Black", "url": "https://www.nike.com/t/flex-runner-4-little-kids-shoes-fhDFuBSM/IF2894-010", "collections": ["kids", "running"], "tag": "best", "image": "demo-nike-assets/flex-runner-kids.jpg"}, {"id": "cosmic-runner-kids", "productId": "28674457562173899", "name": "Nike Cosmic Runner Big Kids' Shoes (Light Current Blue)", "price": "$57", "salePrice": "$45.97", "color": "Blue", "url": "https://www.nike.com/t/cosmic-runner-big-kids-shoes-Ua3qA0Nz/IR1518-412", "collections": ["kids", "running"], "tag": "new", "image": "demo-nike-assets/cosmic-runner-kids.jpg"}, {"id": "force1-shine-kids", "productId": "29160244636918499", "name": "Nike Force 1 Low \"Shine\"", "price": "$70", "salePrice": null, "color": "Smoke Grey/Vast Grey/Metallic Silver", "url": "https://www.nike.com/t/force-1-low-shine-little-kids-shoes-3JNSvS/IQ7192-001", "collections": ["kids", "sneakers"], "tag": "trending", "image": "demo-nike-assets/force1-shine-kids.jpg"}, {"id": "flex-runner-red-kids", "productId": "27467822982814589", "name": "Nike Flex Runner 3 Little Kids' Shoes (University Red)", "price": "$50", "salePrice": "$25.97", "color": "Red", "url": "https://www.nike.com/t/flex-runner-3-little-kids-shoes-7SJRS0XY/FN1449-600", "collections": ["kids", "running"], "tag": "best", "image": "demo-nike-assets/flex-runner-red-kids.jpg"}];
+const VIEWS = {"pegasus-premium-men": [{"label": "Side", "image": "demo-nike-assets/pegasus-premium-men.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/pegasus-premium-men-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/pegasus-premium-men-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/pegasus-premium-men-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/pegasus-premium-men-sole.jpg"}], "pegasus-42-men": [{"label": "Side", "image": "demo-nike-assets/pegasus-42-men.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/pegasus-42-men-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/pegasus-42-men-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/pegasus-42-men-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/pegasus-42-men-sole.jpg"}], "af1-white": [{"label": "Side", "image": "demo-nike-assets/af1-white.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/af1-white-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/af1-white-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/af1-white-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/af1-white-sole.jpg"}], "af1-black": [{"label": "Side", "image": "demo-nike-assets/af1-black.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/af1-black-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/af1-black-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/af1-black-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/af1-black-sole.jpg"}], "vaporfly-4-women": [{"label": "Side", "image": "demo-nike-assets/vaporfly-4-women.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/vaporfly-4-women-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/vaporfly-4-women-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/vaporfly-4-women-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/vaporfly-4-women-sole.jpg"}], "pegasus-plus-women": [{"label": "Side", "image": "demo-nike-assets/pegasus-plus-women.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/pegasus-plus-women-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/pegasus-plus-women-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/pegasus-plus-women-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/pegasus-plus-women-sole.jpg"}], "vomero-plus-women": [{"label": "Side", "image": "demo-nike-assets/vomero-plus-women.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/vomero-plus-women-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/vomero-plus-women-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/vomero-plus-women-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/vomero-plus-women-sole.jpg"}, {"label": "On foot", "image": "demo-nike-assets/vomero-plus-women-onfoot.jpg"}], "pegasus-premium-women": [{"label": "Side", "image": "demo-nike-assets/pegasus-premium-women.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/pegasus-premium-women-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/pegasus-premium-women-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/pegasus-premium-women-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/pegasus-premium-women-sole.jpg"}], "superfly-women": [{"label": "Side", "image": "demo-nike-assets/superfly-women.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/superfly-women-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/superfly-women-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/superfly-women-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/superfly-women-sole.jpg"}], "revolution-8-women": [{"label": "Side", "image": "demo-nike-assets/revolution-8-women.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/revolution-8-women-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/revolution-8-women-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/revolution-8-women-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/revolution-8-women-sole.jpg"}], "aj1-royal": [{"label": "Side", "image": "demo-nike-assets/aj1-royal.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/aj1-royal-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/aj1-royal-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/aj1-royal-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/aj1-royal-sole.jpg"}], "aj1-low-white": [{"label": "Side", "image": "demo-nike-assets/aj1-low-white.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/aj1-low-white-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/aj1-low-white-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/aj1-low-white-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/aj1-low-white-sole.jpg"}], "aj1-low-black": [{"label": "Side", "image": "demo-nike-assets/aj1-low-black.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/aj1-low-black-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/aj1-low-black-top.jpg"}, {"label": "Sole", "image": "demo-nike-assets/aj1-low-black-sole.jpg"}, {"label": "On foot", "image": "demo-nike-assets/aj1-low-black-onfoot.jpg"}], "aj1-low-lime": [{"label": "Side", "image": "demo-nike-assets/aj1-low-lime.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/aj1-low-lime-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/aj1-low-lime-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/aj1-low-lime-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/aj1-low-lime-sole.jpg"}], "flex-runner-kids": [{"label": "Side", "image": "demo-nike-assets/flex-runner-kids.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/flex-runner-kids-tq.jpg"}, {"label": "Heel detail", "image": "demo-nike-assets/flex-runner-kids-detail.jpg"}, {"label": "Sole", "image": "demo-nike-assets/flex-runner-kids-sole.jpg"}], "cosmic-runner-kids": [{"label": "Side", "image": "demo-nike-assets/cosmic-runner-kids.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/cosmic-runner-kids-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/cosmic-runner-kids-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/cosmic-runner-kids-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/cosmic-runner-kids-sole.jpg"}], "force1-shine-kids": [{"label": "Side", "image": "demo-nike-assets/force1-shine-kids.jpg"}, {"label": "Three-quarter", "image": "demo-nike-assets/force1-shine-kids-tq.jpg"}, {"label": "Top", "image": "demo-nike-assets/force1-shine-kids-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/force1-shine-kids-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/force1-shine-kids-sole.jpg"}], "flex-runner-red-kids": [{"label": "Side", "image": "demo-nike-assets/flex-runner-red-kids.jpg"}, {"label": "Detail", "image": "demo-nike-assets/flex-runner-red-kids-detail.jpg"}, {"label": "Top", "image": "demo-nike-assets/flex-runner-red-kids-top.jpg"}, {"label": "Heel", "image": "demo-nike-assets/flex-runner-red-kids-heel.jpg"}, {"label": "Sole", "image": "demo-nike-assets/flex-runner-red-kids-sole.jpg"}]};
+const HEROES = [
+  {img:"demo-nike-assets/hero-runners-city.jpg"},
+  {img:"demo-nike-assets/hero-runner-red.webp"},
+  {img:"demo-nike-assets/hero-basketball.webp"},
+  {img:"demo-nike-assets/hero-training.jpg"}
+];
+</script>
+
+<script>
+"use strict";
+/* ---------- helpers & state ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const money = n => "$" + n.toFixed(2).replace(/\.00$/, "");
+const num = p => parseFloat((p.salePrice || p.price).replace(/[^0-9.]/g, ""));
+const disc = p => p.salePrice ? Math.round((1 - num(p) / parseFloat(p.price.replace(/[^0-9.]/g, ""))) * 100) : 0;
+const byId = id => PRODUCTS.find(p => p.id === id);
+const viewsOf = p => VIEWS[p.id] || [{ image: p.image, label: "Side" }];
+const shortName = p => p.name.replace(/^Nike /, "").replace(/^Air /, "Air ");
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem("vertex-nike-" + k)) ?? d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem("vertex-nike-" + k, JSON.stringify(v)); } catch (e) {} }
+};
+let cart = store.get("cart", []);       // {id,size,qty}
+let wish = store.get("wish", []);       // [id]
+let recent = store.get("recent", []);   // [id]
+let filter = "all", query = "", sortBy = "feat";
+let toastTimer = null;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("on"), 2600);
+}
+function saveAll() { store.set("cart", cart); store.set("wish", wish); store.set("recent", recent); updateBadges(); }
+function cartCount() { return cart.reduce((a, c) => a + c.qty, 0); }
+function cartTotal() { return cart.reduce((a, c) => a + num(byId(c.id)) * c.qty, 0); }
+function updateBadges() {
+  const bc = $("#bagCount"), wc = $("#wishCount");
+  bc.hidden = cartCount() === 0; bc.textContent = cartCount();
+  wc.hidden = wish.length === 0; wc.textContent = wish.length;
+}
+function sizesFor(p) {
+  if (p.collections.includes("kids")) return ["10C", "11C", "12C", "13C", "1Y", "2Y", "3Y"];
+  if (p.collections.includes("women") && !p.collections.includes("men")) return ["5", "6", "7", "8", "9", "10", "11"];
+  return ["7", "8", "9", "10", "11", "12", "13"];
+}
+function addToBag(id, size) {
+  const line = cart.find(c => c.id === id && c.size === size);
+  if (line) line.qty++; else cart.push({ id, size, qty: 1 });
+  saveAll(); renderDrawer();
+  toast("Added to bag — " + shortName(byId(id)) + " (US " + size + ")");
+}
+function toggleWish(id) {
+  wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id];
+  saveAll(); renderGrid();
+  toast(wish.includes(id) ? "Saved to wishlist ♥" : "Removed from wishlist");
+}
+function pushRecent(id) {
+  recent = [id, ...recent.filter(x => x !== id)].slice(0, 8);
+  saveAll(); renderRecent();
+}
+
+/* ---------- hero slideshow ---------- */
+let heroIdx = 0, heroTimer = null, heroStart = Date.now();
+const slides = $$(".slide"), dotsBox = $("#heroDots");
+slides.forEach((_, i) => {
+  const d = document.createElement("i");
+  d.setAttribute("role", "tab"); d.setAttribute("aria-label", "Slide " + (i + 1));
+  d.addEventListener("click", () => showHero(i, true));
+  dotsBox.appendChild(d);
+});
+function showHero(i, manual) {
+  heroIdx = (i + slides.length) % slides.length;
+  slides.forEach((s, j) => s.classList.toggle("on", j === heroIdx));
+  Array.from(dotsBox.children).forEach((d, j) => d.classList.toggle("on", j === heroIdx));
+  heroStart = Date.now();
+  if (manual) restartHero();
+}
+function restartHero() { clearInterval(heroTimer); heroTimer = setInterval(() => showHero(heroIdx + 1), 6000); }
+$("#heroPrev").addEventListener("click", () => showHero(heroIdx - 1, true));
+$("#heroNext").addEventListener("click", () => showHero(heroIdx + 1, true));
+setInterval(() => { $("#heroProg").style.width = Math.min(100, (Date.now() - heroStart) / 60) + "%"; }, 100);
+showHero(0); restartHero();
+/* swipe on hero */
+let hx = null;
+$("#hero").addEventListener("pointerdown", e => { hx = e.clientX; });
+$("#hero").addEventListener("pointerup", e => {
+  if (hx === null) return;
+  const dx = e.clientX - hx; hx = null;
+  if (Math.abs(dx) > 40) showHero(heroIdx + (dx < 0 ? 1 : -1), true);
+});
+
+/* ---------- turntable stage ---------- */
+const FEATURED = ["pegasus-premium-men", "vaporfly-4-women", "aj1-royal", "af1-black"];
+let stagePid = FEATURED[0], stageView = 0, stageAuto = true, stageTimer = null;
+const stageImg = $("#stageImg"), stageViewEl = $("#stageView");
+function stageProduct() { return byId(stagePid); }
+function renderStageChips() {
+  $("#stageChips").innerHTML = FEATURED.map(id => {
+    const p = byId(id);
+    return `<button class="chip${id === stagePid ? " on" : ""}" data-sp="${id}">${shortName(p).split(" (")[0].slice(0, 22)}</button>`;
+  }).join("");
+  $$("#stageChips [data-sp]").forEach(b => b.addEventListener("click", () => setStage(b.dataset.sp)));
+}
+function renderStage() {
+  const p = stageProduct(), vs = viewsOf(p);
+  stageView = Math.min(stageView, vs.length - 1);
+  stageImg.src = vs[stageView].image;
+  stageImg.alt = p.name + " — " + vs[stageView].label + " view";
+  $("#stageCount").textContent = String(stageView + 1).padStart(2, "0") + " / " + String(vs.length).padStart(2, "0") + " · " + vs[stageView].label.toUpperCase();
+  $("#stageName").textContent = shortName(p);
+  $("#stageColor").textContent = p.name.replace(/^Nike /, "").replace(shortName(p), "").trim() + " · " + p.color;
+  const pr = $("#stagePrice");
+  pr.innerHTML = p.salePrice ? `<s>${p.price}</s> ${p.salePrice} <span class="sale">−${disc(p)}%</span>` : p.price;
+  $("#stageNike").href = p.url;
+  $("#stageThumbs").innerHTML = vs.map((v, i) =>
+    `<button class="${i === stageView ? "on" : ""}" data-v="${i}" aria-label="${v.label} view"><img src="${v.image}" alt="" loading="lazy"><span>${v.label}</span></button>`).join("");
+  $$("#stageThumbs [data-v]").forEach(b => b.addEventListener("click", () => { stageView = +b.dataset.v; renderStage(); restartStageAuto(); }));
+  $("#stickName").textContent = shortName(p);
+  $("#stickPrice").textContent = (p.salePrice || p.price) + " · " + p.color;
+}
+function setStage(id) { stagePid = id; stageView = 0; renderStageChips(); renderStage(); restartStageAuto(); pushRecent(id); }
+function restartStageAuto() {
+  clearInterval(stageTimer);
+  if (!stageAuto) return;
+  stageTimer = setInterval(() => { stageView = (stageView + 1) % viewsOf(stageProduct()).length; renderStage(); }, 2600);
+}
+$("#stagePrev").addEventListener("click", () => { stageView = (stageView - 1 + viewsOf(stageProduct()).length) % viewsOf(stageProduct()).length; renderStage(); restartStageAuto(); });
+$("#stageNext").addEventListener("click", () => { stageView = (stageView + 1) % viewsOf(stageProduct()).length; renderStage(); restartStageAuto(); });
+$("#stageAuto").addEventListener("click", e => {
+  stageAuto = !stageAuto; e.currentTarget.classList.toggle("on", stageAuto);
+  e.currentTarget.setAttribute("aria-pressed", String(stageAuto));
+  e.currentTarget.textContent = stageAuto ? "⟳ Auto-rotate" : "❚❚ Paused"; restartStageAuto();
+});
+$("#stageAdd").addEventListener("click", () => openDetail(stagePid, true));
+$("#stageDetail").addEventListener("click", () => openDetail(stagePid, false));
+$("#stickBtn").addEventListener("click", () => openDetail(stagePid, true));
+/* drag to turn */
+let dragX = null, dragMoved = 0;
+stageViewEl.addEventListener("pointerdown", e => { dragX = e.clientX; dragMoved = 0; stageViewEl.classList.add("dragging"); stageViewEl.setPointerCapture(e.pointerId); });
+stageViewEl.addEventListener("pointermove", e => {
+  if (dragX === null) return;
+  const dx = e.clientX - dragX;
+  if (Math.abs(dx) > 55) {
+    const vs = viewsOf(stageProduct());
+    stageView = (stageView + (dx < 0 ? 1 : -1) + vs.length) % vs.length;
+    dragX = e.clientX; dragMoved++; renderStage(); restartStageAuto();
+  }
+});
+["pointerup", "pointercancel"].forEach(ev => stageViewEl.addEventListener(ev, () => { dragX = null; stageViewEl.classList.remove("dragging"); }));
+stageViewEl.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { stageView = (stageView + 1) % viewsOf(stageProduct()).length; renderStage(); }
+  if (e.key === "ArrowLeft") { stageView = (stageView - 1 + viewsOf(stageProduct()).length) % viewsOf(stageProduct()).length; renderStage(); }
+});
+stageViewEl.tabIndex = 0;
+renderStageChips(); renderStage(); restartStageAuto();
+
+/* ---------- collections ---------- */
+const COLLDEF = [
+  ["men", "Men", "pegasus-premium-men"], ["women", "Women", "pegasus-premium-women"],
+  ["kids", "Kids", "cosmic-runner-kids"], ["jordan", "Jordan", "aj1-royal"], ["running", "Running", "vaporfly-4-women"]
+];
+$("#collGrid").innerHTML = COLLDEF.map(([k, label, pid]) => {
+  const p = byId(pid), n = PRODUCTS.filter(x => x.collections.includes(k)).length;
+  return `<button class="coll" data-coll="${k}"><img src="${p.image}" alt="${label} collection — ${p.name}" loading="lazy"><i>${n} styles</i><span>${label} →</span></button>`;
+}).join("");
+$$("#collGrid [data-coll]").forEach(b => b.addEventListener("click", () => { setFilter(b.dataset.coll); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); }));
+
+/* ---------- grid, filters, search, sort ---------- */
+function setFilter(f) {
+  filter = f;
+  $$(".toolbar [data-f]").forEach(b => b.classList.toggle("on", b.dataset.f === f));
+  $$("nav.main [data-nav]").forEach(b => b.classList.toggle("on", b.dataset.nav === f));
+  renderGrid();
+}
+$$(".toolbar [data-f]").forEach(b => b.addEventListener("click", () => setFilter(b.dataset.f)));
+$$("nav.main [data-nav]").forEach(b => b.addEventListener("click", () => { setFilter(b.dataset.nav); document.getElementById("shop").scrollIntoView({ behavior: "smooth" }); }));
+$$("[data-foot]").forEach(a => a.addEventListener("click", () => setFilter(a.dataset.foot)));
+$("#q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); renderGrid(); });
+$("#sort").addEventListener("change", e => { sortBy = e.target.value; renderGrid(); });
+function filtered() {
+  let list = PRODUCTS.filter(p => {
+    if (filter === "sale") { if (!p.salePrice) return false; }
+    else if (filter !== "all" && !p.collections.includes(filter)) return false;
+    if (query && !(p.name + " " + p.color).toLowerCase().includes(query)) return false;
+    return true;
+  });
+  if (sortBy === "low") list = [...list].sort((a, b) => num(a) - num(b));
+  if (sortBy === "high") list = [...list].sort((a, b) => num(b) - num(a));
+  if (sortBy === "disc") list = [...list].sort((a, b) => disc(b) - disc(a));
+  return list;
+}
+function cardHTML(p) {
+  const vs = viewsOf(p), second = vs[1] ? vs[1].image : p.image;
+  const tag = p.salePrice ? `<span class="badge sale">−${disc(p)}% sale</span>` : (p.tag === "new" ? `<span class="badge new">New</span>` : p.tag === "best" ? `<span class="badge">Best seller</span>` : `<span class="badge">Trending</span>`);
+  return `<article class="card" data-id="${p.id}">
+    <div class="ph" data-open="${p.id}">
+      <img src="${p.image}" data-alt="${second}" alt="${p.name}" loading="lazy">
+      ${tag}
+      <button class="heart${wish.includes(p.id) ? " on" : ""}" data-wish="${p.id}" aria-label="Toggle wishlist">♥</button>
+      <span class="view360">360° · ${vs.length} views</span>
+    </div>
+    <div class="bd">
+      <h3>${shortName(p)}</h3>
+      <div class="col">${p.color} · ${p.collections.map(c => c[0].toUpperCase() + c.slice(1)).join(" / ")}</div>
+      <div class="pr">${p.salePrice ? `<s>${p.price}</s> ${p.salePrice} <span class="off">−${disc(p)}%</span>` : p.price}</div>
+      <div class="quick">
+        <button class="btn" data-quick="${p.id}">Quick add</button>
+        <button class="mini" data-open="${p.id}">360° view</button>
+      </div>
+    </div>
+  </article>`;
+}
+function renderGrid() {
+  const list = filtered();
+  $("#grid").innerHTML = list.map(cardHTML).join("");
+  $("#noRes").style.display = list.length ? "none" : "block";
+  $("#resCount").textContent = list.length + " of 18 styles";
+  $$("#grid [data-open]").forEach(el => el.addEventListener("click", e => { if (e.target.closest("[data-wish]")) return; openDetail(el.dataset.open, false); }));
+  $$("#grid [data-wish]").forEach(el => el.addEventListener("click", e => { e.stopPropagation(); toggleWish(el.dataset.wish); }));
+  $$("#grid [data-quick]").forEach(el => el.addEventListener("click", () => openDetail(el.dataset.quick, true)));
+  $$("#grid .ph img").forEach(img => {
+    const card = img.closest(".ph");
+    card.addEventListener("mouseenter", () => { img.src = img.dataset.alt; });
+    card.addEventListener("mouseleave", () => { img.src = byId(card.closest(".card").dataset.id).image; });
+  });
+}
+renderGrid();
+
+/* ---------- recently viewed ---------- */
+function renderRecent() {
+  const sec = $("#recent");
+  if (!recent.length) { sec.style.display = "none"; return; }
+  sec.style.display = "block";
+  $("#recentRow").innerHTML = recent.map(id => {
+    const p = byId(id);
+    return `<button class="rc" data-open="${id}"><img src="${p.image}" alt="${p.name}" loading="lazy"><b>${shortName(p)}</b><span>${p.salePrice || p.price}</span></button>`;
+  }).join("");
+  $$("#recentRow [data-open]").forEach(el => el.addEventListener("click", () => openDetail(el.dataset.open, false)));
+}
+renderRecent();
+</script>
+
+<script>
+"use strict";
+/* ---------- product detail modal (own turntable + sizes) ---------- */
+let detailPid = null, detailView = 0, detailSize = null, detailAuto = false, detailTimer = null;
+function openDetail(id, focusSizes) {
+  const p = byId(id); if (!p) return;
+  detailPid = id; detailView = 0; detailSize = null; detailAuto = false;
+  clearInterval(detailTimer);
+  pushRecent(id);
+  const vs = viewsOf(p);
+  $("#detailBody").innerHTML = `
+    <div class="stage-view" id="dView" tabindex="0">
+      <img id="dImg" src="${vs[0].image}" alt="${p.name} — Side view">
+      <span class="stage-badge">360° · DRAG TO TURN</span>
+      <span class="stage-count" id="dCount">01 / ${String(vs.length).padStart(2, "0")} · SIDE</span>
+      <span class="stage-hint">← Drag to rotate →</span>
+    </div>
+    <div class="db">
+      <div>
+        <div class="mut" style="font-size:12.5px;font-weight:800;letter-spacing:.16em">${p.collections.map(c => c.toUpperCase()).join(" · ")}</div>
+        <h3 style="font-size:26px;font-weight:900;line-height:1.1;margin-top:6px">${shortName(p)}</h3>
+        <div class="mut" style="font-size:14px;margin-top:4px">${p.color}</div>
+      </div>
+      <div class="price">${p.salePrice ? `<s>${p.price}</s> ${p.salePrice} <span class="sale">−${disc(p)}%</span>` : p.price}</div>
+      <div class="thumbs" id="dThumbs">${vs.map((v, i) => `<button class="${i === 0 ? "on" : ""}" data-v="${i}"><img src="${v.image}" alt="" loading="lazy"><span>${v.label}</span></button>`).join("")}</div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:14px">Select size (US)</b><button class="mini" id="dAuto">⟳ Auto-rotate</button></div>
+        <div class="sizegrid" id="dSizes" style="margin-top:10px">${sizesFor(p).map(s => `<button data-s="${s}">US ${s}</button>`).join("")}</div>
+        <p class="mut" style="font-size:12.5px;margin-top:8px">Pick a size to add to the bag. Sizes are the standard US range for this style.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" id="dAdd" style="flex:1">Add to bag</button>
+        <button class="mini" id="dWish">${wish.includes(p.id) ? "♥ Saved" : "♡ Wishlist"}</button>
+      </div>
+      <a href="${p.url}" target="_blank" rel="noopener" style="color:var(--volt);font-weight:700;font-size:14px">View this exact model on Nike.com ↗</a>
+      <p class="mut" style="font-size:12.5px">Price snapshot 8 Dec 2026 · Photos: real Nike catalog photography · Concept demo — this page does not sell or ship anything.</p>
+    </div>`;
+  const dImg = $("#dImg"), dView = $("#dView");
+  const renderD = () => {
+    dImg.src = vs[detailView].image;
+    dImg.alt = p.name + " — " + vs[detailView].label + " view";
+    $("#dCount").textContent = String(detailView + 1).padStart(2, "0") + " / " + String(vs.length).padStart(2, "0") + " · " + vs[detailView].label.toUpperCase();
+    $$("#dThumbs [data-v]").forEach(b => b.classList.toggle("on", +b.dataset.v === detailView));
+  };
+  $$("#dThumbs [data-v]").forEach(b => b.addEventListener("click", () => { detailView = +b.dataset.v; renderD(); }));
+  $$("#dSizes [data-s]").forEach(b => b.addEventListener("click", () => {
+    detailSize = b.dataset.s;
+    $$("#dSizes [data-s]").forEach(x => x.classList.toggle("on", x === b));
+  }));
+  $("#dWish").addEventListener("click", e => { toggleWish(p.id); e.currentTarget.textContent = wish.includes(p.id) ? "♥ Saved" : "♡ Wishlist"; });
+  $("#dAdd").addEventListener("click", () => {
+    if (!detailSize) { toast("Pick a size first — US " + sizesFor(p)[2] + " is popular"); document.getElementById("dSizes").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    addToBag(p.id, detailSize); closeModal("detailModal"); openDrawer();
+  });
+  $("#dAuto").addEventListener("click", e => {
+    detailAuto = !detailAuto;
+    e.currentTarget.textContent = detailAuto ? "❚❚ Pause rotation" : "⟳ Auto-rotate";
+    clearInterval(detailTimer);
+    if (detailAuto) detailTimer = setInterval(() => { detailView = (detailView + 1) % vs.length; renderD(); }, 2200);
+  });
+  let dx0 = null;
+  dView.addEventListener("pointerdown", e => { dx0 = e.clientX; dView.setPointerCapture(e.pointerId); });
+  dView.addEventListener("pointermove", e => {
+    if (dx0 === null) return;
+    const dx = e.clientX - dx0;
+    if (Math.abs(dx) > 55) { detailView = (detailView + (dx < 0 ? 1 : -1) + vs.length) % vs.length; dx0 = e.clientX; renderD(); }
+  });
+  ["pointerup", "pointercancel"].forEach(ev => dView.addEventListener(ev, () => { dx0 = null; }));
+  $("#detailModal").classList.add("on");
+  document.body.style.overflow = "hidden";
+  if (focusSizes) setTimeout(() => document.getElementById("dSizes").scrollIntoView({ behavior: "smooth", block: "center" }), 150);
+}
+function closeModal(id) { $("#" + id).classList.remove("on"); document.body.style.overflow = ""; clearInterval(detailTimer); }
+$$("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
+$$(".modal").forEach(m => m.addEventListener("click", e => { if (e.target === m) closeModal(m.id); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal("detailModal"); closeModal("checkoutModal"); closeDrawer(); } });
+
+/* ---------- bag drawer ---------- */
+function renderDrawer() {
+  const box = $("#drawerItems");
+  $("#drawerCount").textContent = cartCount() ? `· ${cartCount()} item${cartCount() > 1 ? "s" : ""}` : "";
+  if (!cart.length) {
+    box.innerHTML = `<div class="empty">Your bag is empty.<br>Quick-add a size from any shoe to start.</div>`;
+    $("#drawerFoot").style.display = "none";
+    return;
+  }
+  box.innerHTML = cart.map((c, i) => {
+    const p = byId(c.id);
+    return `<div class="citem">
+      <img src="${p.image}" alt="${p.name}">
+      <div class="ci-b"><b>${shortName(p)}</b><div class="sz">US ${c.size} · ${p.color}</div>
+        <div class="qty"><button data-dec="${i}" aria-label="Decrease quantity">−</button><span>${c.qty}</span><button data-inc="${i}" aria-label="Increase quantity">+</button></div>
+      </div>
+      <div style="text-align:right"><b>${money(num(p) * c.qty)}</b><br><button data-del="${i}" style="color:var(--mut);font-size:12.5px;margin-top:8px">Remove</button></div>
+    </div>`;
+  }).join("");
+  $("#drawerTotal").textContent = money(cartTotal());
+  $("#drawerFoot").style.display = "block";
+  $$("#drawerItems [data-inc]").forEach(b => b.addEventListener("click", () => { cart[+b.dataset.inc].qty++; saveAll(); renderDrawer(); }));
+  $$("#drawerItems [data-dec]").forEach(b => b.addEventListener("click", () => {
+    const it = cart[+b.dataset.dec]; it.qty--; if (it.qty <= 0) cart.splice(+b.dataset.dec, 1); saveAll(); renderDrawer();
+  }));
+  $$("#drawerItems [data-del]").forEach(b => b.addEventListener("click", () => { cart.splice(+b.dataset.del, 1); saveAll(); renderDrawer(); }));
+}
+function openDrawer() { renderDrawer(); $("#drawer").classList.add("on"); $("#overlay").classList.add("on"); }
+function closeDrawer() { $("#drawer").classList.remove("on"); $("#overlay").classList.remove("on"); }
+$("#bagBtn").addEventListener("click", openDrawer);
+$("#drawerClose").addEventListener("click", closeDrawer);
+$("#overlay").addEventListener("click", closeDrawer);
+$("#wishBtn").addEventListener("click", () => {
+  if (!wish.length) { toast("Wishlist is empty — tap ♥ on any shoe"); return; }
+  setFilter("all"); query = ""; $("#q").value = "";
+  renderGrid();
+  const first = wish[0];
+  document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+  toast(wish.length + " saved — ♥ marked on the cards");
+});
+
+/* ---------- concept checkout ---------- */
+$("#checkoutBtn").addEventListener("click", () => {
+  if (!cart.length) return;
+  $("#checkoutBody").innerHTML = `
+    <form class="checkform" id="coForm">
+      <h3 style="font-size:24px;font-weight:900">Concept checkout</h3>
+      <p class="mut" style="font-size:14px">Demo only — <b style="color:#fff">no card fields, no payment, no real order.</b> Your bag (${cartCount()} item${cartCount() > 1 ? "s" : ""}, ${money(cartTotal())}) is saved only in this browser.</p>
+      <div><label>Full name</label><input required placeholder="Your name"></div>
+      <div><label>Email</label><input required type="email" placeholder="you@example.com"></div>
+      <div><label>City / delivery address (concept)</label><input required placeholder="Tangier, Morocco"></div>
+      <button class="btn block" type="submit">Place concept order — ${money(cartTotal())}</button>
+      <p class="mut" style="font-size:12.5px;text-align:center">By placing this order you confirm you understand this is a demonstration, not a purchase.</p>
+    </form>`;
+  $("#checkoutModal").classList.add("on");
+  document.body.style.overflow = "hidden";
+  $("#coForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const ref = "CONCEPT-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+    const total = money(cartTotal()), n = cartCount();
+    cart = []; saveAll(); renderDrawer();
+    $("#checkoutBody").innerHTML = `
+      <div class="confirm">
+        <div class="big">✓</div>
+        <h3>Concept order placed</h3>
+        <p class="mut">Thank you — this was a demonstration. No payment was taken, nothing will ship, and no account was created.</p>
+        <div class="ref">${ref}</div>
+        <p><b>${n} item${n > 1 ? "s" : ""} · ${total}</b></p>
+        <button class="btn" style="margin-top:18px" onclick="document.getElementById('checkoutModal').classList.remove('on');document.body.style.overflow='';closeDrawer()">Continue shopping</button>
+      </div>`;
+    toast("Concept order " + ref + " — demo only");
+  });
+});
+
+/* ---------- newsletter ---------- */
+$("#newsForm").addEventListener("submit", e => {
+  e.preventDefault();
+  e.target.reset();
+  toast("You're in — concept newsletter (nothing was sent anywhere)");
+});
+
+/* ---------- sticky quick-add bar ---------- */
+window.addEventListener("scroll", () => {
+  const st = $("#stage").getBoundingClientRect();
+  const past = st.bottom < 0;
+  $("#stickBuy").classList.toggle("on", past && window.innerWidth <= 720);
+}, { passive: true });
+
+/* ---------- init ---------- */
+renderDrawer(); updateBadges();
+</script>
+</body>
+</html>
