@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBAI — Le Drop Hiver | Mode homme à Tanger</title>
+<meta name="description" content="SBAI — la marque de Mohamed Sbai, mode homme à Tanger. 31 pièces vérifiées, marque par marque. Prix sur demande — WhatsApp 0626 29 13 93.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif; color: #111; background: #F4F1EC; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+/* ---------- header ---------- */
+header { position: sticky; top: 0; z-index: 60; background: rgba(244,241,236,.94); backdrop-filter: blur(8px); border-bottom: 1px solid #e2dccc; }
+.hd { max-width: 1240px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 56px; gap: 8px; }
+.hd nav { display: flex; gap: 18px; }
+.hd nav a { text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+.hd nav a:hover { color: #D9232E; }
+.logo { font-weight: 900; font-size: 22px; letter-spacing: .22em; text-decoration: none; text-align: center; padding-left: .22em; }
+.hd-right { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+select#lang { appearance: none; -webkit-appearance: none; border: 1px solid #d8d0bf; border-radius: 999px; background: #fff; padding: 7px 8px; font-size: 13px; font-family: inherit; max-width: 98px; }
+.wa-top { background: #25d366; color: #fff; text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 999px; white-space: nowrap; }
+/* ---------- hero ---------- */
+.hero { max-width: 1240px; margin: 0 auto; padding: 44px 16px 30px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; align-items: center; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #D9232E; }
+.hero h1 { font-weight: 900; font-size: clamp(44px, 7.2vw, 96px); line-height: .94; letter-spacing: -.02em; text-transform: uppercase; margin: 14px 0 16px; }
+.hero h1 .red { color: #D9232E; }
+.hero-sub { font-size: 15px; line-height: 1.6; color: #5d564a; max-width: 46ch; }
+.hero-cta { display: inline-block; margin-top: 22px; background: #111; color: #fff; text-decoration: none; font-weight: 800; font-size: 14px; letter-spacing: .04em; padding: 13px 26px; border-radius: 999px; }
+.hero-tag { margin-top: 18px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #8a7f68; }
+.hero-fig { position: relative; background: #EDE8DD; border-radius: 4px; padding: 18px; }
+.hero-fig img { width: 100%; height: auto; max-height: 560px; object-fit: contain; margin: 0 auto; }
+.hero-count { position: absolute; right: 14px; bottom: 12px; font-size: 15px; font-weight: 900; color: #D9232E; letter-spacing: .06em; }
+/* ---------- drop section ---------- */
+.drop { max-width: 1240px; margin: 0 auto; padding: 26px 16px 10px; }
+.drop-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-top: 2px solid #111; padding-top: 16px; }
+.drop-count { font-size: 15px; font-weight: 900; color: #D9232E; letter-spacing: .06em; }
+.drop h2 { font-weight: 900; font-size: clamp(34px, 5.4vw, 64px); line-height: .96; letter-spacing: -.02em; text-transform: uppercase; margin: 12px 0 8px; }
+.drop-sub { font-size: 14px; color: #5d564a; }
+.grid { max-width: 1240px; margin: 0 auto; padding: 24px 16px 8px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
+.card { display: flex; flex-direction: column; }
+.tile { display: block; width: 100%; aspect-ratio: 4/5; background: #EDE8DD; border: 0; border-radius: 4px; padding: 10px; }
+.tile img { width: 100%; height: 100%; object-fit: contain; }
+.cname { font-size: 15px; font-weight: 800; line-height: 1.3; margin-top: 12px; }
+.cbrand { font-size: 13px; color: #6b6252; margin-top: 3px; }
+.ctag { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #D9232E; margin-top: 8px; }
+.ctag .dot { width: 7px; height: 7px; border-radius: 50%; background: #D9232E; flex: none; }
+.cprice { font-size: 13px; font-weight: 600; margin-top: 4px; }
+.qv { align-self: flex-start; margin-top: 10px; background: #111; color: #fff; border: 0; border-radius: 999px; font-size: 13px; font-weight: 700; padding: 9px 18px; }
+.qv:hover { background: #D9232E; }
+/* ---------- boutique + footer ---------- */
+.shop { max-width: 1240px; margin: 0 auto; padding: 46px 16px 12px; text-align: center; border-top: 2px solid #111; margin-top: 34px; }
+.shop h2 { font-weight: 900; font-size: clamp(28px, 4.4vw, 48px); letter-spacing: -.02em; text-transform: uppercase; }
+.shop-lines { font-size: 15px; line-height: 2; color: #4a4438; margin-top: 12px; }
+.shop-lines a { color: #111; font-weight: 700; }
+footer { padding: 20px 16px 34px; font-size: 13px; color: #8a7f68; text-align: center; }
+/* ---------- modal ---------- */
+.modal-back { position: fixed; inset: 0; z-index: 100; background: rgba(20,18,15,.6); display: none; align-items: center; justify-content: center; padding: 16px; }
+.modal-back.open { display: flex; }
+.modal { background: #F4F1EC; width: 100%; max-width: 880px; max-height: 92vh; overflow: auto; border-radius: 6px; position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.modal-x { position: absolute; top: 10px; right: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #111; color: #fff; font-size: 18px; line-height: 1; }
+.m-img { background: #EDE8DD; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.m-main { width: 100%; aspect-ratio: 4/5; object-fit: contain; }
+.m-thumbs { display: flex; gap: 8px; }
+.m-thumbs img { width: 64px; height: 80px; object-fit: contain; background: #fff; border: 2px solid transparent; border-radius: 3px; cursor: pointer; padding: 2px; }
+.m-thumbs img.sel { border-color: #D9232E; }
+.m-info { padding: 26px 22px; display: flex; flex-direction: column; }
+.m-brand { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #D9232E; }
+.m-info h3 { font-size: 24px; font-weight: 900; line-height: 1.15; letter-spacing: -.01em; margin-top: 8px; }
+.m-meta { font-size: 14px; line-height: 1.9; color: #4a4438; margin-top: 12px; }
+.m-order { margin-top: auto; padding-top: 22px; }
+.m-order a { display: inline-block; background: #111; color: #fff; text-decoration: none; font-weight: 800; font-size: 15px; padding: 13px 30px; border-radius: 999px; }
+.m-order a:hover { background: #25d366; }
+/* ---------- reveal (fail-safe: visible without JS) ---------- */
+.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+/* ---------- responsive ---------- */
+@media (max-width: 719px) {
+  .hd { grid-template-columns: auto 1fr auto; min-height: 52px; }
+  .hd nav { display: none; }
+  .logo { font-size: 19px; text-align: left; }
+  .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 30px; }
+  .hero-fig img { max-height: 420px; }
+  .modal { grid-template-columns: 1fr; }
+  .m-main { max-height: 380px; }
+}
+@media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 26px 18px; } }
+@media (min-width: 1080px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+[dir="rtl"] .logo { letter-spacing: 0; padding-left: 0; }
+[dir="rtl"] .hero h1, [dir="rtl"] .drop h2, [dir="rtl"] .shop h2 { letter-spacing: 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <nav>
+      <a href="#boutique" data-i18n="nav_boutique">Boutique</a>
+      <a href="#drop" data-i18n="nav_collection">Collection</a>
+      <a href="#boutique" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <a class="logo" href="#">SBAI</a>
+    <div class="hd-right">
+      <select id="lang" aria-label="Langue">
+        <option value="fr">Français</option>
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+      </select>
+      <a class="wa-top" id="waTop" href="https://wa.me/212626291393?text=Salam%2C%20je%20veux%20commander%20chez%20SBAI">WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="reveal">
+    <p class="kicker" data-i18n="hero_kicker">Drop 01 — Hiver</p>
+    <h1><span data-i18n="hero_headline_a">31 pièces.</span><br><span data-i18n="hero_headline_b">Une collection.</span></h1>
+    <p class="hero-sub" data-i18n="hero_sub">Doudounes, parkas, sweatshirts &amp; ensembles — présentés pièce par pièce.</p>
+    <a class="hero-cta" href="#drop"><span data-i18n="hero_cta">Voir le drop</span></a>
+    <p class="hero-tag" data-i18n="hero_tag">Est. 2026 — Tanger</p>
+  </div>
+  <figure class="hero-fig reveal">
+    <img src="demo-sbai-v3/p02-1.webp" alt="Doudoune noire brillante — Moncler Maya" fetchpriority="high" decoding="async">
+    <span class="hero-count">01 / 31</span>
+  </figure>
+</section>
+
+<section class="drop" id="drop">
+  <div class="drop-head">
+    <p class="kicker" data-i18n="drop_kicker">01 — The Drop</p>
+    <span class="drop-count">01 / 31</span>
+  </div>
+  <h2 data-i18n="drop_headline">Le drop. Hiver 2026.</h2>
+  <p class="drop-sub" data-i18n="drop_sub">31 pièces vérifiées, marque par marque.</p>
+</section>
+
+<main class="grid">
+<article class="card" data-pid="p01"><button class="tile" data-qv="p01" aria-label="Quick view — Parka crème — capuche fourrure"><img src="demo-sbai-v3/p01-1.webp" alt="Parka crème — capuche fourrure" fetchpriority="high" decoding="async"></button><h3 class="cname" data-name-fr="Parka crème — capuche fourrure" data-name-ar="باركا بيج — قبعة فرو" data-name-en="Cream parka — fur hood">Parka crème — capuche fourrure</h3><p class="cbrand" data-brand-fr="Canada Goose — Chateau" data-brand-ar="Canada Goose — Chateau" data-brand-en="Canada Goose — Chateau">Canada Goose — Chateau</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p01"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p02"><button class="tile" data-qv="p02" aria-label="Quick view — Doudoune noire brillante"><img src="demo-sbai-v3/p02-1.webp" alt="Doudoune noire brillante" fetchpriority="high" decoding="async"></button><h3 class="cname" data-name-fr="Doudoune noire brillante" data-name-ar="جاكيطة سوداء لامعة" data-name-en="Shiny black puffer">Doudoune noire brillante</h3><p class="cbrand" data-brand-fr="Moncler — Maya" data-brand-ar="Moncler — Maya" data-brand-en="Moncler — Maya">Moncler — Maya</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p02"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p03"><button class="tile" data-qv="p03" aria-label="Quick view — Ensemble cheval — noir &amp; orange"><img src="demo-sbai-v3/p03-1.webp" alt="Ensemble cheval — noir &amp; orange" decoding="async"></button><h3 class="cname" data-name-fr="Ensemble cheval — noir &amp; orange" data-name-ar="طقم الحصان — أسود و برتقالي" data-name-en="Horse-print set — black &amp; orange">Ensemble cheval — noir &amp; orange</h3><p class="cbrand" data-brand-fr="Hermès" data-brand-ar="Hermès" data-brand-en="Hermès">Hermès</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p03"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p04"><button class="tile" data-qv="p04" aria-label="Quick view — Sweatshirt lion couronné"><img src="demo-sbai-v3/p04-1.webp" alt="Sweatshirt lion couronné" decoding="async"></button><h3 class="cname" data-name-fr="Sweatshirt lion couronné" data-name-ar="سويت الأسد بالتاج" data-name-en="Crowned lion sweatshirt">Sweatshirt lion couronné</h3><p class="cbrand" data-brand-fr="Imprimé lion couronné" data-brand-ar="طبعة الأسد بالتاج" data-brand-en="Crowned lion print">Imprimé lion couronné</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p04"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p05"><button class="tile" data-qv="p05" aria-label="Quick view — Sweatshirt tigre &amp; roses"><img src="demo-sbai-v3/p05-1.webp" alt="Sweatshirt tigre &amp; roses" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Sweatshirt tigre &amp; roses" data-name-ar="سويت النمر و الورود" data-name-en="Tiger &amp; roses sweatshirt">Sweatshirt tigre &amp; roses</h3><p class="cbrand" data-brand-fr="Kenzo" data-brand-ar="Kenzo" data-brand-en="Kenzo">Kenzo</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p05"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p07"><button class="tile" data-qv="p07" aria-label="Quick view — Doudoune sans manches noire — motif"><img src="demo-sbai-v3/p07-1.webp" alt="Doudoune sans manches noire — motif" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Doudoune sans manches noire — motif" data-name-ar="جيلي أسود منقوش" data-name-en="Black quilted gilet — pattern">Doudoune sans manches noire — motif</h3><p class="cbrand" data-brand-fr="Dior — Oblique" data-brand-ar="Dior — Oblique" data-brand-en="Dior — Oblique">Dior — Oblique</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p07"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p08"><button class="tile" data-qv="p08" aria-label="Quick view — Doudoune bleu clair + sweat noir"><img src="demo-sbai-v3/p08-1.webp" alt="Doudoune bleu clair + sweat noir" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Doudoune bleu clair + sweat noir" data-name-ar="جاكيطة زرقاء فاتحة + سويت أسود" data-name-en="Light blue puffer + black sweatshirt">Doudoune bleu clair + sweat noir</h3><p class="cbrand" data-brand-fr="Dior — Oblique" data-brand-ar="Dior — Oblique" data-brand-en="Dior — Oblique">Dior — Oblique</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p08"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p11"><button class="tile" data-qv="p11" aria-label="Quick view — Doudoune brillante — olive / noir"><img src="demo-sbai-v3/p11-1.webp" alt="Doudoune brillante — olive / noir" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Doudoune brillante — olive / noir" data-name-ar="جاكيطة لامعة — زيتي / أسود" data-name-en="Shiny puffer — olive / black">Doudoune brillante — olive / noir</h3><p class="cbrand" data-brand-fr="Prada" data-brand-ar="Prada" data-brand-en="Prada">Prada</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p11"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p12"><button class="tile" data-qv="p12" aria-label="Quick view — Doudoune grise à capuche"><img src="demo-sbai-v3/p12-1.webp" alt="Doudoune grise à capuche" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Doudoune grise à capuche" data-name-ar="جاكيطة رمادية بقبعة" data-name-en="Grey hooded puffer">Doudoune grise à capuche</h3><p class="cbrand" data-brand-fr="Moncler" data-brand-ar="Moncler" data-brand-en="Moncler">Moncler</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p12"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p13"><button class="tile" data-qv="p13" aria-label="Quick view — Doudoune beige à sangles"><img src="demo-sbai-v3/p13-1.webp" alt="Doudoune beige à sangles" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Doudoune beige à sangles" data-name-ar="جاكيطة بيج بالأشرطة" data-name-en="Beige puffer — straps">Doudoune beige à sangles</h3><p class="cbrand" data-brand-fr="Moncler" data-brand-ar="Moncler" data-brand-en="Moncler">Moncler</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p13"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p14"><button class="tile" data-qv="p14" aria-label="Quick view — Anorak — marine / bleu / noir"><img src="demo-sbai-v3/p14-1.webp" alt="Anorak — marine / bleu / noir" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Anorak — marine / bleu / noir" data-name-ar="أنوراك — كحلي / أزرق / أسود" data-name-en="Anorak — navy / blue / black">Anorak — marine / bleu / noir</h3><p class="cbrand" data-brand-fr="Canada Goose" data-brand-ar="Canada Goose" data-brand-en="Canada Goose">Canada Goose</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p14"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p15"><button class="tile" data-qv="p15" aria-label="Quick view — Doudoune sans manches — marine / crème"><img src="demo-sbai-v3/p15-1.webp" alt="Doudoune sans manches — marine / crème" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Doudoune sans manches — marine / crème" data-name-ar="جيلي — كحلي / بيج" data-name-en="Puffer gilet — navy / cream">Doudoune sans manches — marine / crème</h3><p class="cbrand" data-brand-fr="Prada" data-brand-ar="Prada" data-brand-en="Prada">Prada</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p15"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p16"><button class="tile" data-qv="p16" aria-label="Quick view — Doudoune noire à capuche carreaux"><img src="demo-sbai-v3/p16-1.webp" alt="Doudoune noire à capuche carreaux" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Doudoune noire à capuche carreaux" data-name-ar="جاكيطة سوداء بقبعة مربعات" data-name-en="Black puffer — checked hood">Doudoune noire à capuche carreaux</h3><p class="cbrand" data-brand-fr="Burberry" data-brand-ar="Burberry" data-brand-en="Burberry">Burberry</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p16"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p17"><button class="tile" data-qv="p17" aria-label="Quick view — Parka noire — capuche fourrure"><img src="demo-sbai-v3/p17-1.webp" alt="Parka noire — capuche fourrure" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Parka noire — capuche fourrure" data-name-ar="باركا سوداء — قبعة فرو" data-name-en="Black parka — fur hood">Parka noire — capuche fourrure</h3><p class="cbrand" data-brand-fr="Moose Knuckles — Stirling" data-brand-ar="Moose Knuckles — Stirling" data-brand-en="Moose Knuckles — Stirling">Moose Knuckles — Stirling</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p17"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p19"><button class="tile" data-qv="p19" aria-label="Quick view — Sweatshirt logo CD — 4 coloris"><img src="demo-sbai-v3/p19-1.webp" alt="Sweatshirt logo CD — 4 coloris" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Sweatshirt logo CD — 4 coloris" data-name-ar="سويت شعار CD — 4 ألوان" data-name-en="CD-logo sweatshirt — 4 colours">Sweatshirt logo CD — 4 coloris</h3><p class="cbrand" data-brand-fr="Dior — CD" data-brand-ar="Dior — CD" data-brand-en="Dior — CD">Dior — CD</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p19"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p20"><button class="tile" data-qv="p20" aria-label="Quick view — Ensemble noir — hoodie zip + pantalon"><img src="demo-sbai-v3/p20-1.webp" alt="Ensemble noir — hoodie zip + pantalon" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Ensemble noir — hoodie zip + pantalon" data-name-ar="طقم أسود — هودي بسحاب + سروال" data-name-en="Black set — zip hoodie + pants">Ensemble noir — hoodie zip + pantalon</h3><p class="cbrand" data-brand-fr="Prada" data-brand-ar="Prada" data-brand-en="Prada">Prada</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p20"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p22"><button class="tile" data-qv="p22" aria-label="Quick view — Sweatshirt noir — logo brodé"><img src="demo-sbai-v3/p22-1.webp" alt="Sweatshirt noir — logo brodé" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Sweatshirt noir — logo brodé" data-name-ar="سويت أسود — شعار مطرز" data-name-en="Black sweatshirt — embroidered logo">Sweatshirt noir — logo brodé</h3><p class="cbrand" data-brand-fr="Casablanca" data-brand-ar="Casablanca" data-brand-en="Casablanca">Casablanca</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p22"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p23"><button class="tile" data-qv="p23" aria-label="Quick view — Sweatshirt blanc — grand logo"><img src="demo-sbai-v3/p23-1.webp" alt="Sweatshirt blanc — grand logo" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Sweatshirt blanc — grand logo" data-name-ar="سويت أبيض — شعار كبير" data-name-en="White sweatshirt — big logo">Sweatshirt blanc — grand logo</h3><p class="cbrand" data-brand-fr="Balmain Paris" data-brand-ar="Balmain Paris" data-brand-en="Balmain Paris">Balmain Paris</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p23"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p24"><button class="tile" data-qv="p24" aria-label="Quick view — Ensemble marine — sweat + jean + baskets"><img src="demo-sbai-v3/p24-1.webp" alt="Ensemble marine — sweat + jean + baskets" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Ensemble marine — sweat + jean + baskets" data-name-ar="طقم كحلي — سويت + جينز + حذاء" data-name-en="Navy set — sweatshirt + jeans + trainers">Ensemble marine — sweat + jean + baskets</h3><p class="cbrand" data-brand-fr="Dolce &amp; Gabbana" data-brand-ar="Dolce &amp; Gabbana" data-brand-en="Dolce &amp; Gabbana">Dolce &amp; Gabbana</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p24"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p26"><button class="tile" data-qv="p26" aria-label="Quick view — Sweatshirt noir — imprimé cheval"><img src="demo-sbai-v3/p26-1.webp" alt="Sweatshirt noir — imprimé cheval" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Sweatshirt noir — imprimé cheval" data-name-ar="سويت أسود — طبعة الحصان" data-name-en="Black sweatshirt — horse print">Sweatshirt noir — imprimé cheval</h3><p class="cbrand" data-brand-fr="Hermès" data-brand-ar="Hermès" data-brand-en="Hermès">Hermès</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p26"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p27"><button class="tile" data-qv="p27" aria-label="Quick view — Sweatshirt blanc — logo poitrine"><img src="demo-sbai-v3/p27-1.webp" alt="Sweatshirt blanc — logo poitrine" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Sweatshirt blanc — logo poitrine" data-name-ar="سويت أبيض — شعار الصدر" data-name-en="White sweatshirt — chest logo">Sweatshirt blanc — logo poitrine</h3><p class="cbrand" data-brand-fr="Armani Exchange" data-brand-ar="Armani Exchange" data-brand-en="Armani Exchange">Armani Exchange</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p27"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p28"><button class="tile" data-qv="p28" aria-label="Quick view — Sweatshirt marine — logo doré"><img src="demo-sbai-v3/p28-1.webp" alt="Sweatshirt marine — logo doré" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Sweatshirt marine — logo doré" data-name-ar="سويت كحلي — شعار ذهبي" data-name-en="Navy sweatshirt — gold logo">Sweatshirt marine — logo doré</h3><p class="cbrand" data-brand-fr="Balmain Paris" data-brand-ar="Balmain Paris" data-brand-en="Balmain Paris">Balmain Paris</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p28"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p29"><button class="tile" data-qv="p29" aria-label="Quick view — Doudoune olive — col montant"><img src="demo-sbai-v3/p29-1.webp" alt="Doudoune olive — col montant" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Doudoune olive — col montant" data-name-ar="جاكيطة زيتية — ياقة عالية" data-name-en="Olive puffer — high collar">Doudoune olive — col montant</h3><p class="cbrand" data-brand-fr="Dsquared2 — DSQ2" data-brand-ar="Dsquared2 — DSQ2" data-brand-en="Dsquared2 — DSQ2">Dsquared2 — DSQ2</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p29"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p30"><button class="tile" data-qv="p30" aria-label="Quick view — Doudounes noires matelassées"><img src="demo-sbai-v3/p30-1.webp" alt="Doudounes noires matelassées" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Doudounes noires matelassées" data-name-ar="جاكيطات سوداء مبطنة" data-name-en="Black quilted puffers">Doudounes noires matelassées</h3><p class="cbrand" data-brand-fr="Dior — Oblique" data-brand-ar="Dior — Oblique" data-brand-en="Dior — Oblique">Dior — Oblique</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p30"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p31"><button class="tile" data-qv="p31" aria-label="Quick view — Ensemble camel — hoodie zip + pantalon"><img src="demo-sbai-v3/p31-1.webp" alt="Ensemble camel — hoodie zip + pantalon" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Ensemble camel — hoodie zip + pantalon" data-name-ar="طقم بيج — هودي بسحاب + سروال" data-name-en="Camel set — zip hoodie + pants">Ensemble camel — hoodie zip + pantalon</h3><p class="cbrand" data-brand-fr="Dolce &amp; Gabbana" data-brand-ar="Dolce &amp; Gabbana" data-brand-en="Dolce &amp; Gabbana">Dolce &amp; Gabbana</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p31"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p34"><button class="tile" data-qv="p34" aria-label="Quick view — Sweatshirt bleu clair"><img src="demo-sbai-v3/p34-1.webp" alt="Sweatshirt bleu clair" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Sweatshirt bleu clair" data-name-ar="سويت أزرق فاتح" data-name-en="Light blue sweatshirt">Sweatshirt bleu clair</h3><p class="cbrand" data-brand-fr="Moncler" data-brand-ar="Moncler" data-brand-en="Moncler">Moncler</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p34"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p35"><button class="tile" data-qv="p35" aria-label="Quick view — Sweatshirt blanc — logo bleu"><img src="demo-sbai-v3/p35-1.webp" alt="Sweatshirt blanc — logo bleu" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Sweatshirt blanc — logo bleu" data-name-ar="سويت أبيض — شعار أزرق" data-name-en="White sweatshirt — blue logo">Sweatshirt blanc — logo bleu</h3><p class="cbrand" data-brand-fr="Dior" data-brand-ar="Dior" data-brand-en="Dior">Dior</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p35"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p36"><button class="tile" data-qv="p36" aria-label="Quick view — Doudoune sans manches noire — patch"><img src="demo-sbai-v3/p36-1.webp" alt="Doudoune sans manches noire — patch" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Doudoune sans manches noire — patch" data-name-ar="جيلي أسود — رقعة" data-name-en="Black gilet — patch">Doudoune sans manches noire — patch</h3><p class="cbrand" data-brand-fr="Canada Goose" data-brand-ar="Canada Goose" data-brand-en="Canada Goose">Canada Goose</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p36"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p37"><button class="tile" data-qv="p37" aria-label="Quick view — Doudoune noire brillante"><img src="demo-sbai-v3/p02-1.webp" alt="Doudoune noire brillante" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Doudoune noire brillante" data-name-ar="جاكيطة سوداء لامعة" data-name-en="Shiny black puffer">Doudoune noire brillante</h3><p class="cbrand" data-brand-fr="Moncler — Maya" data-brand-ar="Moncler — Maya" data-brand-en="Moncler — Maya">Moncler — Maya</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p37"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p38"><button class="tile" data-qv="p38" aria-label="Quick view — Hoodie zip noir — logo poitrine"><img src="demo-sbai-v3/p38-1.webp" alt="Hoodie zip noir — logo poitrine" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Hoodie zip noir — logo poitrine" data-name-ar="هودي أسود بسحاب — شعار الصدر" data-name-en="Black zip hoodie — chest logo">Hoodie zip noir — logo poitrine</h3><p class="cbrand" data-brand-fr="Essentials — Fear of God" data-brand-ar="Essentials — Fear of God" data-brand-en="Essentials — Fear of God">Essentials — Fear of God</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p38"><span data-i18n="quickview">Quick view</span></button></article>
+<article class="card" data-pid="p39"><button class="tile" data-qv="p39" aria-label="Quick view — Jean bleu — poche logo"><img src="demo-sbai-v3/p39-1.webp" alt="Jean bleu — poche logo" loading="lazy" decoding="async"></button><h3 class="cname" data-name-fr="Jean bleu — poche logo" data-name-ar="جينز أزرق — جيب الشعار" data-name-en="Blue jeans — logo pocket">Jean bleu — poche logo</h3><p class="cbrand" data-brand-fr="Dolce &amp; Gabbana" data-brand-ar="Dolce &amp; Gabbana" data-brand-en="Dolce &amp; Gabbana">Dolce &amp; Gabbana</p><p class="ctag"><span class="dot"></span><span data-i18n="limited">Drop 01 · Limited</span></p><p class="cprice"><span data-i18n="price">Prix sur demande</span></p><button class="qv" data-qv="p39"><span data-i18n="quickview">Quick view</span></button></article>
+</main>
+
+<section class="shop" id="boutique">
+  <h2 data-i18n="shop_name">La boutique</h2>
+  <p class="shop-lines">
+    <span data-i18n="address">Rue Ahlane, près du rond-point Banque Populaire, Tanger</span><br>
+    <span data-i18n="phone">Tél / WhatsApp : 0626 29 13 93</span><br>
+    <span data-i18n="delivery">Livraison Maroc + Europe</span><br>
+    Instagram : <a href="https://www.instagram.com/sbai_style.05" target="_blank" rel="noopener">@sbai_style.05</a>
+  </p>
+</section>
+
+<footer><span data-i18n="footer">© 2026 SBAI — Tanger. Mode homme.</span></footer>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="modal-x" id="modalX" aria-label="Close">✕</button>
+    <div class="m-img">
+      <img class="m-main" id="mMain" src="" alt="">
+      <div class="m-thumbs" id="mThumbs"></div>
+    </div>
+    <div class="m-info">
+      <p class="m-brand" id="mBrand"></p>
+      <h3 id="mName"></h3>
+      <p class="m-meta"><span id="mSizes"></span><br><span id="mPrice"></span></p>
+      <div class="m-order"><a id="mOrderBtn" href="https://wa.me/212626291393"><span id="mOrder">Commander</span></a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+
+var I18N = {"nav_boutique": {"fr": "Boutique", "ar": "المحل", "en": "Shop"}, "nav_collection": {"fr": "Collection", "ar": "التشكيلة", "en": "Collection"}, "nav_contact": {"fr": "Contact", "ar": "تواصل", "en": "Contact"}, "hero_kicker": {"fr": "Drop 01 — Hiver", "ar": "دروب 01 — الشتاء", "en": "Drop 01 — Winter"}, "hero_headline_a": {"fr": "31 pièces.", "ar": "31 قطعة.", "en": "31 pieces."}, "hero_headline_b": {"fr": "Une collection.", "ar": "تشكيلة واحدة.", "en": "One collection."}, "hero_sub": {"fr": "Doudounes, parkas, sweatshirts & ensembles — présentés pièce par pièce.", "ar": "جاكيطات، باركا، سويتات وأطقم — معروضة قطعة قطعة.", "en": "Puffers, parkas, sweatshirts & sets — presented piece by piece."}, "hero_cta": {"fr": "Voir le drop", "ar": "شوف الدروب", "en": "See the drop"}, "hero_tag": {"fr": "Est. 2026 — Tanger", "ar": "منذ 2026 — طنجة", "en": "Est. 2026 — Tangier"}, "drop_kicker": {"fr": "01 — The Drop", "ar": "01 — الدروب", "en": "01 — The Drop"}, "drop_headline": {"fr": "Le drop. Hiver 2026.", "ar": "الدروب. شتاء 2026.", "en": "The drop. Winter 2026."}, "drop_sub": {"fr": "31 pièces vérifiées, marque par marque.", "ar": "31 قطعة متأكد منها، ماركة بماركة.", "en": "31 pieces, verified brand by brand."}, "limited": {"fr": "Drop 01 · Limited", "ar": "دروب 01 · إصدار محدود", "en": "Drop 01 · Limited"}, "price": {"fr": "Prix sur demande", "ar": "السعر عند الطلب", "en": "Price on request"}, "sizes": {"fr": "Tailles S – XXL", "ar": "المقاسات S – XXL", "en": "Sizes S – XXL"}, "quickview": {"fr": "Quick view", "ar": "عرض سريع", "en": "Quick view"}, "order": {"fr": "Commander", "ar": "اطلب", "en": "Order"}, "close": {"fr": "Fermer", "ar": "إغلاق", "en": "Close"}, "wa_generic": {"fr": "Salam, je veux commander chez SBAI", "ar": "سلام، بغيت نطلب من SBAI", "en": "Hi, I'd like to order from SBAI"}, "wa_product": {"fr": "Salam, je veux commander : {n}", "ar": "سلام، بغيت نطلب: {n}", "en": "Hi, I'd like to order: {n}"}, "shop_name": {"fr": "La boutique", "ar": "المحل", "en": "The shop"}, "address": {"fr": "Rue Ahlane, près du rond-point Banque Populaire, Tanger", "ar": "شارع أهلا، قرب رنبوان البنك الشعبي، طنجة", "en": "Rue Ahlane, near Rond-point Banque Populaire, Tangier"}, "phone": {"fr": "Tél / WhatsApp : 0626 29 13 93", "ar": "الهاتف / واتساب: 0626 29 13 93", "en": "Phone / WhatsApp: 0626 29 13 93"}, "delivery": {"fr": "Livraison Maroc + Europe", "ar": "التوصيل المغرب + أوروبا", "en": "Delivery Morocco + Europe"}, "footer": {"fr": "© 2026 SBAI — Tanger. Mode homme.", "ar": "© 2026 SBAI — طنجة. أزياء رجالية.", "en": "© 2026 SBAI — Tangier. Menswear."}};
+var PRODUCTS = [{"id": "p01", "name": {"fr": "Parka crème — capuche fourrure", "ar": "باركا بيج — قبعة فرو", "en": "Cream parka — fur hood"}, "brand": {"fr": "Canada Goose — Chateau", "ar": "Canada Goose — Chateau", "en": "Canada Goose — Chateau"}, "imgs": ["demo-sbai-v3/p01-1.webp", "demo-sbai-v3/p01-2.webp", "demo-sbai-v3/p01-3.webp"]}, {"id": "p02", "name": {"fr": "Doudoune noire brillante", "ar": "جاكيطة سوداء لامعة", "en": "Shiny black puffer"}, "brand": {"fr": "Moncler — Maya", "ar": "Moncler — Maya", "en": "Moncler — Maya"}, "imgs": ["demo-sbai-v3/p02-1.webp", "demo-sbai-v3/p02-2.webp", "demo-sbai-v3/p02-3.webp"]}, {"id": "p03", "name": {"fr": "Ensemble cheval — noir & orange", "ar": "طقم الحصان — أسود و برتقالي", "en": "Horse-print set — black & orange"}, "brand": {"fr": "Hermès", "ar": "Hermès", "en": "Hermès"}, "imgs": ["demo-sbai-v3/p03-1.webp", "demo-sbai-v3/p03-2.webp", "demo-sbai-v3/p03-3.webp"]}, {"id": "p04", "name": {"fr": "Sweatshirt lion couronné", "ar": "سويت الأسد بالتاج", "en": "Crowned lion sweatshirt"}, "brand": {"fr": "Imprimé lion couronné", "ar": "طبعة الأسد بالتاج", "en": "Crowned lion print"}, "imgs": ["demo-sbai-v3/p04-1.webp"]}, {"id": "p05", "name": {"fr": "Sweatshirt tigre & roses", "ar": "سويت النمر و الورود", "en": "Tiger & roses sweatshirt"}, "brand": {"fr": "Kenzo", "ar": "Kenzo", "en": "Kenzo"}, "imgs": ["demo-sbai-v3/p05-1.webp"]}, {"id": "p07", "name": {"fr": "Doudoune sans manches noire — motif", "ar": "جيلي أسود منقوش", "en": "Black quilted gilet — pattern"}, "brand": {"fr": "Dior — Oblique", "ar": "Dior — Oblique", "en": "Dior — Oblique"}, "imgs": ["demo-sbai-v3/p07-1.webp", "demo-sbai-v3/p07-2.webp", "demo-sbai-v3/p07-3.webp"]}, {"id": "p08", "name": {"fr": "Doudoune bleu clair + sweat noir", "ar": "جاكيطة زرقاء فاتحة + سويت أسود", "en": "Light blue puffer + black sweatshirt"}, "brand": {"fr": "Dior — Oblique", "ar": "Dior — Oblique", "en": "Dior — Oblique"}, "imgs": ["demo-sbai-v3/p08-1.webp", "demo-sbai-v3/p08-2.webp", "demo-sbai-v3/p08-3.webp"]}, {"id": "p11", "name": {"fr": "Doudoune brillante — olive / noir", "ar": "جاكيطة لامعة — زيتي / أسود", "en": "Shiny puffer — olive / black"}, "brand": {"fr": "Prada", "ar": "Prada", "en": "Prada"}, "imgs": ["demo-sbai-v3/p11-1.webp", "demo-sbai-v3/p11-2.webp", "demo-sbai-v3/p11-3.webp"]}, {"id": "p12", "name": {"fr": "Doudoune grise à capuche", "ar": "جاكيطة رمادية بقبعة", "en": "Grey hooded puffer"}, "brand": {"fr": "Moncler", "ar": "Moncler", "en": "Moncler"}, "imgs": ["demo-sbai-v3/p12-1.webp"]}, {"id": "p13", "name": {"fr": "Doudoune beige à sangles", "ar": "جاكيطة بيج بالأشرطة", "en": "Beige puffer — straps"}, "brand": {"fr": "Moncler", "ar": "Moncler", "en": "Moncler"}, "imgs": ["demo-sbai-v3/p13-1.webp", "demo-sbai-v3/p13-2.webp"]}, {"id": "p14", "name": {"fr": "Anorak — marine / bleu / noir", "ar": "أنوراك — كحلي / أزرق / أسود", "en": "Anorak — navy / blue / black"}, "brand": {"fr": "Canada Goose", "ar": "Canada Goose", "en": "Canada Goose"}, "imgs": ["demo-sbai-v3/p14-1.webp"]}, {"id": "p15", "name": {"fr": "Doudoune sans manches — marine / crème", "ar": "جيلي — كحلي / بيج", "en": "Puffer gilet — navy / cream"}, "brand": {"fr": "Prada", "ar": "Prada", "en": "Prada"}, "imgs": ["demo-sbai-v3/p15-1.webp", "demo-sbai-v3/p15-2.webp", "demo-sbai-v3/p15-3.webp"]}, {"id": "p16", "name": {"fr": "Doudoune noire à capuche carreaux", "ar": "جاكيطة سوداء بقبعة مربعات", "en": "Black puffer — checked hood"}, "brand": {"fr": "Burberry", "ar": "Burberry", "en": "Burberry"}, "imgs": ["demo-sbai-v3/p16-1.webp", "demo-sbai-v3/p16-2.webp"]}, {"id": "p17", "name": {"fr": "Parka noire — capuche fourrure", "ar": "باركا سوداء — قبعة فرو", "en": "Black parka — fur hood"}, "brand": {"fr": "Moose Knuckles — Stirling", "ar": "Moose Knuckles — Stirling", "en": "Moose Knuckles — Stirling"}, "imgs": ["demo-sbai-v3/p17-1.webp", "demo-sbai-v3/p17-2.webp", "demo-sbai-v3/p17-3.webp"]}, {"id": "p19", "name": {"fr": "Sweatshirt logo CD — 4 coloris", "ar": "سويت شعار CD — 4 ألوان", "en": "CD-logo sweatshirt — 4 colours"}, "brand": {"fr": "Dior — CD", "ar": "Dior — CD", "en": "Dior — CD"}, "imgs": ["demo-sbai-v3/p19-1.webp", "demo-sbai-v3/p19-2.webp", "demo-sbai-v3/p19-3.webp"]}, {"id": "p20", "name": {"fr": "Ensemble noir — hoodie zip + pantalon", "ar": "طقم أسود — هودي بسحاب + سروال", "en": "Black set — zip hoodie + pants"}, "brand": {"fr": "Prada", "ar": "Prada", "en": "Prada"}, "imgs": ["demo-sbai-v3/p20-1.webp", "demo-sbai-v3/p20-2.webp", "demo-sbai-v3/p20-3.webp"]}, {"id": "p22", "name": {"fr": "Sweatshirt noir — logo brodé", "ar": "سويت أسود — شعار مطرز", "en": "Black sweatshirt — embroidered logo"}, "brand": {"fr": "Casablanca", "ar": "Casablanca", "en": "Casablanca"}, "imgs": ["demo-sbai-v3/p22-1.webp", "demo-sbai-v3/p22-2.webp"]}, {"id": "p23", "name": {"fr": "Sweatshirt blanc — grand logo", "ar": "سويت أبيض — شعار كبير", "en": "White sweatshirt — big logo"}, "brand": {"fr": "Balmain Paris", "ar": "Balmain Paris", "en": "Balmain Paris"}, "imgs": ["demo-sbai-v3/p23-1.webp", "demo-sbai-v3/p23-2.webp"]}, {"id": "p24", "name": {"fr": "Ensemble marine — sweat + jean + baskets", "ar": "طقم كحلي — سويت + جينز + حذاء", "en": "Navy set — sweatshirt + jeans + trainers"}, "brand": {"fr": "Dolce & Gabbana", "ar": "Dolce & Gabbana", "en": "Dolce & Gabbana"}, "imgs": ["demo-sbai-v3/p24-1.webp", "demo-sbai-v3/p24-2.webp", "demo-sbai-v3/p24-3.webp"]}, {"id": "p26", "name": {"fr": "Sweatshirt noir — imprimé cheval", "ar": "سويت أسود — طبعة الحصان", "en": "Black sweatshirt — horse print"}, "brand": {"fr": "Hermès", "ar": "Hermès", "en": "Hermès"}, "imgs": ["demo-sbai-v3/p26-1.webp"]}, {"id": "p27", "name": {"fr": "Sweatshirt blanc — logo poitrine", "ar": "سويت أبيض — شعار الصدر", "en": "White sweatshirt — chest logo"}, "brand": {"fr": "Armani Exchange", "ar": "Armani Exchange", "en": "Armani Exchange"}, "imgs": ["demo-sbai-v3/p27-1.webp"]}, {"id": "p28", "name": {"fr": "Sweatshirt marine — logo doré", "ar": "سويت كحلي — شعار ذهبي", "en": "Navy sweatshirt — gold logo"}, "brand": {"fr": "Balmain Paris", "ar": "Balmain Paris", "en": "Balmain Paris"}, "imgs": ["demo-sbai-v3/p28-1.webp", "demo-sbai-v3/p28-2.webp", "demo-sbai-v3/p28-3.webp"]}, {"id": "p29", "name": {"fr": "Doudoune olive — col montant", "ar": "جاكيطة زيتية — ياقة عالية", "en": "Olive puffer — high collar"}, "brand": {"fr": "Dsquared2 — DSQ2", "ar": "Dsquared2 — DSQ2", "en": "Dsquared2 — DSQ2"}, "imgs": ["demo-sbai-v3/p29-1.webp", "demo-sbai-v3/p29-2.webp", "demo-sbai-v3/p29-3.webp"]}, {"id": "p30", "name": {"fr": "Doudounes noires matelassées", "ar": "جاكيطات سوداء مبطنة", "en": "Black quilted puffers"}, "brand": {"fr": "Dior — Oblique", "ar": "Dior — Oblique", "en": "Dior — Oblique"}, "imgs": ["demo-sbai-v3/p30-1.webp", "demo-sbai-v3/p30-2.webp", "demo-sbai-v3/p30-3.webp"]}, {"id": "p31", "name": {"fr": "Ensemble camel — hoodie zip + pantalon", "ar": "طقم بيج — هودي بسحاب + سروال", "en": "Camel set — zip hoodie + pants"}, "brand": {"fr": "Dolce & Gabbana", "ar": "Dolce & Gabbana", "en": "Dolce & Gabbana"}, "imgs": ["demo-sbai-v3/p31-1.webp"]}, {"id": "p34", "name": {"fr": "Sweatshirt bleu clair", "ar": "سويت أزرق فاتح", "en": "Light blue sweatshirt"}, "brand": {"fr": "Moncler", "ar": "Moncler", "en": "Moncler"}, "imgs": ["demo-sbai-v3/p34-1.webp"]}, {"id": "p35", "name": {"fr": "Sweatshirt blanc — logo bleu", "ar": "سويت أبيض — شعار أزرق", "en": "White sweatshirt — blue logo"}, "brand": {"fr": "Dior", "ar": "Dior", "en": "Dior"}, "imgs": ["demo-sbai-v3/p35-1.webp"]}, {"id": "p36", "name": {"fr": "Doudoune sans manches noire — patch", "ar": "جيلي أسود — رقعة", "en": "Black gilet — patch"}, "brand": {"fr": "Canada Goose", "ar": "Canada Goose", "en": "Canada Goose"}, "imgs": ["demo-sbai-v3/p36-1.webp", "demo-sbai-v3/p36-2.webp", "demo-sbai-v3/p36-3.webp"]}, {"id": "p37", "name": {"fr": "Doudoune noire brillante", "ar": "جاكيطة سوداء لامعة", "en": "Shiny black puffer"}, "brand": {"fr": "Moncler — Maya", "ar": "Moncler — Maya", "en": "Moncler — Maya"}, "imgs": ["demo-sbai-v3/p02-1.webp", "demo-sbai-v3/p02-2.webp", "demo-sbai-v3/p02-3.webp"]}, {"id": "p38", "name": {"fr": "Hoodie zip noir — logo poitrine", "ar": "هودي أسود بسحاب — شعار الصدر", "en": "Black zip hoodie — chest logo"}, "brand": {"fr": "Essentials — Fear of God", "ar": "Essentials — Fear of God", "en": "Essentials — Fear of God"}, "imgs": ["demo-sbai-v3/p38-1.webp", "demo-sbai-v3/p38-2.webp"]}, {"id": "p39", "name": {"fr": "Jean bleu — poche logo", "ar": "جينز أزرق — جيب الشعار", "en": "Blue jeans — logo pocket"}, "brand": {"fr": "Dolce & Gabbana", "ar": "Dolce & Gabbana", "en": "Dolce & Gabbana"}, "imgs": ["demo-sbai-v3/p39-1.webp"]}];
+var WA = "212626291393";
+var cur = "fr";
+function t(k){ return (I18N[k] && I18N[k][cur]) || (I18N[k] && I18N[k].fr) || k; }
+function prod(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+function applyLang(l){
+  cur = l;
+  document.documentElement.lang = (l === "ar") ? "ar" : (l === "en" ? "en" : "fr");
+  document.documentElement.dir = (l === "ar") ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll(".cname").forEach(function(el){
+    el.textContent = el.getAttribute("data-name-" + l) || el.getAttribute("data-name-fr");
+  });
+  document.querySelectorAll(".cbrand").forEach(function(el){
+    el.textContent = el.getAttribute("data-brand-" + l) || el.getAttribute("data-brand-fr");
+  });
+  document.getElementById("waTop").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(t("wa_generic"));
+  var sel = document.getElementById("lang");
+  if (sel.value !== l) sel.value = l;
+  try { localStorage.setItem("sbai-lang", l); } catch(e) {}
+  if (openPid) fillModal(openPid);
+}
+document.getElementById("lang").addEventListener("change", function(e){ applyLang(e.target.value); });
+var saved = "fr";
+try { saved = localStorage.getItem("sbai-lang") || "fr"; } catch(e) {}
+/* ---- modal ---- */
+var openPid = null;
+var back = document.getElementById("modalBack");
+function fillModal(pid){
+  var p = prod(pid); if (!p) return;
+  openPid = pid;
+  document.getElementById("mBrand").textContent = p.brand[cur] || p.brand.fr;
+  document.getElementById("mName").textContent = p.name[cur] || p.name.fr;
+  document.getElementById("mSizes").textContent = t("sizes");
+  document.getElementById("mPrice").textContent = t("price");
+  document.getElementById("mOrder").textContent = t("order");
+  document.getElementById("mOrderBtn").href = "https://wa.me/" + WA + "?text=" +
+    encodeURIComponent(t("wa_product").replace("{n}", p.name[cur] || p.name.fr));
+  var main = document.getElementById("mMain");
+  main.src = p.imgs[0]; main.alt = p.name.fr;
+  var th = document.getElementById("mThumbs");
+  th.innerHTML = "";
+  p.imgs.forEach(function(src, i){
+    var im = document.createElement("img");
+    im.src = src; im.alt = p.name.fr + " " + (i+1);
+    if (i === 0) im.className = "sel";
+    im.addEventListener("click", function(){
+      main.src = src;
+      th.querySelectorAll("img").forEach(function(x){ x.classList.remove("sel"); });
+      im.classList.add("sel");
+    });
+    th.appendChild(im);
+  });
+}
+function openModal(pid){
+  fillModal(pid);
+  back.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal(){
+  back.classList.remove("open");
+  document.body.style.overflow = "";
+  openPid = null;
+}
+document.querySelectorAll("[data-qv]").forEach(function(el){
+  el.addEventListener("click", function(){ openModal(el.getAttribute("data-qv")); });
+});
+document.getElementById("modalX").addEventListener("click", closeModal);
+back.addEventListener("click", function(e){ if (e.target === back) closeModal(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeModal(); });
+/* ---- reveal (fail-safe: visible without JS) ---- */
+applyLang(saved === "ar" || saved === "en" ? saved : "fr");
+document.documentElement.classList.add("js");
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+}
+
+</script>
+</body>
+</html>
