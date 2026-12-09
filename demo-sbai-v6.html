@@ -47,13 +47,20 @@ nav .links a:hover{color:var(--gold2)}
 .hero{background:radial-gradient(90% 90% at 50% 0%,#2a2115 0%,#0e0d0b 65%);color:var(--ivory);padding:44px 20px 56px}
 .hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
 .viewer{position:relative}
-.frame{position:relative;overflow:hidden;background:#e9e4d8;aspect-ratio:4/5;box-shadow:0 30px 70px rgba(0,0,0,.55)}
-.frame img{width:100%;height:100%;object-fit:cover}
+.frame{position:relative;overflow:hidden;background:#e9e4d8;aspect-ratio:4/5;box-shadow:0 30px 70px rgba(0,0,0,.55);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.frame.dragging{cursor:grabbing}
+.frame img{width:100%;height:100%;object-fit:cover;transition:opacity .22s ease}
 .frame .badge{position:absolute;top:14px;left:14px;background:rgba(14,13,11,.85);color:var(--gold2);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;font-weight:800;padding:7px 12px}
 .frame .counter{position:absolute;bottom:14px;right:14px;background:rgba(14,13,11,.85);color:#efe9db;font-size:.72rem;letter-spacing:.14em;font-weight:700;padding:6px 11px;border-radius:999px}
 .angles{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .angles button{background:transparent;color:#d8cfba;border:1px solid rgba(243,239,231,.35);border-radius:999px;padding:8px 16px;font-size:.74rem;font-weight:700;letter-spacing:.1em}
 .angles button.on{background:var(--gold);border-color:var(--gold);color:#17140f}
+.rot-row{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.rot-toggle{background:transparent;color:var(--gold2);border:1px solid rgba(201,162,75,.6);border-radius:999px;padding:7px 14px;font-size:.72rem;font-weight:800;letter-spacing:.08em}
+.rot-toggle.off{color:#8a7f6d;border-color:rgba(243,239,231,.25)}
+.rot-toggle.off::after{content:" — Off"}
+.rot-toggle:not(.off)::after{content:" — On"}
+.rot-hint{color:#b7ab90;font-size:.76rem;letter-spacing:.04em}
 .feat-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .feat-row button{background:rgba(243,239,231,.08);color:var(--ivory);border:1px solid rgba(243,239,231,.22);border-radius:10px;padding:9px 13px;font-size:.74rem;font-weight:700;text-align:left;line-height:1.25}
 .feat-row button.on{border-color:var(--gold);background:rgba(201,162,75,.18)}
@@ -169,8 +176,13 @@ footer a{color:var(--gold2)}
 #modal.show{opacity:1;visibility:visible}
 #modal .box{background:var(--ivory);border-radius:16px;max-width:880px;width:100%;max-height:92vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.5)}
 #modalClose{position:absolute;top:12px;right:12px;z-index:2;background:rgba(14,13,11,.85);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:1.1rem}
-#modal .m-img{position:relative;overflow:hidden;background:#ece7dc;min-height:420px}
-#modal .m-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#modal .m-img{position:relative;overflow:hidden;background:#ece7dc;min-height:420px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#modal .m-img.dragging{cursor:grabbing}
+#modal .m-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .22s ease}
+#modal .m-img .counter{position:absolute;bottom:14px;right:14px;background:rgba(14,13,11,.85);color:#efe9db;font-size:.72rem;letter-spacing:.14em;font-weight:700;padding:6px 11px;border-radius:999px;z-index:1}
+#modal .rot-toggle{color:var(--gold);border-color:rgba(201,162,75,.7)}
+#modal .rot-toggle.off{color:#8a7f6d;border-color:rgba(20,17,12,.3)}
+#modal .rot-hint{color:#7a6f5d}
 #modal .m-info{padding:28px 26px}
 #modal .m-info h3{font-size:1.35rem;margin:8px 0 4px;text-transform:none;letter-spacing:0}
 #modal .angles button{color:#3d362b;border-color:rgba(20,17,12,.35)}
@@ -233,12 +245,13 @@ footer a{color:var(--gold2)}
 <section class="hero">
   <div class="hero-in">
     <div class="viewer">
-      <div class="frame">
-        <img id="heroImg" src="demo-sbai-v3/p02-1.webp" alt="Doudoune noire brillante — Moncler Maya">
+      <div class="frame" id="heroFrame">
+        <img id="heroImg" src="demo-sbai-v3/p02-1.webp" alt="Doudoune noire brillante — Moncler Maya" draggable="false">
         <span class="badge">Pièce à découvrir</span>
         <span class="counter" id="heroCounter">vue 1 sur 2</span>
       </div>
       <div class="angles" id="heroAngles"></div>
+      <div class="rot-row" id="heroRotRow"><button class="rot-toggle" id="heroRot">Rotation automatique</button><span class="rot-hint" id="heroHint">Glissez pour pivoter le produit</span></div>
       <div class="feat-row" id="featRow"></div>
     </div>
     <div class="hero-info">
@@ -402,7 +415,7 @@ footer a{color:var(--gold2)}
 <div id="modal" role="dialog" aria-modal="true">
   <div class="box">
     <button id="modalClose">✕</button>
-    <div class="m-img"><img id="modalImg" src="" alt=""></div>
+    <div class="m-img" id="modalFrame"><img id="modalImg" src="" alt="" draggable="false"><span class="counter" id="modalCounter">vue 1 sur 1</span></div>
     <div class="m-info">
       <div class="p-cat" id="modalCat" style="color:var(--gold);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;font-weight:800"></div>
       <h3 id="modalName"></h3>
@@ -410,6 +423,7 @@ footer a{color:var(--gold2)}
       <div class="price" id="modalPrice" style="color:var(--gold)">Prix sur demande</div>
       <div class="lbl">Vues</div>
       <div class="angles" id="modalAngles"></div>
+      <div class="rot-row" id="modalRotRow"><button class="rot-toggle" id="modalRot">Rotation automatique</button><span class="rot-hint" id="modalHint">Glissez pour pivoter le produit</span></div>
       <div class="lbl">Tailles</div>
       <div class="sizes" id="modalSizes"></div>
       <div class="cta-col">
@@ -427,7 +441,7 @@ var PRODUCTS = [{"id": "p01", "name": "Parka crème — capuche fourrure", "bran
 var WA = "212626291393";
 var SIZES = ["S","M","L","XL","XXL"];
 var CATS = {outer:"Doudounes & Parkas", sweat:"Sweatshirts", sets:"Ensembles"};
-var FEATURED = ["p02", "p30", "p01", "p05"];
+var FEATURED = ["p02", "p30", "p01", "p03"];
 function prod(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
 function imgTag(im, alt){
   var st = "";
@@ -493,6 +507,41 @@ document.querySelectorAll(".coll").forEach(function(c){
     document.getElementById("boutique").scrollIntoView({behavior:"smooth"});
   });
 });
+/* ---------- ROTATION (drag-to-rotate, hero + modal) ---------- */
+function swapImg(el, src, alt){
+  if (el.dataset.cur === src){ el.style.opacity = ""; return; }
+  el.dataset.cur = src;
+  el.style.opacity = "0";
+  var done = false;
+  function show(){ if (done) return; done = true; el.style.opacity = ""; }
+  el.onload = show;
+  setTimeout(show, 700);
+  el.src = src; el.alt = alt;
+}
+function bindRotate(el, getCount, getAngle, setAngle, onManual){
+  var sx = null;
+  el.addEventListener("pointerdown", function(e){
+    sx = e.clientX;
+    el.classList.add("dragging");
+    try { el.setPointerCapture(e.pointerId); } catch(err){}
+  });
+  el.addEventListener("pointermove", function(e){
+    if (sx === null) return;
+    var dx = e.clientX - sx;
+    if (Math.abs(dx) >= 48){
+      var n = getCount();
+      if (n >= 2){
+        var a = getAngle();
+        setAngle(dx < 0 ? (a + 1) % n : (a - 1 + n) % n);
+        onManual();
+      }
+      sx = e.clientX;
+    }
+  });
+  function end(){ sx = null; el.classList.remove("dragging"); }
+  el.addEventListener("pointerup", end);
+  el.addEventListener("pointercancel", end);
+}
 /* ---------- HERO ---------- */
 var heroId = FEATURED[0], heroAngle = 0, heroSize = "M";
 function sizePills(container, current, onPick){
@@ -508,20 +557,20 @@ function renderHero(){
   var p = prod(heroId);
   var im = p.imgs[heroAngle];
   var hi = document.getElementById("heroImg");
-  hi.src = im.s; hi.alt = p.name+" — "+p.brand;
+  swapImg(hi, im.s, p.name+" — "+p.brand);
   hi.style.objectPosition = im.c ? im.c[0]+"% "+im.c[1]+"%" : "";
   hi.style.transform = im.c ? "scale("+im.c[2]+")" : "";
   hi.style.transformOrigin = im.c ? im.c[0]+"% "+im.c[1]+"%" : "";
   document.getElementById("heroCounter").textContent = "vue "+(heroAngle+1)+" sur "+p.imgs.length;
   document.getElementById("heroCat").textContent = CATS[p.cat]+" · "+p.brand;
   document.getElementById("heroName").textContent = p.name;
-  document.getElementById("heroBrand").textContent = p.brand+" — "+({p02:"la doudoune brillante, noire, capuche.",p30:"les doudounes matelassées Dior Oblique.",p01:"la parka crème, capuche fourrure.",p05:"le sweatshirt tigre & roses."}[p.id] || "pièce de la boutique SBAI.");
+  document.getElementById("heroBrand").textContent = p.brand+" — "+({p02:"la doudoune brillante, noire, capuche.",p30:"les doudounes matelassées Dior Oblique.",p01:"la parka crème, capuche fourrure.",p03:"l'ensemble cheval, noir & orange."}[p.id] || "pièce de la boutique SBAI.");
   var ag = document.getElementById("heroAngles");
   ag.innerHTML = p.imgs.map(function(_, i){
     return '<button data-a="'+i+'" class="'+(i===heroAngle?"on":"")+'">Vue '+(i+1)+'</button>';
   }).join("");
   ag.querySelectorAll("button").forEach(function(b){
-    b.addEventListener("click", function(){ heroAngle = parseInt(b.dataset.a, 10); renderHero(); });
+    b.addEventListener("click", function(){ heroManual(); heroAngle = parseInt(b.dataset.a, 10); renderHero(); });
   });
   sizePills(document.getElementById("heroSizes"), heroSize, heroPick);
   document.getElementById("featRow").innerHTML = FEATURED.map(function(fid){
@@ -529,8 +578,10 @@ function renderHero(){
     return '<button data-f="'+fid+'" class="'+(fid===heroId?"on":"")+'"><small>'+esc(f.brand)+'</small>'+esc(f.name)+'</button>';
   }).join("");
   document.querySelectorAll("#featRow button").forEach(function(b){
-    b.addEventListener("click", function(){ heroId = b.dataset.f; heroAngle = 0; renderHero(); });
+    b.addEventListener("click", function(){ heroManual(); heroId = b.dataset.f; heroAngle = 0; renderHero(); });
   });
+  document.getElementById("heroRotRow").style.display = p.imgs.length > 1 ? "" : "none";
+  document.getElementById("heroRot").classList.toggle("off", !heroAuto);
   renderHeroLinks();
 }
 function renderHeroLinks(){
@@ -541,6 +592,27 @@ function renderHeroLinks(){
 document.getElementById("heroAdd").addEventListener("click", function(){
   addToCart(heroId, heroSize); openDrawer();
 });
+/* --- hero rotation: drag + auto (pauses 8s after any manual move) --- */
+var heroAuto = true, heroLastManual = 0;
+function heroManual(){ heroLastManual = Date.now(); }
+document.getElementById("heroRot").addEventListener("click", function(){
+  heroAuto = !heroAuto;
+  document.getElementById("heroRot").classList.toggle("off", !heroAuto);
+  if (heroAuto) heroLastManual = 0;
+});
+bindRotate(document.getElementById("heroFrame"),
+  function(){ return prod(heroId).imgs.length; },
+  function(){ return heroAngle; },
+  function(a){ heroAngle = a; renderHero(); },
+  heroManual);
+setInterval(function(){
+  if (!heroAuto) return;
+  if (Date.now() - heroLastManual < 8000) return;
+  var p = prod(heroId);
+  if (p.imgs.length < 2) return;
+  heroAngle = (heroAngle + 1) % p.imgs.length;
+  renderHero();
+}, 2500);
 /* ---------- CART ---------- */
 var cart = [];
 try { cart = JSON.parse(localStorage.getItem("sbai-v6-cart") || "[]"); } catch(e){ cart = []; }
@@ -597,17 +669,20 @@ function renderModalImg(){
   var p = prod(modalId);
   var im = p.imgs[modalAngle];
   var mi = document.getElementById("modalImg");
-  mi.src = im.s; mi.alt = p.name+" — "+p.brand;
+  swapImg(mi, im.s, p.name+" — "+p.brand);
   mi.style.objectPosition = im.c ? im.c[0]+"% "+im.c[1]+"%" : "";
   mi.style.transform = im.c ? "scale("+im.c[2]+")" : "";
   mi.style.transformOrigin = im.c ? im.c[0]+"% "+im.c[1]+"%" : "";
+  document.getElementById("modalCounter").textContent = "vue "+(modalAngle+1)+" sur "+p.imgs.length;
   var ag = document.getElementById("modalAngles");
   ag.innerHTML = p.imgs.map(function(_, i){
     return '<button data-a="'+i+'" class="'+(i===modalAngle?"on":"")+'">Vue '+(i+1)+'</button>';
   }).join("");
   ag.querySelectorAll("button").forEach(function(b){
-    b.addEventListener("click", function(){ modalAngle = parseInt(b.dataset.a, 10); renderModalImg(); });
+    b.addEventListener("click", function(){ modalManual(); modalAngle = parseInt(b.dataset.a, 10); renderModalImg(); });
   });
+  document.getElementById("modalRotRow").style.display = p.imgs.length > 1 ? "" : "none";
+  document.getElementById("modalRot").classList.toggle("off", !modalAuto);
 }
 function renderModalLinks(){
   var p = prod(modalId);
@@ -618,6 +693,28 @@ function closeModal(){ document.getElementById("modal").classList.remove("show")
 document.getElementById("modalClose").addEventListener("click", closeModal);
 document.getElementById("modal").addEventListener("click", function(e){ if (e.target === this) closeModal(); });
 document.getElementById("modalAdd").addEventListener("click", function(){ addToCart(modalId, modalSize); closeModal(); openDrawer(); });
+/* --- modal rotation: drag + auto (only while modal is open; pauses 8s after manual) --- */
+var modalAuto = true, modalLastManual = 0;
+function modalManual(){ modalLastManual = Date.now(); }
+document.getElementById("modalRot").addEventListener("click", function(){
+  modalAuto = !modalAuto;
+  document.getElementById("modalRot").classList.toggle("off", !modalAuto);
+  if (modalAuto) modalLastManual = 0;
+});
+bindRotate(document.getElementById("modalFrame"),
+  function(){ return modalId ? prod(modalId).imgs.length : 1; },
+  function(){ return modalAngle; },
+  function(a){ modalAngle = a; renderModalImg(); },
+  modalManual);
+setInterval(function(){
+  if (!modalAuto) return;
+  if (!document.getElementById("modal").classList.contains("show")) return;
+  if (Date.now() - modalLastManual < 8000) return;
+  var p = prod(modalId);
+  if (!p || p.imgs.length < 2) return;
+  modalAngle = (modalAngle + 1) % p.imgs.length;
+  renderModalImg();
+}, 2500);
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape"){ closeModal(); closeDrawer(); }
 });
