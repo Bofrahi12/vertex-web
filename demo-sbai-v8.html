@@ -77,7 +77,7 @@ nav .links a:hover{color:var(--gold)}
 .frame{position:relative;overflow:hidden;background:#0d0c0a;aspect-ratio:4/5;box-shadow:0 26px 60px rgba(20,18,16,.16);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;z-index:1}
 .frame.dragging{cursor:grabbing}
 .frame.zoomed{cursor:grab}
-.frame img{width:100%;height:100%;object-fit:cover;transition:opacity .22s ease}
+.frame img{width:100%;height:100%;object-fit:contain;transition:opacity .22s ease}
 .frame .badge{position:absolute;top:14px;left:14px;background:rgba(20,18,16,.88);color:var(--gold2);font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;font-weight:800;padding:7px 12px;z-index:2}
 .frame .counter{position:absolute;bottom:14px;right:14px;background:rgba(20,18,16,.88);color:#efe9db;font-size:.72rem;letter-spacing:.14em;font-weight:700;padding:6px 11px;border-radius:999px;z-index:2}
 .frame .badge360{position:absolute;top:14px;right:14px;background:var(--gold);color:#fff;font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;font-weight:800;padding:7px 12px;z-index:2}
@@ -241,12 +241,12 @@ footer .flinks a{color:#cfc6b2}
 #drawerFoot .cod-note b{color:var(--ink)}
 #modal{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:.3s}
 #modal.show{opacity:1;visibility:visible}
-#modal .box{background:var(--ivory);border-radius:18px;max-width:920px;width:100%;max-height:92vh;overflow-y:auto;display:grid;grid-template-columns:1.05fr 1fr;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+#modal .box{background:var(--ivory);border-radius:18px;max-width:920px;width:100%;max-height:92vh;overflow-y:auto;display:grid;grid-template-columns:1.05fr 1fr;align-items:start;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.5)}
 #modalClose{position:absolute;top:12px;right:12px;z-index:3;background:rgba(20,18,16,.85);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:1.1rem}
-#modal .m-img{position:relative;overflow:hidden;background:#0d0c0a;min-height:460px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#modal .m-img{position:relative;overflow:hidden;background:#0d0c0a;min-height:460px;aspect-ratio:4/5;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 #modal .m-img.dragging{cursor:grabbing}
 #modal .m-img.zoomed{cursor:grab}
-#modal .m-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .22s ease}
+#modal .m-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .22s ease}
 #modal .m-img .counter{position:absolute;bottom:14px;right:14px;background:rgba(20,18,16,.85);color:#efe9db;font-size:.72rem;letter-spacing:.14em;font-weight:700;padding:6px 11px;border-radius:999px;z-index:1}
 #modal .m-img .badge360{position:absolute;top:14px;left:14px;background:var(--gold);color:#fff;font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;font-weight:800;padding:7px 12px;z-index:1}
 #modal .m-tools{position:absolute;top:14px;right:14px;z-index:2;display:flex;gap:6px}
@@ -803,7 +803,7 @@ document.querySelectorAll("[data-wa]").forEach(function(a){
    Direction-locked drag: horizontal drag rotates (or pans when zoomed),
    vertical drag is left to the browser so the page still scrolls
    (frame uses touch-action: pan-y). */
-var ZOOMS = [1, 1.6, 2.4];
+var ZOOMS = [1, 1.5, 2];
 function swapImg(el, src, alt){
   if (el.dataset.cur === src){ el.style.opacity = ""; return; }
   el.dataset.cur = src;
@@ -930,13 +930,12 @@ function sizePills(container, current, onPick){
 }
 function stagePick(s){ stageSize = s; sizePills(document.getElementById("stageSizes"), stageSize, stagePick); renderStageLinks(); }
 function applyStageTransform(zoom, zx, zy){
-  var p = prod(stageId);
-  var im = frames(p)[stageAngle];
-  var base = im.c ? im.c[2] : 1;
   var el = document.getElementById("stageImg");
-  el.style.objectPosition = im.c ? im.c[0]+"% "+im.c[1]+"%" : "";
-  el.style.transform = "scale("+(base * zoom)+")";
-  el.style.transformOrigin = (zoom > 1) ? zx+"% "+zy+"%" : (im.c ? im.c[0]+"% "+im.c[1]+"%" : "50% 50%");
+  /* FIT: no baked-in crop scale — the whole photo is visible at 1x.
+     The per-image "c" crops stay only in grid/card thumbnails. */
+  el.style.objectPosition = "";
+  el.style.transform = "scale("+zoom+")";
+  el.style.transformOrigin = (zoom > 1) ? zx+"% "+zy+"%" : "50% 50%";
 }
 function renderStage(){
   var p = prod(stageId);
@@ -944,7 +943,8 @@ function renderStage(){
   var im = fr[stageAngle];
   var si = document.getElementById("stageImg");
   swapImg(si, im.s, p.name+" — "+p.brand);
-  applyStageTransform(1, 50, 50);
+  if (typeof stageViewer !== "undefined") stageViewer.resetZoom(); /* 1x on every view/product change */
+  else applyStageTransform(1, 50, 50);
   document.getElementById("stageViewer").style.setProperty("--accent", p.accent);
   document.getElementById("stageCounter").textContent = (stageAngle+1)+" / "+fr.length;
   document.getElementById("stageBadge360").style.display = p.b360 ? "" : "none";
@@ -1047,13 +1047,12 @@ var modalId = null, modalAngle = 0, modalSize = "M", modalMode = "rot", modalDet
 var modalZoomX = 50, modalZoomY = 50;
 function modalPick(s){ modalSize = s; sizePills(document.getElementById("modalSizes"), modalSize, modalPick); renderModalLinks(); }
 function applyModalTransform(zoom, zx, zy){
-  var p = prod(modalId);
-  var im = (modalMode === "detail") ? extras(p)[modalDetail] : frames(p)[modalAngle];
-  var base = im.c ? im.c[2] : 1;
   var el = document.getElementById("modalImg");
-  el.style.objectPosition = im.c ? im.c[0]+"% "+im.c[1]+"%" : "";
-  el.style.transform = "scale("+(base * zoom)+")";
-  el.style.transformOrigin = (zoom > 1) ? zx+"% "+zy+"%" : (im.c ? im.c[0]+"% "+im.c[1]+"%" : "50% 50%");
+  /* FIT: no baked-in crop scale — the whole photo is visible at 1x.
+     The per-image "c" crops stay only in grid/card thumbnails. */
+  el.style.objectPosition = "";
+  el.style.transform = "scale("+zoom+")";
+  el.style.transformOrigin = (zoom > 1) ? zx+"% "+zy+"%" : "50% 50%";
 }
 function openModal(id){
   modalId = id; modalAngle = 0; modalSize = "M"; modalMode = "rot"; modalDetail = 0;
@@ -1093,6 +1092,7 @@ function renderModalImg(){
   var p = prod(modalId);
   var fr = frames(p), ex = extras(p);
   var mi = document.getElementById("modalImg");
+  if (typeof modalViewer !== "undefined") modalViewer.resetZoom(); /* 1x on every view/product change */
   if (modalMode === "detail"){
     var dim = ex[modalDetail];
     swapImg(mi, dim.s, p.name+" — "+p.brand+" — détail");
@@ -1103,7 +1103,6 @@ function renderModalImg(){
   } else {
     var im = fr[modalAngle];
     swapImg(mi, im.s, p.name+" — "+p.brand);
-    applyModalTransform(1, 50, 50);
     document.getElementById("modalCounter").textContent = (modalAngle+1)+" / "+fr.length;
     document.getElementById("modalBadge360").style.display = p.b360 ? "" : "none";
     document.getElementById("modalHint").textContent = p.b360 ? "Glissez pour pivoter le produit — 360°" : "Glissez pour pivoter le produit";
