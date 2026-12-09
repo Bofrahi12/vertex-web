@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBAI — Boutique · Tanger | Doudounes, Sweatshirts &amp; Ensembles</title>
+<meta name="description" content="SBAI — boutique de mode homme à Tanger, Rue Ahlane. Doudounes, parkas, sweatshirts & ensembles. Prix sur demande. Livraison Maroc & Europe. Paiement à la livraison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0e0d0b;--char:#17140f;--cream:#f5f1ea;--ivory:#fbf8f2;--gold:#c9a24b;--gold2:#e3c878;--mut:#8a7f6d;--line:rgba(20,17,12,.14);--green:#25d366}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--ivory);color:var(--ink);line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.kicker{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:800}
+h1,h2,h3{font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-height:1.02}
+.sec{padding:64px 20px;max-width:1240px;margin:0 auto}
+.sec-head{margin-bottom:28px}
+.sec-head h2{font-size:clamp(1.7rem,5vw,2.9rem)}
+.sec-head p{color:#5c5347;margin-top:8px;max-width:640px}
+/* ---- GATE ---- */
+#gate{position:fixed;inset:0;z-index:300;background:radial-gradient(120% 100% at 50% 0%,#241d13 0%,#0e0d0b 62%);color:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;transition:opacity .6s ease,visibility .6s}
+#gate.hide{opacity:0;visibility:hidden;pointer-events:none}
+#gate .gate-kicker{font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold2);font-weight:800}
+#gate .gate-img{width:min(300px,68vw);aspect-ratio:3/4;border:1px solid rgba(201,162,75,.65);box-shadow:0 0 70px rgba(201,162,75,.28),0 24px 60px rgba(0,0,0,.6);overflow:hidden;background:#fff}
+#gate .gate-img img{width:100%;height:100%;object-fit:cover}
+#gate h1{font-family:'Playfair Display',serif;font-size:clamp(3.4rem,14vw,6.2rem);letter-spacing:.14em;line-height:.95}
+#gate .gate-sub{font-size:.75rem;letter-spacing:.42em;text-transform:uppercase;color:#d8cfba}
+#gate .gate-sub b{color:var(--gold2)}
+#enterBtn{background:var(--gold);color:#17140f;border:0;border-radius:999px;padding:17px 52px;font-weight:900;letter-spacing:.24em;font-size:1rem;text-transform:uppercase;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 16px 48px rgba(0,0,0,.55),0 0 44px rgba(201,162,75,.5);animation:pulse 2.2s ease-in-out infinite;margin-top:8px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.4),0 16px 48px rgba(0,0,0,.55),0 0 30px rgba(201,162,75,.35)}50%{box-shadow:0 0 0 1px rgba(255,255,255,.5),0 16px 48px rgba(0,0,0,.55),0 0 60px rgba(201,162,75,.65)}}
+#skipGate{background:none;border:0;color:#b7ab90;font-size:.82rem;letter-spacing:.08em;text-decoration:underline;text-underline-offset:4px}
+/* ---- TOPBAR + NAV ---- */
+.topbar{background:#0e0d0b;color:var(--gold2);text-align:center;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700;padding:9px 12px}
+nav{position:sticky;top:0;z-index:100;background:rgba(14,13,11,.96);backdrop-filter:blur(8px);color:var(--ivory);display:flex;align-items:center;gap:18px;padding:12px 20px;border-bottom:1px solid rgba(243,239,231,.1)}
+nav .logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.5rem;letter-spacing:.22em}
+nav .logo small{font-family:'Archivo',sans-serif;font-size:.58rem;letter-spacing:.34em;color:var(--gold2);display:block;line-height:1}
+nav .links{display:flex;gap:18px;margin-left:auto;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#cfc6b2}
+nav .links a:hover{color:var(--gold2)}
+#cartBtn{background:var(--cream);color:var(--ink);border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:.78rem;letter-spacing:.06em}
+#cartBtn b{background:var(--gold);border-radius:999px;padding:1px 8px;margin-left:4px}
+/* ---- HERO ---- */
+.hero{background:radial-gradient(90% 90% at 50% 0%,#2a2115 0%,#0e0d0b 65%);color:var(--ivory);padding:44px 20px 56px}
+.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+.viewer{position:relative}
+.frame{position:relative;overflow:hidden;background:#e9e4d8;aspect-ratio:4/5;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame .badge{position:absolute;top:14px;left:14px;background:rgba(14,13,11,.85);color:var(--gold2);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;font-weight:800;padding:7px 12px}
+.frame .counter{position:absolute;bottom:14px;right:14px;background:rgba(14,13,11,.85);color:#efe9db;font-size:.72rem;letter-spacing:.14em;font-weight:700;padding:6px 11px;border-radius:999px}
+.angles{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.angles button{background:transparent;color:#d8cfba;border:1px solid rgba(243,239,231,.35);border-radius:999px;padding:8px 16px;font-size:.74rem;font-weight:700;letter-spacing:.1em}
+.angles button.on{background:var(--gold);border-color:var(--gold);color:#17140f}
+.feat-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.feat-row button{background:rgba(243,239,231,.08);color:var(--ivory);border:1px solid rgba(243,239,231,.22);border-radius:10px;padding:9px 13px;font-size:.74rem;font-weight:700;text-align:left;line-height:1.25}
+.feat-row button.on{border-color:var(--gold);background:rgba(201,162,75,.18)}
+.feat-row button small{display:block;color:var(--gold2);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase}
+.hero-info .p-cat{font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);font-weight:800}
+.hero-info h2{font-size:clamp(1.9rem,4.4vw,3.1rem);margin:10px 0 6px}
+.hero-info .p-brand{color:#cfc6b2;font-size:.95rem}
+.price{color:var(--gold2);font-size:1.35rem;font-weight:900;letter-spacing:.04em;margin:16px 0 4px}
+.price-note{color:#9a8f78;font-size:.8rem;margin-bottom:18px}
+.lbl{font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:#b7ab90;font-weight:800;margin:18px 0 8px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sizes button{background:transparent;color:var(--ivory);border:1px solid rgba(243,239,231,.4);min-width:46px;padding:10px 0;font-weight:800;font-size:.85rem;border-radius:8px}
+.sizes button.on{background:var(--gold);border-color:var(--gold);color:#17140f}
+.cta-col{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.btn{display:block;text-align:center;border-radius:999px;padding:15px 22px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:.86rem;border:0}
+.btn-gold{background:var(--gold);color:#17140f}
+.btn-wa{background:var(--green);color:#062b16}
+.btn-cod{background:var(--cream);color:var(--ink);border:1px solid var(--gold)}
+.btn-cod small{display:block;font-size:.62rem;letter-spacing:.2em;color:#6d5c33}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:#b7ab90;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.trust span::before{content:"✓ ";color:var(--gold2)}
+/* ---- MARQUEE ---- */
+.marquee{background:var(--gold);color:#17140f;overflow:hidden;padding:11px 0;font-weight:900;letter-spacing:.22em;text-transform:uppercase;font-size:.8rem;white-space:nowrap}
+.marquee span{display:inline-block;padding-left:100%;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+/* ---- DETAILS ---- */
+.details-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.detail{position:relative;overflow:hidden;aspect-ratio:4/3;background:#e9e4d8}
+.detail img{width:100%;height:100%;object-fit:cover}
+.detail .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(14,13,11,.88));color:var(--ivory);padding:26px 14px 12px;font-size:.8rem;font-weight:800;letter-spacing:.06em}
+.detail .cap small{display:block;color:var(--gold2);font-size:.62rem;letter-spacing:.26em;text-transform:uppercase}
+/* ---- SIGNATURE ---- */
+.sig{background:#17140f;color:var(--ivory);border-radius:18px;padding:34px 30px;position:relative;overflow:hidden}
+.sig::after{content:"SBAI";position:absolute;right:-10px;bottom:-42px;font-family:'Playfair Display',serif;font-size:9rem;color:rgba(201,162,75,.1);letter-spacing:.1em;line-height:1}
+.sig h3{font-size:1.5rem;margin-bottom:18px}
+.sig dl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 26px;position:relative;z-index:1}
+.sig dt{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);font-weight:800}
+.sig dd{font-size:.98rem;margin-top:3px}
+/* ---- COLLECTIONS ---- */
+.coll-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.coll{position:relative;overflow:hidden;aspect-ratio:3/4;background:#e9e4d8;cursor:pointer;border:0;padding:0;text-align:left;display:block;width:100%}
+.coll img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.coll:hover img{transform:scale(1.05)}
+.coll .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(14,13,11,.9));color:var(--ivory);padding:34px 16px 14px}
+.coll .cap b{font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em;display:block}
+.coll .cap span{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);font-weight:800}
+/* ---- INFOS ---- */
+.info-table{border-top:1px solid var(--line)}
+.info-table div{display:grid;grid-template-columns:180px 1fr;gap:12px;padding:15px 4px;border-bottom:1px solid var(--line)}
+.info-table dt{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+.info-table dd{font-size:.96rem}
+/* ---- BOUTIQUE ---- */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.cat-filter{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.8rem;font-weight:800;color:#3d362b}
+.cat-filter.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.cat-filter small{color:var(--gold);margin-left:4px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
+.toolbar select,.toolbar input{font:inherit;font-size:.9rem;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.toolbar input{flex:1;min-width:180px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:block;width:100%}
+.product .ph{position:relative;overflow:hidden;aspect-ratio:4/5;background:#ece7dc}
+.product .ph img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.product:hover .ph img{transform:scale(1.04)}
+.product .num{position:absolute;top:10px;left:10px;background:rgba(14,13,11,.85);color:#efe9db;font-size:.66rem;font-weight:800;letter-spacing:.1em;padding:4px 9px;border-radius:999px}
+.product .body{padding:13px 14px 15px}
+.product .brand{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.product .pname{display:block;font-size:.92rem;font-weight:800;margin:5px 0 3px;line-height:1.3}
+.product .sizes-line{font-size:.74rem;color:#7a6f5d}
+.product .pr{color:var(--gold);font-weight:900;font-size:.92rem;margin-top:8px}
+.product .qv{margin-top:10px;width:100%;background:var(--ink);color:var(--ivory);border:0;border-radius:999px;padding:9px;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.empty{grid-column:1/-1;text-align:center;color:#7a6f5d;padding:40px 0;font-size:1rem}
+/* ---- MARQUE ---- */
+.stats{background:#0e0d0b;color:var(--ivory);padding:54px 20px}
+.stats-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats b{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,6vw,3.4rem);color:var(--gold2);display:block;line-height:1}
+.stats span{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:#b7ab90;font-weight:800}
+/* ---- SERVICES ---- */
+.serv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.serv{border:1px solid var(--line);border-radius:14px;padding:24px 20px;background:#fff}
+.serv b{display:block;font-size:1rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.serv p{font-size:.88rem;color:#5c5347}
+.serv .ic{font-size:1.6rem;margin-bottom:12px}
+/* ---- CONTACT ---- */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.contact-card{border-radius:14px;padding:26px 22px;color:var(--ivory);background:#17140f}
+.contact-card h3{font-size:1.05rem;margin-bottom:8px}
+.contact-card p{color:#cfc6b2;font-size:.92rem;margin-bottom:16px}
+.contact-card .btn{font-size:.8rem}
+footer{background:#0e0d0b;color:#9a8f78;padding:34px 20px;text-align:center;font-size:.82rem}
+footer .flogo{font-family:'Playfair Display',serif;color:var(--ivory);font-size:1.6rem;letter-spacing:.22em}
+footer a{color:var(--gold2)}
+/* ---- DRAWER + MODAL ---- */
+.overlay{position:fixed;inset:0;background:rgba(10,9,7,.6);z-index:200;opacity:0;visibility:hidden;transition:.3s}
+.overlay.show{opacity:1;visibility:visible}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,94vw);background:var(--ivory);z-index:210;transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.35)}
+#drawer.show{transform:none}
+#drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+#drawer header b{text-transform:uppercase;letter-spacing:.14em}
+#drawerItems{flex:1;overflow-y:auto;padding:14px 20px}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.cart-item .th{width:64px;height:80px;overflow:hidden;background:#ece7dc;flex:none}
+.cart-item .th img{width:100%;height:100%;object-fit:cover}
+.cart-item .nm{font-weight:800;font-size:.88rem;line-height:1.3}
+.cart-item .sz{font-size:.76rem;color:#7a6f5d;margin-top:2px}
+.cart-item .pr{color:var(--gold);font-weight:800;font-size:.84rem;margin-top:4px}
+.cart-item .rm{margin-left:auto;background:none;border:0;font-size:1.2rem;color:#8a7f6d}
+#drawerFoot{padding:18px 20px;border-top:1px solid var(--line)}
+#drawerFoot .tot{display:flex;justify-content:space-between;font-weight:900;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+#drawerFoot .cod-note{font-size:.8rem;color:#5c5347;margin-bottom:14px}
+#drawerFoot .cod-note b{color:var(--ink)}
+#modal{position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:.3s}
+#modal.show{opacity:1;visibility:visible}
+#modal .box{background:var(--ivory);border-radius:16px;max-width:880px;width:100%;max-height:92vh;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+#modalClose{position:absolute;top:12px;right:12px;z-index:2;background:rgba(14,13,11,.85);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:1.1rem}
+#modal .m-img{position:relative;overflow:hidden;background:#ece7dc;min-height:420px}
+#modal .m-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#modal .m-info{padding:28px 26px}
+#modal .m-info h3{font-size:1.35rem;margin:8px 0 4px;text-transform:none;letter-spacing:0}
+#modal .angles button{color:#3d362b;border-color:rgba(20,17,12,.35)}
+#modal .angles button.on{background:var(--gold);color:#17140f;border-color:var(--gold)}
+#modal .sizes button{color:var(--ink);border-color:rgba(20,17,12,.4)}
+#modal .sizes button.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+#modal .lbl{color:#8a7f6d}
+#modal .cta-col{margin-top:18px}
+.related{margin-top:22px}
+.related b{font-size:.68rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.related .rel-row{display:flex;gap:10px;margin-top:10px}
+.related button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:0;overflow:hidden;width:76px;cursor:pointer}
+.related button img{width:100%;height:92px;object-fit:cover}
+.related button span{display:block;font-size:.62rem;font-weight:700;padding:5px 4px;line-height:1.25}
+@media(max-width:900px){
+ .hero-in{grid-template-columns:1fr;gap:26px}
+ .details-grid{grid-template-columns:repeat(2,1fr)}
+ .coll-grid{grid-template-columns:repeat(2,1fr)}
+ #grid{grid-template-columns:repeat(2,1fr)}
+ .serv-grid{grid-template-columns:repeat(2,1fr)}
+ .contact-grid{grid-template-columns:1fr}
+ .stats-in{grid-template-columns:repeat(2,1fr)}
+ nav .links{display:none}
+ #modal .box{grid-template-columns:1fr}
+ #modal .m-img{min-height:340px;aspect-ratio:4/3}
+ .sig dl{grid-template-columns:1fr}
+ .info-table div{grid-template-columns:1fr;gap:2px}
+}
+@media(max-width:420px){
+ .sec{padding:48px 14px}
+ #grid{gap:10px}
+ .product .body{padding:10px}
+}
+</style>
+</head>
+<body>
+<!-- ENTRY -->
+<div id="gate">
+  <div class="gate-kicker">Tanger · Rue Ahlane</div>
+  <div class="gate-img"><img src="demo-sbai-v3/p02-1.webp" alt="Doudoune noire brillante — Moncler Maya"></div>
+  <h1>SBAI</h1>
+  <div class="gate-sub">Boutique · <b>Tanger</b></div>
+  <button id="enterBtn">Enter</button>
+  <button id="skipGate">Passer l'entrée — voir directement la boutique ↓</button>
+</div>
+
+<div class="topbar">Livraison Maroc &amp; Europe &nbsp;·&nbsp; Toutes les tailles</div>
+<nav>
+  <a class="logo" href="#">SBAI<small>STYLE · TANGER</small></a>
+  <div class="links">
+    <a href="#boutique">La Boutique</a>
+    <a href="#collections">Collections</a>
+    <a href="#marque">La Marque</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button id="cartBtn">Panier <b id="cartCount">0</b></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-in">
+    <div class="viewer">
+      <div class="frame">
+        <img id="heroImg" src="demo-sbai-v3/p02-1.webp" alt="Doudoune noire brillante — Moncler Maya">
+        <span class="badge">Pièce à découvrir</span>
+        <span class="counter" id="heroCounter">vue 1 sur 2</span>
+      </div>
+      <div class="angles" id="heroAngles"></div>
+      <div class="feat-row" id="featRow"></div>
+    </div>
+    <div class="hero-info">
+      <div class="p-cat" id="heroCat">Doudounes &amp; Parkas · Moncler</div>
+      <h2 id="heroName">Doudoune noire brillante</h2>
+      <div class="p-brand" id="heroBrand">Moncler Maya — la doudoune brillante, noire, capuche.</div>
+      <div class="price">Prix sur demande</div>
+      <div class="price-note">Le prix est confirmé sur WhatsApp, avant toute commande.</div>
+      <div class="lbl">Tailles</div>
+      <div class="sizes" id="heroSizes"></div>
+      <div class="cta-col">
+        <button class="btn btn-gold" id="heroAdd">Ajouter au panier</button>
+        <a class="btn btn-wa" id="heroWa" href="#" target="_blank" rel="noopener">Commander WhatsApp</a>
+        <a class="btn btn-cod" id="heroCod" href="#" target="_blank" rel="noopener">Commander — paiement à la livraison<small>Payez à la réception</small></a>
+      </div>
+      <div class="trust"><span>Livraison Maroc &amp; Europe</span><span>Toutes les tailles</span><span>Paiement à la livraison</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><span>SBAI — Tanger &nbsp;·&nbsp; Livraison Maroc &amp; Europe &nbsp;·&nbsp; Paiement à la livraison &nbsp;·&nbsp; Toutes les tailles &nbsp;·&nbsp; SBAI — Tanger &nbsp;·&nbsp; Livraison Maroc &amp; Europe &nbsp;·&nbsp; Paiement à la livraison &nbsp;·&nbsp; Toutes les tailles &nbsp;·&nbsp;</span></div>
+
+<!-- DETAILS -->
+<section class="sec" id="details">
+  <div class="sec-head"><div class="kicker">Details Matter</div>
+  <h2>Les détails comptent !</h2>
+  <p>Un zoom sur les vraies photos : imprimés, logos et finitions des pièces de la boutique.</p></div>
+  <div class="details-grid"><div class="detail"><img src="demo-sbai-v3/p05-1.webp" alt="Zoom — Imprimé tigre" loading="lazy" style="object-position:50% 32%;transform:scale(2.4);transform-origin:50% 32%"><div class="cap"><small>Zoom — Kenzo</small>Imprimé tigre</div></div>
+<div class="detail"><img src="demo-sbai-v3/p19-1.webp" alt="Zoom — Logo CD" loading="lazy" style="object-position:42% 45%;transform:scale(2.6);transform-origin:42% 45%"><div class="cap"><small>Zoom — Dior</small>Logo CD</div></div>
+<div class="detail"><img src="demo-sbai-v3/p02-1.webp" alt="Zoom — Patch Moncler" loading="lazy" style="object-position:82% 35%;transform:scale(3.0);transform-origin:82% 35%"><div class="cap"><small>Zoom — Moncler</small>Patch Moncler</div></div>
+<div class="detail"><img src="demo-sbai-v3/p36-1.webp" alt="Zoom — Disque Canada Goose" loading="lazy" style="object-position:62% 30%;transform:scale(3.0);transform-origin:62% 30%"><div class="cap"><small>Zoom — Canada Goose</small>Disque Canada Goose</div></div>
+<div class="detail"><img src="demo-sbai-v3/p15-2.webp" alt="Zoom — Plaque Prada" loading="lazy" style="object-position:50% 45%;transform:scale(3.0);transform-origin:50% 45%"><div class="cap"><small>Zoom — Prada</small>Plaque Prada</div></div>
+<div class="detail"><img src="demo-sbai-v3/p26-1.webp" alt="Zoom — Imprimé cheval" loading="lazy" style="object-position:50% 55%;transform:scale(2.4);transform-origin:50% 55%"><div class="cap"><small>Zoom — Hermès</small>Imprimé cheval</div></div></div>
+</section>
+
+<!-- SIGNATURE -->
+<section class="sec" style="padding-top:0">
+  <div class="sig">
+    <h3>La signature SBAI</h3>
+    <dl>
+      <div><dt>Boutique</dt><dd>Rue Ahlane, près du rond-point Banque Populaire, Tanger</dd></div>
+      <div><dt>WhatsApp</dt><dd>+212 626 29 13 93</dd></div>
+      <div><dt>Livraison</dt><dd>Maroc &amp; Europe</dd></div>
+      <div><dt>Instagram</dt><dd>@sbai_style.05</dd></div>
+      <div><dt>Tailles</dt><dd>S · M · L · XL · XXL</dd></div>
+      <div><dt>Paiement</dt><dd>Paiement à la livraison</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="sec" id="collections" style="padding-top:0">
+  <div class="sec-head"><div class="kicker">Collections</div>
+  <h2>Quatre marques, une signature</h2>
+  <p>Les marques les plus présentes dans la boutique — touchez une carte pour voir ses pièces.</p></div>
+  <div class="coll-grid"><button class="coll" data-brand="Moncler"><img src="demo-sbai-v3/p02-1.webp" alt="Moncler" loading="lazy"><span class="cap"><span>5 pièces</span><b>Moncler</b></span></button>
+<button class="coll" data-brand="Dior"><img src="demo-sbai-v3/p30-3.webp" alt="Dior" loading="lazy"><span class="cap"><span>5 pièces</span><b>Dior</b></span></button>
+<button class="coll" data-brand="Canada Goose"><img src="demo-sbai-v3/p01-1.webp" alt="Canada Goose" loading="lazy"><span class="cap"><span>3 pièces</span><b>Canada Goose</b></span></button>
+<button class="coll" data-brand="Prada"><img src="demo-sbai-v3/p15-2.webp" alt="Prada" loading="lazy"><span class="cap"><span>3 pièces</span><b>Prada</b></span></button></div>
+</section>
+
+<!-- BON À SAVOIR -->
+<section class="sec" style="padding-top:0">
+  <div class="sec-head"><div class="kicker">Need to know</div><h2>Bon à savoir</h2></div>
+  <dl class="info-table">
+    <div><dt>Tailles</dt><dd>S · M · L · XL · XXL — toutes les tailles disponibles.</dd></div>
+    <div><dt>Catégories</dt><dd>Doudounes &amp; Parkas, Sweatshirts, Ensembles.</dd></div>
+    <div><dt>Livraison</dt><dd>Maroc &amp; Europe.</dd></div>
+    <div><dt>Paiement</dt><dd>Paiement à la livraison.</dd></div>
+    <div><dt>Prix</dt><dd>Prix sur demande — confirmé sur WhatsApp avant toute commande.</dd></div>
+    <div><dt>Boutique</dt><dd>Rue Ahlane, près du rond-point Banque Populaire, Tanger.</dd></div>
+  </dl>
+</section>
+
+<!-- BOUTIQUE -->
+<section class="sec" id="boutique" style="padding-top:0">
+  <div class="sec-head"><div class="kicker">La Boutique</div>
+  <h2>La boutique — 31 pièces</h2>
+  <p>Tout le catalogue SBAI, avec les photos et les marques : filtrez par catégorie ou par marque.</p></div>
+  <div class="filters" id="catFilters">
+    <button class="cat-filter on" data-cat="all">Toutes <small>31</small></button>
+    <button class="cat-filter" data-cat="outer">Doudounes &amp; Parkas <small>15</small></button>
+    <button class="cat-filter" data-cat="sweat">Sweatshirts <small>11</small></button>
+    <button class="cat-filter" data-cat="sets">Ensembles <small>5</small></button>
+  </div>
+  <div class="toolbar">
+    <select id="brandSel" aria-label="Filtrer par marque"><option value="">Toutes les marques</option>
+<option value="Armani Exchange">Armani Exchange (1)</option>
+<option value="Balmain">Balmain (2)</option>
+<option value="Burberry">Burberry (1)</option>
+<option value="Canada Goose">Canada Goose (3)</option>
+<option value="Casablanca">Casablanca (1)</option>
+<option value="Dior">Dior (5)</option>
+<option value="Dolce & Gabbana">Dolce & Gabbana (3)</option>
+<option value="Dsquared2">Dsquared2 (1)</option>
+<option value="Essentials — Fear of God">Essentials — Fear of God (1)</option>
+<option value="Hermès">Hermès (2)</option>
+<option value="Kenzo">Kenzo (1)</option>
+<option value="Moncler">Moncler (5)</option>
+<option value="Moose Knuckles">Moose Knuckles (1)</option>
+<option value="Prada">Prada (3)</option>
+<option value="Sans marque">Sans marque (1)</option></select>
+    <input id="search" type="search" placeholder="Rechercher une pièce, une marque…" aria-label="Rechercher">
+  </div>
+  <div id="grid"></div>
+</section>
+
+<!-- MARQUE -->
+<section class="stats" id="marque">
+  <div class="stats-in">
+    <div><b>31</b><span>Pièces au catalogue</span></div>
+    <div><b>14</b><span>Marques</span></div>
+    <div><b>3</b><span>Catégories</span></div>
+    <div><b>Tanger</b><span>Rue Ahlane</span></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="sec-head"><div class="kicker">Services</div><h2>Livraison, tailles, paiement</h2></div>
+  <div class="serv-grid">
+    <div class="serv"><div class="ic">🚚</div><b>Livraison Maroc &amp; Europe</b><p>La boutique livre partout au Maroc et en Europe.</p></div>
+    <div class="serv"><div class="ic">📏</div><b>Toutes les tailles</b><p>S · M · L · XL · XXL — toutes les tailles disponibles.</p></div>
+    <div class="serv"><div class="ic">💬</div><b>Prix sur demande</b><p>Le prix est confirmé sur WhatsApp, avant toute commande.</p></div>
+    <div class="serv"><div class="ic">💵</div><b>Paiement à la livraison</b><p>Payez à la réception de votre commande.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact" style="padding-top:0">
+  <div class="sec-head"><div class="kicker">Contact</div><h2>Parler à la boutique</h2></div>
+  <div class="contact-grid">
+    <div class="contact-card"><h3>WhatsApp</h3><p>Le plus rapide pour commander et vérifier une taille.<br>+212 626 29 13 93</p>
+      <a class="btn btn-wa" href="https://wa.me/212626291393?text=Bonjour%20SBAI%2C%20je%20veux%20commander." target="_blank" rel="noopener">Ouvrir WhatsApp</a></div>
+    <div class="contact-card"><h3>Boutique</h3><p>Rue Ahlane, près du rond-point Banque Populaire, Tanger.<br>Livraison Maroc &amp; Europe.</p>
+      <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Rue+Ahlane+Tanger" target="_blank" rel="noopener">Voir sur la carte</a></div>
+    <div class="contact-card"><h3>Instagram</h3><p>Les nouveautés et les looks de la boutique.<br>@sbai_style.05</p>
+      <a class="btn btn-cod" href="https://www.instagram.com/sbai_style.05/" target="_blank" rel="noopener">Suivre sur Instagram</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">SBAI</div>
+  <p style="margin-top:8px">Boutique SBAI · Rue Ahlane, Tanger · WhatsApp <a href="https://wa.me/212626291393">+212 626 29 13 93</a> · Instagram <a href="https://www.instagram.com/sbai_style.05/" target="_blank" rel="noopener">@sbai_style.05</a></p>
+  <p style="margin-top:6px">© 2026 SBAI · Tanger</p>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside id="drawer" aria-label="Panier">
+  <header><b>Votre panier</b><button id="drawerClose" style="background:none;border:0;font-size:1.3rem">✕</button></header>
+  <div id="drawerItems"></div>
+  <div id="drawerFoot">
+    <div class="tot"><span>Total</span><span>Sur demande</span></div>
+    <div class="cod-note"><b>Paiement à la livraison.</b> Le prix de chaque pièce est confirmé sur WhatsApp avant la commande.</div>
+    <a class="btn btn-wa" id="drawerWa" href="#" target="_blank" rel="noopener">Commander tout sur WhatsApp</a>
+  </div>
+</aside>
+
+<!-- QUICK VIEW MODAL -->
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="box">
+    <button id="modalClose">✕</button>
+    <div class="m-img"><img id="modalImg" src="" alt=""></div>
+    <div class="m-info">
+      <div class="p-cat" id="modalCat" style="color:var(--gold);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;font-weight:800"></div>
+      <h3 id="modalName"></h3>
+      <div class="p-brand" id="modalBrand" style="color:#5c5347"></div>
+      <div class="price" id="modalPrice" style="color:var(--gold)">Prix sur demande</div>
+      <div class="lbl">Vues</div>
+      <div class="angles" id="modalAngles"></div>
+      <div class="lbl">Tailles</div>
+      <div class="sizes" id="modalSizes"></div>
+      <div class="cta-col">
+        <button class="btn btn-gold" id="modalAdd">Ajouter au panier</button>
+        <a class="btn btn-wa" id="modalWa" href="#" target="_blank" rel="noopener">Commander WhatsApp</a>
+        <a class="btn btn-cod" id="modalCod" href="#" target="_blank" rel="noopener">Commander — paiement à la livraison<small>Payez à la réception</small></a>
+      </div>
+      <div class="related"><b>Produits liés — même marque</b><div class="rel-row" id="modalRelated"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+var PRODUCTS = [{"id": "p01", "name": "Parka crème — capuche fourrure", "brand": "Canada Goose", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p01-1.webp", "c": null}, {"s": "demo-sbai-v3/p01-2.webp", "c": null}, {"s": "demo-sbai-v3/p01-3.webp", "c": null}]}, {"id": "p02", "name": "Doudoune noire brillante", "brand": "Moncler", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p02-1.webp", "c": null}, {"s": "demo-sbai-v3/p02-2.webp", "c": null}]}, {"id": "p03", "name": "Ensemble cheval — noir & orange", "brand": "Hermès", "cat": "sets", "imgs": [{"s": "demo-sbai-v3/p03-1.webp", "c": null}, {"s": "demo-sbai-v3/p03-2.webp", "c": null}, {"s": "demo-sbai-v3/p03-3.webp", "c": null}]}, {"id": "p04", "name": "Sweatshirt lion couronné", "brand": "Sans marque", "cat": "sweat", "imgs": [{"s": "demo-sbai-v3/p04-1.webp", "c": null}]}, {"id": "p05", "name": "Sweatshirt tigre & roses", "brand": "Kenzo", "cat": "sweat", "imgs": [{"s": "demo-sbai-v3/p05-1.webp", "c": null}]}, {"id": "p07", "name": "Doudoune sans manches noire — motif", "brand": "Dior", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p07-1.webp", "c": null}, {"s": "demo-sbai-v3/p07-2.webp", "c": null}, {"s": "demo-sbai-v3/p07-3.webp", "c": null}]}, {"id": "p08", "name": "Doudoune bleu clair + sweat noir", "brand": "Dior", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p08-1.webp", "c": null}, {"s": "demo-sbai-v3/p08-2.webp", "c": null}, {"s": "demo-sbai-v3/p08-3.webp", "c": null}]}, {"id": "p11", "name": "Doudoune brillante — olive / noir", "brand": "Prada", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p11-1.webp", "c": null}, {"s": "demo-sbai-v3/p11-3.webp", "c": null}]}, {"id": "p12", "name": "Doudoune grise à capuche", "brand": "Moncler", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p12-1.webp", "c": null}]}, {"id": "p13", "name": "Doudoune beige à sangles", "brand": "Moncler", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p13-1.webp", "c": null}, {"s": "demo-sbai-v3/p13-2.webp", "c": null}]}, {"id": "p14", "name": "Anorak — marine / bleu / noir", "brand": "Canada Goose", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p14-1.webp", "c": null}]}, {"id": "p15", "name": "Doudoune sans manches — marine / crème", "brand": "Prada", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p15-1.webp", "c": null}, {"s": "demo-sbai-v3/p15-2.webp", "c": null}, {"s": "demo-sbai-v3/p15-3.webp", "c": null}]}, {"id": "p16", "name": "Doudoune noire à capuche carreaux", "brand": "Burberry", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p16-1.webp", "c": null}, {"s": "demo-sbai-v3/p16-2.webp", "c": [50, 40, 2.2]}]}, {"id": "p17", "name": "Parka noire — capuche fourrure", "brand": "Moose Knuckles", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p17-1.webp", "c": [50, 45, 2.2]}, {"s": "demo-sbai-v3/p17-2.webp", "c": [45, 50, 2.2]}, {"s": "demo-sbai-v3/p17-3.webp", "c": [50, 32, 2.4]}]}, {"id": "p19", "name": "Sweatshirt logo CD — 4 coloris", "brand": "Dior", "cat": "sweat", "imgs": [{"s": "demo-sbai-v3/p19-1.webp", "c": null}, {"s": "demo-sbai-v3/p19-2.webp", "c": null}, {"s": "demo-sbai-v3/p19-3.webp", "c": null}]}, {"id": "p20", "name": "Ensemble noir — hoodie zip + pantalon", "brand": "Prada", "cat": "sets", "imgs": [{"s": "demo-sbai-v3/p20-1.webp", "c": null}, {"s": "demo-sbai-v3/p20-2.webp", "c": null}, {"s": "demo-sbai-v3/p20-3.webp", "c": null}]}, {"id": "p22", "name": "Sweatshirt noir — logo brodé", "brand": "Casablanca", "cat": "sweat", "imgs": [{"s": "demo-sbai-v3/p22-1.webp", "c": null}, {"s": "demo-sbai-v3/p22-2.webp", "c": null}]}, {"id": "p23", "name": "Sweatshirt blanc — grand logo", "brand": "Balmain", "cat": "sweat", "imgs": [{"s": "demo-sbai-v3/p23-2.webp", "c": [50, 35, 2.0]}, {"s": "demo-sbai-v3/p23-1.webp", "c": [50, 45, 2.2]}]}, {"id": "p24", "name": "Ensemble marine — sweat + jean + baskets", "brand": "Dolce & Gabbana", "cat": "sets", "imgs": [{"s": "demo-sbai-v3/p24-1.webp", "c": null}, {"s": "demo-sbai-v3/p24-2.webp", "c": null}, {"s": "demo-sbai-v3/p24-3.webp", "c": null}]}, {"id": "p26", "name": "Sweatshirt noir — imprimé cheval", "brand": "Hermès", "cat": "sweat", "imgs": [{"s": "demo-sbai-v3/p26-1.webp", "c": null}]}, {"id": "p27", "name": "Sweatshirt blanc — logo poitrine", "brand": "Armani Exchange", "cat": "sweat", "imgs": [{"s": "demo-sbai-v3/p27-1.webp", "c": [50, 35, 2.2]}]}, {"id": "p28", "name": "Sweatshirt marine — logo doré", "brand": "Balmain", "cat": "sweat", "imgs": [{"s": "demo-sbai-v3/p28-3.webp", "c": null}, {"s": "demo-sbai-v3/p28-1.webp", "c": [50, 45, 2.2]}, {"s": "demo-sbai-v3/p28-2.webp", "c": [50, 45, 2.2]}]}, {"id": "p29", "name": "Doudoune olive — col montant", "brand": "Dsquared2", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p29-1.webp", "c": null}, {"s": "demo-sbai-v3/p29-2.webp", "c": null}, {"s": "demo-sbai-v3/p29-3.webp", "c": null}]}, {"id": "p30", "name": "Doudounes noires matelassées", "brand": "Dior", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p30-3.webp", "c": null}, {"s": "demo-sbai-v3/p30-1.webp", "c": null}, {"s": "demo-sbai-v3/p30-2.webp", "c": null}]}, {"id": "p31", "name": "Ensemble camel — hoodie zip + pantalon", "brand": "Dolce & Gabbana", "cat": "sets", "imgs": [{"s": "demo-sbai-v3/p31-1.webp", "c": [50, 28, 2.0]}]}, {"id": "p34", "name": "Sweatshirt bleu clair", "brand": "Moncler", "cat": "sweat", "imgs": [{"s": "demo-sbai-v3/p34-1.webp", "c": null}]}, {"id": "p35", "name": "Sweatshirt blanc — logo bleu", "brand": "Dior", "cat": "sweat", "imgs": [{"s": "demo-sbai-v3/p35-1.webp", "c": null}]}, {"id": "p36", "name": "Doudoune sans manches noire — patch", "brand": "Canada Goose", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p36-1.webp", "c": null}, {"s": "demo-sbai-v3/p36-2.webp", "c": null}, {"s": "demo-sbai-v3/p36-3.webp", "c": null}]}, {"id": "p37", "name": "Doudoune noire brillante", "brand": "Moncler", "cat": "outer", "imgs": [{"s": "demo-sbai-v3/p02-1.webp", "c": null}, {"s": "demo-sbai-v3/p02-2.webp", "c": null}]}, {"id": "p38", "name": "Hoodie zip noir — logo poitrine", "brand": "Essentials — Fear of God", "cat": "sweat", "imgs": [{"s": "demo-sbai-v3/p38-1.webp", "c": [50, 45, 2.2]}, {"s": "demo-sbai-v3/p38-2.webp", "c": [50, 45, 2.2]}]}, {"id": "p39", "name": "Jean bleu — poche logo", "brand": "Dolce & Gabbana", "cat": "sets", "imgs": [{"s": "demo-sbai-v3/p39-1.webp", "c": [42, 55, 2.0]}]}];
+var WA = "212626291393";
+var SIZES = ["S","M","L","XL","XXL"];
+var CATS = {outer:"Doudounes & Parkas", sweat:"Sweatshirts", sets:"Ensembles"};
+var FEATURED = ["p02", "p30", "p01", "p05"];
+function prod(id){ for (var i=0;i<PRODUCTS.length;i++) if (PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+function imgTag(im, alt){
+  var st = "";
+  if (im.c) st = ' style="object-position:'+im.c[0]+'% '+im.c[1]+'%;transform:scale('+im.c[2]+');transform-origin:'+im.c[0]+'% '+im.c[1]+'%"';
+  return '<img src="'+im.s+'" alt="'+alt+'" loading="lazy"'+st+'>';
+}
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+function waLink(msg){ return "https://wa.me/"+WA+"?text="+encodeURIComponent(msg); }
+function orderMsg(p, size, cod){
+  var m = "Bonjour SBAI, je souhaite commander : "+p.name+" ("+p.brand+"), taille "+size+". Prix sur demande — merci de me confirmer.";
+  if (cod) m += " Paiement à la livraison.";
+  return m;
+}
+/* ---------- GATE ---------- */
+function closeGate(){ document.getElementById("gate").classList.add("hide"); }
+document.getElementById("enterBtn").addEventListener("click", closeGate);
+document.getElementById("skipGate").addEventListener("click", closeGate);
+/* ---------- GRID ---------- */
+var curCat = "all", curBrand = "", curQ = "";
+function visible(){
+  return PRODUCTS.filter(function(p){
+    if (curCat !== "all" && p.cat !== curCat) return false;
+    if (curBrand && p.brand !== curBrand) return false;
+    if (curQ){ var q = curQ.toLowerCase();
+      if ((p.name+" "+p.brand).toLowerCase().indexOf(q) === -1) return false; }
+    return true;
+  });
+}
+function renderGrid(){
+  var list = visible();
+  var g = document.getElementById("grid");
+  if (!list.length){ g.innerHTML = '<div class="empty">Aucune pièce ne correspond à votre recherche.</div>'; return; }
+  g.innerHTML = list.map(function(p, i){
+    var idx = PRODUCTS.indexOf(p) + 1;
+    return '<button class="product" data-id="'+p.id+'">'
+      + '<span class="ph">'+imgTag(p.imgs[0], esc(p.name+" — "+p.brand))
+      + '<span class="num">'+String(idx).padStart(2,"0")+" / 31</span></span>"
+      + '<span class="body"><span class="brand">'+esc(p.brand)+'</span>'
+      + '<span class="pname">'+esc(p.name)+'</span>'
+      + '<span class="sizes-line">S – XXL · '+p.imgs.length+' vue'+(p.imgs.length>1?"s":"")+'</span>'
+      + '<span class="pr">Prix sur demande</span>'
+      + '<span class="qv">Aperçu rapide</span></span></button>';
+  }).join("");
+  g.querySelectorAll(".product").forEach(function(el){
+    el.addEventListener("click", function(){ openModal(el.dataset.id); });
+  });
+}
+document.querySelectorAll(".cat-filter").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".cat-filter").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on"); curCat = b.dataset.cat; renderGrid();
+  });
+});
+document.getElementById("brandSel").addEventListener("change", function(e){ curBrand = e.target.value; renderGrid(); });
+document.getElementById("search").addEventListener("input", function(e){ curQ = e.target.value.trim(); renderGrid(); });
+document.querySelectorAll(".coll").forEach(function(c){
+  c.addEventListener("click", function(){
+    var b = c.dataset.brand;
+    document.getElementById("brandSel").value = b; curBrand = b;
+    document.querySelectorAll(".cat-filter").forEach(function(x){ x.classList.remove("on"); });
+    document.querySelector('.cat-filter[data-cat="all"]').classList.add("on"); curCat = "all";
+    renderGrid();
+    document.getElementById("boutique").scrollIntoView({behavior:"smooth"});
+  });
+});
+/* ---------- HERO ---------- */
+var heroId = FEATURED[0], heroAngle = 0, heroSize = "M";
+function sizePills(container, current, onPick){
+  container.innerHTML = SIZES.map(function(s){
+    return '<button data-s="'+s+'" class="'+(s===current?"on":"")+'">'+s+'</button>';
+  }).join("");
+  container.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){ onPick(b.dataset.s); });
+  });
+}
+function heroPick(s){ heroSize = s; sizePills(document.getElementById("heroSizes"), heroSize, heroPick); renderHeroLinks(); }
+function renderHero(){
+  var p = prod(heroId);
+  var im = p.imgs[heroAngle];
+  var hi = document.getElementById("heroImg");
+  hi.src = im.s; hi.alt = p.name+" — "+p.brand;
+  hi.style.objectPosition = im.c ? im.c[0]+"% "+im.c[1]+"%" : "";
+  hi.style.transform = im.c ? "scale("+im.c[2]+")" : "";
+  hi.style.transformOrigin = im.c ? im.c[0]+"% "+im.c[1]+"%" : "";
+  document.getElementById("heroCounter").textContent = "vue "+(heroAngle+1)+" sur "+p.imgs.length;
+  document.getElementById("heroCat").textContent = CATS[p.cat]+" · "+p.brand;
+  document.getElementById("heroName").textContent = p.name;
+  document.getElementById("heroBrand").textContent = p.brand+" — "+({p02:"la doudoune brillante, noire, capuche.",p30:"les doudounes matelassées Dior Oblique.",p01:"la parka crème, capuche fourrure.",p05:"le sweatshirt tigre & roses."}[p.id] || "pièce de la boutique SBAI.");
+  var ag = document.getElementById("heroAngles");
+  ag.innerHTML = p.imgs.map(function(_, i){
+    return '<button data-a="'+i+'" class="'+(i===heroAngle?"on":"")+'">Vue '+(i+1)+'</button>';
+  }).join("");
+  ag.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){ heroAngle = parseInt(b.dataset.a, 10); renderHero(); });
+  });
+  sizePills(document.getElementById("heroSizes"), heroSize, heroPick);
+  document.getElementById("featRow").innerHTML = FEATURED.map(function(fid){
+    var f = prod(fid);
+    return '<button data-f="'+fid+'" class="'+(fid===heroId?"on":"")+'"><small>'+esc(f.brand)+'</small>'+esc(f.name)+'</button>';
+  }).join("");
+  document.querySelectorAll("#featRow button").forEach(function(b){
+    b.addEventListener("click", function(){ heroId = b.dataset.f; heroAngle = 0; renderHero(); });
+  });
+  renderHeroLinks();
+}
+function renderHeroLinks(){
+  var p = prod(heroId);
+  document.getElementById("heroWa").href = waLink(orderMsg(p, heroSize, false));
+  document.getElementById("heroCod").href = waLink(orderMsg(p, heroSize, true));
+}
+document.getElementById("heroAdd").addEventListener("click", function(){
+  addToCart(heroId, heroSize); openDrawer();
+});
+/* ---------- CART ---------- */
+var cart = [];
+try { cart = JSON.parse(localStorage.getItem("sbai-v6-cart") || "[]"); } catch(e){ cart = []; }
+function saveCart(){ try { localStorage.setItem("sbai-v6-cart", JSON.stringify(cart)); } catch(e){} }
+function addToCart(id, size){ cart.push({id:id, size:size}); saveCart(); renderCart(); }
+function renderCart(){
+  document.getElementById("cartCount").textContent = cart.length;
+  var box = document.getElementById("drawerItems");
+  if (!cart.length){ box.innerHTML = '<p style="color:#7a6f5d;padding:18px 0">Votre panier est vide pour le moment.</p>'; }
+  else {
+    box.innerHTML = cart.map(function(it, i){
+      var p = prod(it.id);
+      return '<div class="cart-item"><span class="th">'+imgTag(p.imgs[0], esc(p.name))+'</span>'
+        + '<span><span class="nm">'+esc(p.name)+'</span><br><span class="sz">'+esc(p.brand)+' · Taille '+it.size+'</span>'
+        + '<span class="pr">Prix sur demande</span></span>'
+        + '<button class="rm" data-i="'+i+'" aria-label="Retirer">✕</button></div>';
+    }).join("");
+    box.querySelectorAll(".rm").forEach(function(b){
+      b.addEventListener("click", function(){ cart.splice(parseInt(b.dataset.i,10),1); saveCart(); renderCart(); });
+    });
+  }
+  var lines = cart.map(function(it){ var p = prod(it.id); return "• "+p.name+" ("+p.brand+"), taille "+it.size; });
+  var msg = "Bonjour SBAI, je souhaite commander :\n"+(lines.join("\n") || "—")+"\nPrix sur demande — merci de me confirmer. Paiement à la livraison.";
+  document.getElementById("drawerWa").href = waLink(msg);
+}
+function openDrawer(){ document.getElementById("drawer").classList.add("show"); document.getElementById("overlay").classList.add("show"); }
+function closeDrawer(){ document.getElementById("drawer").classList.remove("show"); document.getElementById("overlay").classList.remove("show"); }
+document.getElementById("cartBtn").addEventListener("click", openDrawer);
+document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+document.getElementById("overlay").addEventListener("click", closeDrawer);
+/* ---------- QUICK VIEW ---------- */
+var modalId = null, modalAngle = 0, modalSize = "M";
+function modalPick(s){ modalSize = s; sizePills(document.getElementById("modalSizes"), modalSize, modalPick); renderModalLinks(); }
+function openModal(id){
+  modalId = id; modalAngle = 0; modalSize = "M";
+  var p = prod(id);
+  document.getElementById("modalCat").textContent = CATS[p.cat]+" · "+p.brand;
+  document.getElementById("modalName").textContent = p.name;
+  document.getElementById("modalBrand").textContent = p.brand;
+  renderModalImg();
+  sizePills(document.getElementById("modalSizes"), modalSize, modalPick);
+  var rel = PRODUCTS.filter(function(q){ return q.brand === p.brand && q.id !== p.id; }).slice(0, 3);
+  document.getElementById("modalRelated").innerHTML = rel.map(function(q){
+    return '<button data-r="'+q.id+'">'+imgTag(q.imgs[0], esc(q.name))+'<span>'+esc(q.name)+'</span></button>';
+  }).join("");
+  document.querySelectorAll("#modalRelated button").forEach(function(b){
+    b.addEventListener("click", function(){ openModal(b.dataset.r); });
+  });
+  renderModalLinks();
+  document.getElementById("modal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function renderModalImg(){
+  var p = prod(modalId);
+  var im = p.imgs[modalAngle];
+  var mi = document.getElementById("modalImg");
+  mi.src = im.s; mi.alt = p.name+" — "+p.brand;
+  mi.style.objectPosition = im.c ? im.c[0]+"% "+im.c[1]+"%" : "";
+  mi.style.transform = im.c ? "scale("+im.c[2]+")" : "";
+  mi.style.transformOrigin = im.c ? im.c[0]+"% "+im.c[1]+"%" : "";
+  var ag = document.getElementById("modalAngles");
+  ag.innerHTML = p.imgs.map(function(_, i){
+    return '<button data-a="'+i+'" class="'+(i===modalAngle?"on":"")+'">Vue '+(i+1)+'</button>';
+  }).join("");
+  ag.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){ modalAngle = parseInt(b.dataset.a, 10); renderModalImg(); });
+  });
+}
+function renderModalLinks(){
+  var p = prod(modalId);
+  document.getElementById("modalWa").href = waLink(orderMsg(p, modalSize, false));
+  document.getElementById("modalCod").href = waLink(orderMsg(p, modalSize, true));
+}
+function closeModal(){ document.getElementById("modal").classList.remove("show"); document.body.style.overflow = ""; }
+document.getElementById("modalClose").addEventListener("click", closeModal);
+document.getElementById("modal").addEventListener("click", function(e){ if (e.target === this) closeModal(); });
+document.getElementById("modalAdd").addEventListener("click", function(){ addToCart(modalId, modalSize); closeModal(); openDrawer(); });
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape"){ closeModal(); closeDrawer(); }
+});
+/* ---------- INIT ---------- */
+renderGrid(); renderHero(); renderCart();
+</script>
+</body>
+</html>
