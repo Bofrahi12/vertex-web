@@ -519,14 +519,14 @@ function swapImg(el, src, alt){
   el.src = src; el.alt = alt;
 }
 function bindRotate(el, getCount, getAngle, setAngle, onManual){
-  var sx = null;
+  var sx = null, stepped = false;
   el.addEventListener("pointerdown", function(e){
-    sx = e.clientX;
+    sx = e.clientX; stepped = false;
     el.classList.add("dragging");
     try { el.setPointerCapture(e.pointerId); } catch(err){}
   });
   el.addEventListener("pointermove", function(e){
-    if (sx === null) return;
+    if (sx === null || stepped) return;
     var dx = e.clientX - sx;
     if (Math.abs(dx) >= 48){
       var n = getCount();
@@ -535,10 +535,10 @@ function bindRotate(el, getCount, getAngle, setAngle, onManual){
         setAngle(dx < 0 ? (a + 1) % n : (a - 1 + n) % n);
         onManual();
       }
-      sx = e.clientX;
+      stepped = true;
     }
   });
-  function end(){ sx = null; el.classList.remove("dragging"); }
+  function end(){ sx = null; stepped = false; el.classList.remove("dragging"); }
   el.addEventListener("pointerup", end);
   el.addEventListener("pointercancel", end);
 }
