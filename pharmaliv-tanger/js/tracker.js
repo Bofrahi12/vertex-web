@@ -1,16 +1,19 @@
 // PharmaLiv 24 v2 — order tracker + chronic (monthly) renewal.
 // FRONT-END ONLY, no backend: the real channel is WhatsApp. The tracker
 // records what the TEAM actually confirmed in WhatsApp; it never invents
-// a status and never advances on its own. All data stays on the device
-// (localStorage) — nothing is sent anywhere except the WhatsApp message
-// the user chooses to send. No prices anywhere.
+// a status and never advances on its own. DATA MINIMIZATION (Phase 1.5):
+// the inquiry tracker stores ONLY zone / rx yes-no / stage / timestamps —
+// never the medicine name or health notes. It auto-expires 7 days after
+// creation. The chronic reminder stores medicine ONLY on explicit opt-in
+// and auto-expires 30 days after the treatment end date (or save date).
+// "User declared sent" is never labelled team-confirmed. No prices.
 (function () {
   var C = window.CONFIG; if (!C) return;
   var ORDER_KEY = "pharmaliv_order_v2";
   var CHRONIC_KEY = "pharmaliv_chronic_v2";
   var STAGES = [
-    { t: "تم الاستلام", d: "رسالتك وصلاتنا في واتساب." },
-    { t: "التحقق من التوفر", d: "الفريق كيتحقق من التوفر عند صيدلية الحراسة وكيأكد معك في واتساب." },
+    { t: "في انتظار تأكيد الفريق", d: "أرسلت الاستفسار في واتساب — التأكيد يكون فقط بعد رد الفريق والتأكد من التوفر والوصفة وإمكانية التوصيل." },
+    { t: "التحقق من التوفر", d: "التحقق المستقل من التوفر بعد استفسارك — بلا شراكة معلنة مع أي صيدلية حالياً." },
     { t: "التحضير", d: "الدواء كيتحضر في الصيدلية بعد تأكيد التوفر والوصفة." },
     { t: "في الطريق", d: "الموصّل في الطريق لعندك." },
     { t: "تم التوصيل", d: "استلمت طلبك — والدفع كان عند الاستلام." }
@@ -19,7 +22,7 @@
   // Every label names what the TEAM confirmed, so the user only taps it
   // after the team really said so in WhatsApp.
   var ADVANCE_LABELS = [
-    "الفريق بدأ التحقق من التوفر",
+    "الفريق رد عليّ وبدأ التحقق من التوفر",
     "الفريق أكد أن الدواء متوفر — بدأ التحضير",
     "الموصّل في الطريق لعندي",
     "استلمت الطلب"
@@ -36,6 +39,32 @@
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private mode: tracker just won't persist */ }
   }
   function clear(key) { try { localStorage.removeItem(key); } catch (e) {} }
+  var DAY = 86400000;
+  function isExpired(o) { return !o || !o.expiresAt || Date.now() > new Date(o.expiresAt).getTime(); }
+  function loadFresh(key) {
+    var o = load(key); if (!o) return null;
+    if (!o.expiresAt) { // legacy record: grant the documented window from its date, strip health fields
+      var t = new Date(o.at || o.savedAt || Date.now()).getTime();
+      o.expiresAt = new Date(t + (key === CHRONIC_KEY ? 30 : 7) * DAY).toISOString();
+      if (key === ORDER_KEY) { delete o.medicine; delete o.notes; }
+      save(key, o);
+    }
+    if (isExpired(o)) { clear(key); return null; }
+    return o;
+  }
+  // Reliable deletion: remove EVERY pharmaliv_* key in local+session storage.
+  function deleteAllLocalData() {
+    var removed = 0;
+    [window.localStorage, window.sessionStorage].forEach(function (store) {
+      try {
+        var keys = [];
+        for (var i = 0; i < store.length; i++) { var k = store.key(i); if (k && k.indexOf("pharmaliv_") === 0) keys.push(k); }
+        keys.forEach(function (k) { store.removeItem(k); removed++; });
+      } catch (e) {}
+    });
+    return removed;
+  }
+  window.PharmaLivDeleteAllLocalData = deleteAllLocalData;
   function esc(s) { return String(s == null ? "" : s); }
   function fmtTime(iso) {
     try {
@@ -55,19 +84,15 @@
   // ---------------- order tracker (homepage) ----------------
   var trackerBody = document.getElementById("trackerBody");
   function orderSummary(o) {
-    var lines = ["السلام، أريد طلب توصيل دواء في طنجة."];
-    if (o.medicine) lines.push("الدواء: " + o.medicine);
+    var lines = ["السلام، أريد الاستفسار عن إعادة توصيل دواء في طنجة. أفهم أن هذه الرسالة استفسار وليست تأكيد طلب."];
     if (o.zone) lines.push("الحي: " + o.zone);
-    if (o.notes) lines.push("ملاحظات: " + o.notes);
-    lines.push(o.rx === "yes"
-      ? "عندي وصفة طبية — سأرسل صورتها هنا في واتساب."
-      : "هذا الدواء لا يحتاج وصفة طبية.");
+    lines.push("سأكتب اسم الدواء هنا في واتساب" + (o.rx === "yes" ? " وأرسل صورة الوصفة." : "."));
     return lines.join("\n");
   }
   function renderTracker() {
     if (!trackerBody) return;
     trackerBody.innerHTML = "";
-    var o = load(ORDER_KEY);
+    var o = loadFresh(ORDER_KEY);
     if (!o) {
       trackerBody.appendChild(el("p", "trk-empty",
         "ما عندك حتى طلب مسجّل في هاد الجهاز — عمّر النموذج أعلاه وأرسل طلبك في واتساب، وغادي يبان تتبعو هنا."));
@@ -77,10 +102,25 @@
       return;
     }
     var head = el("div", "trk-head");
-    head.appendChild(el("strong", null, "طلبك: " + esc(o.medicine || "دواء")));
+    head.appendChild(el("strong", null, "استفسارك" + (o.ref ? " · مرجع محلي " + esc(o.ref) : "")));
     head.appendChild(el("span", "trk-meta",
-      (o.zone ? "الحي: " + esc(o.zone) + " · " : "") + "أُرسل " + fmtTime(o.at)));
+      (o.zone ? "الحي: " + esc(o.zone) + " · " : "") + (o.pending ? "جهّزت الاستفسار " : "أرسلت الاستفسار ") + fmtTime(o.at)));
     trackerBody.appendChild(head);
+    if (o.pending) {
+      trackerBody.appendChild(el("p", "trk-note garde-expired-banner",
+        "في انتظار الإرسال — لم يُرسل بعد. هاد الاستفسار مازال ما وصلش للفريق: أرسل الرسالة في واتساب أولاً، ومن بعد اضغط الزر أسفله. الرسالة وحدها ليست تأكيد طلب."));
+      var sentBtn = el("button", "btn btn-wa", "أرسلت الرسالة في واتساب");
+      sentBtn.type = "button";
+      sentBtn.addEventListener("click", function () {
+        if (!o.pending) return; sentBtn.disabled = true;
+        o.pending = false; o.sentDeclaredAt = new Date().toISOString();
+        save(ORDER_KEY, o); renderTracker();
+      });
+      trackerBody.appendChild(sentBtn);
+    } else if (o.stage === 0) {
+      trackerBody.appendChild(el("p", "trk-note garde-expired-banner",
+        "أنت صرّحت أنك أرسلت الرسالة في واتساب — الفريق لم يؤكد بعد. هاد الحالة تصريح منك، ماشي تأكيد من الفريق ولا من خادم."));
+    }
     var ol = el("ol", "trk-steps");
     STAGES.forEach(function (s, i) {
       var li = el("li", "trk-step " + (i < o.stage ? "done" : i === o.stage ? "now" : "todo"));
@@ -95,11 +135,13 @@
     trackerBody.appendChild(el("p", "trk-note",
       "هاد التتبع كيسجّل غير شنو أكد ليك الفريق فعلاً في واتساب — الحالة ما كتتبدلش بوحدها. إلا الفريق ما أكدش شي مرحلة، خليها كما هي وسولو في واتساب."));
     var actions = el("div", "trk-actions");
-    if (o.stage < STAGES.length - 1) {
+    if (!o.pending && o.stage < STAGES.length - 1) {
       var adv = el("button", "btn btn-dark", ADVANCE_LABELS[o.stage]);
       adv.type = "button";
+      var expectedStage = o.stage;
       adv.addEventListener("click", function () {
-        o.stage = Math.min(o.stage + 1, STAGES.length - 1);
+        if (adv.disabled || o.stage !== expectedStage) return; adv.disabled = true;
+        o.stage = Math.min(expectedStage + 1, STAGES.length - 1);
         save(ORDER_KEY, o);
         renderTracker();
       });
@@ -110,10 +152,9 @@
     var re = el("button", "btn btn-wa", "أعد نفس الطلب");
     re.type = "button";
     re.addEventListener("click", function () {
-      var lines = orderSummary(o).split("\n");
-      lines[0] = "السلام، أريد إعادة طلب توصيل دواء في طنجة.";
-      window.open(waLink(lines.join("\n")), "_blank");
-      o = { medicine: o.medicine, zone: o.zone, notes: o.notes, rx: o.rx, at: new Date().toISOString(), stage: 0 };
+      window.open(waLink(orderSummary(o)), "_blank");
+      o = { ref: o.ref, zone: o.zone, rx: o.rx, at: new Date().toISOString(),
+            expiresAt: new Date(Date.now() + 7 * DAY).toISOString(), stage: 0, pending: true };
       save(ORDER_KEY, o);
       renderTracker();
     });
@@ -127,6 +168,15 @@
       if (f) f.scrollIntoView({ behavior: "smooth" });
     });
     actions.appendChild(fresh);
+    var wipe = el("button", "btn btn-ghost", "حذف كل بياناتي المحلية");
+    wipe.type = "button";
+    wipe.addEventListener("click", function () {
+      if (!window.confirm("غادي يتمسح تتبع الطلب وتذكير الوصفة الشهرية من هاد الجهاز نهائياً. متأكد؟")) return;
+      var n = deleteAllLocalData();
+      renderTracker(); if (typeof renderChronic === "function") renderChronic();
+      window.alert("تم مسح " + n + " عنصر بيانات محلية من هاد الجهاز.");
+    });
+    actions.appendChild(wipe);
     trackerBody.appendChild(actions);
   }
 
@@ -134,20 +184,23 @@
     var f = document.getElementById("orderForm");
     if (!f) return null;
     var rx = f.querySelector('input[name="rx"]:checked');
+    var hasMedicine = !!(f.medicine.value || "").trim();
+    if (!hasMedicine && (!rx || rx.value !== "yes")) return null;
     return {
-      medicine: (f.medicine.value || "").trim(),
-      notes: (f.notes.value || "").trim(),
+      ref: "PL-" + Math.random().toString(36).slice(2, 8).toUpperCase(),
       zone: f.zone.value || "",
-      rx: rx ? rx.value : "no",
+      rx: rx ? rx.value : "",
       at: new Date().toISOString(),
-      stage: 0
+      expiresAt: new Date(Date.now() + 7 * DAY).toISOString(),
+      stage: 0,
+      pending: true // user has not declared sending yet; team has confirmed nothing
     };
   }
   function saveOrderIfNew() {
     var o = collectOrder();
-    if (!o || !o.medicine) return; // empty form: nothing to track
-    var prev = load(ORDER_KEY);
-    if (prev && prev.medicine === o.medicine && prev.zone === o.zone &&
+    if (!o || !o.zone || !o.rx) return; // invalid/incomplete inquiry: nothing to track
+    var prev = loadFresh(ORDER_KEY);
+    if (prev && prev.zone === o.zone && prev.rx === o.rx &&
         (Date.now() - new Date(prev.at).getTime()) < 120000) return; // same send, don't duplicate
     save(ORDER_KEY, o);
     renderTracker();
@@ -159,12 +212,13 @@
       // let app.js open WhatsApp; then show the tracker to the user
       setTimeout(function () {
         var t = document.getElementById("tracker");
-        if (t && load(ORDER_KEY)) t.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (t && loadFresh(ORDER_KEY)) t.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 400);
     });
     var preview = document.getElementById("waPreview");
     if (preview) preview.addEventListener("click", saveOrderIfNew);
   }
+  loadFresh(ORDER_KEY); loadFresh(CHRONIC_KEY); // enforce expiry on every page load
   renderTracker();
 
   // ---------------- chronic / monthly renewal ----------------
@@ -180,7 +234,7 @@
   function renderChronic() {
     if (!cBody) return;
     cBody.innerHTML = "";
-    var c = load(CHRONIC_KEY);
+    var c = loadFresh(CHRONIC_KEY);
     if (!c) {
       cBody.appendChild(el("p", "trk-empty",
         "ما عندك حتى وصفة شهرية مسجلة في هاد الجهاز — عمّر النموذج أعلاه باش نسجّلو ليك التذكير."));
@@ -188,7 +242,7 @@
     }
     var left = daysLeft(c.renewDate);
     var card = el("div", "trk-head");
-    card.appendChild(el("strong", null, "وصفتك الشهرية: " + esc(c.medicine || "دواء")));
+    card.appendChild(el("strong", null, c.medicine ? "وصفتك الشهرية: " + esc(c.medicine) : "تذكير وصفتك الشهرية (بلا اسم دواء محفوظ)"));
     card.appendChild(el("span", "trk-meta",
       (c.zone ? "الحي: " + esc(c.zone) + " · " : "") +
       (c.renewDate ? "تاريخ انتهاء العلاج: " + esc(c.renewDate) : "")));
@@ -204,8 +258,8 @@
     var re = el("button", "btn btn-wa", "أعد الطلب بضغطة واحدة");
     re.type = "button";
     re.addEventListener("click", function () {
-      var lines = ["السلام، أريد تجديد طلبي الشهري في طنجة."];
-      if (c.medicine) lines.push("الدواء: " + c.medicine);
+      var lines = ["السلام، أريد الاستفسار عن تجديد طلبي الشهري في طنجة. أفهم أن هذه الرسالة استفسار وليست تأكيد طلب."];
+      if (c.medicine) lines.push("الدواء: " + c.medicine); else lines.push("سأكتب اسم الدواء هنا في واتساب.");
       if (c.zone) lines.push("الحي: " + c.zone);
       lines.push("الوصفة صالحة — سأرسل صورتها هنا في واتساب.");
       window.open(waLink(lines.join("\n")), "_blank");
@@ -223,12 +277,16 @@
     cForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var rx = cForm.querySelector('input[name="crx"]:checked');
+      var optIn = document.getElementById("c-store-med");
+      var renew = cForm.renewDate.value || "";
+      var base = renew ? new Date(renew + "T12:00:00").getTime() : Date.now();
       save(CHRONIC_KEY, {
-        medicine: (cForm.medicine.value || "").trim(),
+        medicine: (optIn && optIn.checked) ? (cForm.medicine.value || "").trim() : "",
         zone: cForm.zone.value || "",
-        renewDate: cForm.renewDate.value || "",
-        rx: rx ? rx.value : "yes",
-        savedAt: new Date().toISOString()
+        renewDate: renew,
+        rx: rx ? rx.value : "",
+        savedAt: new Date().toISOString(),
+        expiresAt: new Date(base + 30 * DAY).toISOString()
       });
       renderChronic();
       if (cBody) cBody.scrollIntoView({ behavior: "smooth", block: "nearest" });

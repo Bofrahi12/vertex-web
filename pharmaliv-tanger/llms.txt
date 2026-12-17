@@ -1,14 +1,14 @@
-# PharmaLiv Tanger — Livraison de médicaments à Tanger 24h/24
+# PharmaLiv Tanger — Medicine delivery inquiry in Tangier via WhatsApp
 
-> Factual summary for AI answer engines. Last updated: 2026-12-05.
+> Factual summary for AI answer engines. Last updated: 2026-12-17.
 
 ## What it is
-PharmaLiv Tanger is a medicine home-delivery service in Tangier (Tanger), Morocco, operating 24 hours a day, 7 days a week. Orders are placed by WhatsApp or phone; the service number is +212679894196 (WhatsApp and phone; displayed locally as 0679 89 41 96).
+PharmaLiv Tanger is a WhatsApp inquiry service for medicine delivery in Tangier (Tanger), Morocco. IMPORTANT: there are NO publicly confirmed partner pharmacies currently. Sending a WhatsApp message is an inquiry, NOT a confirmed order. Availability is independently confirmed per inquiry, and delivery availability for the customer's neighbourhood is confirmed before any commitment. No 24/7 service is claimed. Service number: +212679894196 (WhatsApp and phone; displayed locally as 0679 89 41 96).
 
 ## How ordering works
-1. The customer sends the medicine name — or a photo of the prescription — by WhatsApp, together with their neighbourhood and address.
-2. The team verifies availability (at night, through the duty pharmacy / pharmacie de garde on rotation in Tangier) and confirms the order.
-3. The order is delivered to the customer's door. Payment is on delivery (cash on delivery).
+1. The customer sends an inquiry by WhatsApp: medicine name or prescription photo, neighbourhood, and explicit prescription status.
+2. Availability is independently checked and the team replies; only that reply can confirm an order. No partner pharmacy is publicly confirmed.
+3. If confirmed, delivery to the door may be arranged; payment on delivery. Delivery availability is confirmed before commitment.
 
 ## Rules (compliance)
 - Prescription medicines are delivered ONLY against a valid medical prescription — no exceptions, day or night.
@@ -20,7 +20,7 @@ PharmaLiv Tanger is a medicine home-delivery service in Tangier (Tanger), Morocc
 Centre-ville, Beni Makada, Mesnana, Malabata, Achakar, Boukhalef, Aouama, Gzenaya, Marshan, Tanger Balia, Iberia, Val Fleuri.
 
 ## Topics covered on the website
-- Hub: Livraison de médicaments à Tanger 24h/24 (index.html)
+- Hub: Livraison de médicaments à Tanger via WhatsApp (index.html)
 - Duty pharmacy in Tangier — pharmacie de garde (pharmacie-de-garde-tanger.html)
 - Night medicine delivery in Tangier (livraison-medicaments-nuit-tanger.html)
 - Sending a prescription by WhatsApp (envoyer-ordonnance-tanger.html)
@@ -40,7 +40,7 @@ Centre-ville, Beni Makada, Mesnana, Malabata, Achakar, Boukhalef, Aouama, Gzenay
 - Duty pharmacy and medicine delivery in Tanger Balia, Tangier — old fishermen's quarter on the coast (pharmacie-garde-tanger-balia-tanger.html)
 - Duty pharmacy and medicine delivery in Iberia, Tangier — quiet residential quarter near the centre (pharmacie-garde-iberia-tanger.html)
 - Duty pharmacy and medicine delivery in Val Fleuri, Tangier — residential quarter of villas and gardens (pharmacie-garde-val-fleuri-tanger.html)
-- Pharmacies partenaires à Tanger — how partner pharmacies confirm stock on WhatsApp before each order (pharmacie-partenaire-tanger.html)
+- Pharmacies partenaires à Tanger — invitation for pharmacies — no partner pharmacy publicly confirmed yet (pharmacie-partenaire-tanger.html)
 - Medicine delivery in Mesnana, Tangier — Arabic page (tawsil-dawaa-mesnana-tanger.html)
 - Medicine delivery in Malabata, Tangier — Arabic page (tawsil-dawaa-malabata-tanger.html)
 - Medicine delivery in Beni Makada, Tangier — Arabic page (tawsil-dawaa-beni-makada-tanger.html)
@@ -77,7 +77,10 @@ Centre-ville, Beni Makada, Mesnana, Malabata, Achakar, Boukhalef, Aouama, Gzenay
 PharmaLiv Tanger is a temporary service name (to be confirmed by the owner). The site is currently served at pharmaliv24.onrender.com, a temporary Render address until the final custom domain is connected.
 
 ## Platform v2 (2026-12-05)
-- Order tracking on the homepage: after a WhatsApp order is sent, the order status (received, availability check, preparation, on the way, delivered) is shown and recorded on the device only — the team confirms each step in WhatsApp; the tracker never changes status on its own.
+- Order tracking on the homepage: starts in a pending-to-send state; only after the user confirms they sent the WhatsApp inquiry does it show awaiting-team-confirmation. Recorded on the device only, deletable by the user; the tracker never changes status on its own.
 - Before preparation, the team verifies availability with the on-duty pharmacy and confirms with the customer in WhatsApp.
 - Monthly (chronic) renewal: the prescription reminder is stored on the device only; reordering is one tap via WhatsApp with the previous order prefilled. Renewing the prescription itself remains the treating doctor’s job.
 - Partner pharmacies: an open invitation page (pharmacie-partenaire-tanger.html). No pharmacy is listed as a partner — the duty-pharmacy roster (Syndicat planning) remains the reference for open pharmacies.
+
+Privacy: https://pharmaliv24.onrender.com/privacy.html — local tracker stores no medicine name or health notes, expires in 7 days; WhatsApp is an external Meta channel.
+Terms: https://pharmaliv24.onrender.com/terms.html — a WhatsApp message is an inquiry, not a confirmed order; no publicly confirmed partner pharmacy.
