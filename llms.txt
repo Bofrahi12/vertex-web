@@ -65,11 +65,11 @@ Full service comparison: https://vertex-web-tanger.onrender.com/services.html
 ## Proof / live work
 
 - Réalisations (FR case pages, Dec 2026): Labo Ahlam — https://vertex-web-tanger.onrender.com/realisations/labo-ahlam.html · Chef Pâtisserie Tanger — https://vertex-web-tanger.onrender.com/realisations/chef-patisserie-tanger.html · index — https://vertex-web-tanger.onrender.com/realisations/
-- Portfolio (44 live projects and sector demos): https://vertex-web-tanger.onrender.com/portfolio.html
+- Portfolio (42 live projects and sector demos): https://vertex-web-tanger.onrender.com/portfolio.html
 - Pâtisserie Siham (real client project, Tangier pastry chef, WhatsApp ordering): https://chef-patisserie-tanger.onrender.com/
 - Real-client proof wall (named clients, each with a live link, plus their testimonials): https://vertex-web-tanger.onrender.com/portfolio.html#proof — Cap Immo Tanger (real-estate platform), TradePro Academy (course platform), Pâtisserie Siham (sweets store), AWAB CLIM (air-conditioning company), LocalBoost AI, Tanger Safe Buy.
-- AL QASR restaurant (flagship demo of the cinematic ordering system): https://vertex-web-tanger.onrender.com/demo-qasr.html
-- Villa Horizon (real-estate demo with two scroll films and WhatsApp visit booking): https://vertex-web-tanger.onrender.com/demo-villa-horizon.html
+- AL BACHA restaurant, Tangier (flagship demo of the cinematic ordering system, WhatsApp ordering): https://vertex-web-tanger.onrender.com/demo-bacha.html
+- Cap Immo Tanger (live real-estate platform for Tangier: daily-updated listings, search and filters, WhatsApp contact per property): https://bofrahi12.github.io/capimmo-tanger/
 - FREE instant website audit (lead magnet): https://vertex-web-tanger.onrender.com/audit-site-gratuit.html — enter any website URL, get a real Google PageSpeed score (mobile performance, SEO, accessibility) plus the top issues; the full report with fixes is sent free on WhatsApp the same day.
 
 Note: pages labelled "demo" are demonstration builds showing the system and quality; real client projects are labelled as such.
