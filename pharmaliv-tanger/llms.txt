@@ -92,3 +92,6 @@ PharmaLiv Tanger is a temporary service name (to be confirmed by the owner). Can
 
 Privacy: https://pharmaliv24.onrender.com/privacy.html — local tracker stores no medicine name or health notes, expires in 7 days; WhatsApp is an external Meta channel.
 Terms: https://pharmaliv24.onrender.com/terms.html — a WhatsApp message is an inquiry, not a confirmed order; no publicly confirmed partner pharmacy.
+
+- https://pharmaliv24.onrender.com/entrega-medicamentos-tanger.html
+- https://pharmaliv24.onrender.com/livraison-medicaments-touristes-tanger.html
